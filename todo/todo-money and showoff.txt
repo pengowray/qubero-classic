@@ -53,3 +53,20 @@ make money with:
  - monitor ebay / stockmarket / weather / horses (and correlate:) )
  - Become a VFX studio, contracting out to hollywood studios
  - Automate the production of major thesis's for students (and sell them) :)
+
+biological photo collaboration:
+ - upload photos
+ - classify photos (lineanausus nomenclature)
+ - ask others to classify a photo
+ - assumes user trust-network
+ - crop, enhance, narrate, rotate, etc.. automatically keeping original
+ - make pretty backwards diagrams of what has been done to the image (which are given the tooltip: "click to see original")
+ - add more meta data: location, what the thing is doing, is it typical
+ - add copyrights / licence
+ - set wallpaper/startup splash/screensaver/etc
+ - vote/rate/image of the day
+ - text articles
+ - peer review
+
+Better processed food
+Better radio

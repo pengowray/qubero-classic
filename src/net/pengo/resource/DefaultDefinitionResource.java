@@ -13,12 +13,15 @@ import java.util.*;
 import javax.swing.*;
 import javax.swing.event.*;
 import java.awt.event.ActionEvent;
+import net.pengo.dependency.QNode;
 
 /**
  *
  * @author  administrator
  */
 public class DefaultDefinitionResource extends DefinitionResource {
+    
+    private int sinkCount;
     
     public void editProperties() {
 	// TODO
@@ -92,6 +95,20 @@ public class DefaultDefinitionResource extends DefinitionResource {
    
     public net.pengo.restree.ResourceList getSubResources() {
         return null;
+    }
+
+    
+    
+    public void removeSink(QNode sink) {
+	sinkCount--;
+    }
+    
+    public int getSinkCount() {
+	return sinkCount;
+    }
+    
+    public void addSink(QNode sink) {
+	sinkCount++;
     }
     
 }

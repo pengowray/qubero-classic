@@ -35,7 +35,7 @@ public interface DependencyListener
     Informational link data (for display at this time):
      - source/sink
      - holo/mero (made up from/property)
-     - switchable dependency
+     - switchable dependency (?)
      - instance of
      - copy of
      - etc
@@ -63,7 +63,7 @@ public interface DependencyListener
      - noop: a() == ""
      - debug only: (noop when compiled)
      - assertion (may be a noop when compiled)
-     - Hard Real Time requirementshai
+     - Hard Real Time requirements
     
     Modification via Resource:
      - getSourcePorts

@@ -1,13 +1,19 @@
 package net.pengo.resource;
+
 import net.pengo.app.*;
 import net.pengo.restree.*;
+import net.pengo.dependency.QNode;
 
 import java.util.*;
 import javax.swing.*;
 import javax.swing.event.*;
 import java.awt.event.ActionEvent;
 
-public abstract class DefinitionResource extends Resource //implements DependencyListener
+/*
+ *
+ */
+
+public abstract class DefinitionResource extends Resource implements QNode //implements DependencyListener
 {
     public DefinitionResource(OpenFile openFile) {
 	super(openFile);

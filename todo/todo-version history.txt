@@ -111,7 +111,12 @@ Log started Aug 21 2002:
  	     AddressPage and MethodSelectionPage debugged
  2003-10-01  Started on dependency graph framework
              Ant build works
- 	     
+ 2003-11-13  Dependency graph stuff slowly moving
+             net.pengo.dependency DepLink, InfoLink, QNode, DefaultDepLink, DefaultInfoLink created
+             Minimal interface for QNode to push thing thing forward, all good
+ 2003-11-14  Starting to turn AddressedResources into QNodes
+             QNode: A node that can tell you what its sources are, and how many sinks it's got (for now)
+
  see also:
  - C:\My Documents\notes-ideas+todo\hexeditor.txt
 
