@@ -23,9 +23,10 @@ abstract public class SelectionResource extends Resource implements LongListSele
     protected OpenFile openFile;
     
      abstract public LongListSelectionModel getSelection();
+     abstract public void setSelection(LongListSelectionModel sel);
 
      abstract public SelectionData getSelectionData();
-     
+	 
      public SelectionResource(OpenFile openFile){
          this.openFile = openFile;
      }
@@ -54,8 +55,19 @@ abstract public class SelectionResource extends Resource implements LongListSele
         return getSelection().toString();
     }
     
+    /** 
+     * Replaces the data in this with new data, inserting or deleting if neccessary.
+     * Does not change the selection size (see insertReplace)
+     * @param newdata
+     */
     public void insertReplace(Data newdata) {
         openFile.getEditableData().insertReplace(getSelection(), newdata);
+    }
+
+    /** replaces the data, and modifies this selection to fit the new data's size */
+    public void insertReplaceResize(Data newdata) {
+    	LongListSelectionModel llsm = openFile.getEditableData().insertReplace(getSelection(), newdata);
+    	setSelection(llsm);
     }
     
     public void editProperties() {

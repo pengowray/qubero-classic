@@ -3,7 +3,6 @@ package net.pengo.hexdraw.original.renderer;
 import java.awt.Color;
 import java.awt.FontMetrics;
 import java.awt.Graphics;
-import java.text.NumberFormat;
 
 import net.pengo.hexdraw.original.Place;
 

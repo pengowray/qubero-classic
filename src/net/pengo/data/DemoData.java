@@ -1,10 +1,9 @@
 package net.pengo.data;
 
 
-import java.io.*;
+import java.awt.Image;
+import java.awt.image.PixelGrabber;
 import java.util.Random;
-import java.awt.image.*;
-import java.awt.*;
 
 /** 
  * rudimentary file editing. no extending file size.

@@ -167,6 +167,10 @@ public class MetaSelectionModel implements LongListSelectionModel, LongListSelec
         //return getClass().getName() + " " + Integer.toString(hashCode()) + " " + s;
         return s;
     }
+	
+	public LongListSelectionModel slice(long start, long length) {
+		return m.slice(start, length);
+	}
     
     
 }

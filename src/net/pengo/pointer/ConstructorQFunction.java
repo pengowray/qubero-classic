@@ -9,8 +9,10 @@ package net.pengo.pointer;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.InvocationTargetException;
 
+import net.pengo.resource.JavaType;
 import net.pengo.resource.Resource;
-import net.pengo.resource.Resource;
+import net.pengo.resource.SelectionResource;
+import net.pengo.resource.SignatureTypeResource;
 
 /**
  * @author Peter Halasz
@@ -46,8 +48,14 @@ public class ConstructorQFunction extends QFunction {
     }
 
 
-    public Class[] callSignature() {
-        return cons.getParameterTypes();
+    public SignatureTypeResource callSignature() {
+        Class result = cons.getDeclaringClass();
+        
+        Class[] param = cons.getParameterTypes();
+        JavaType[] jparam = new JavaType[param.length];
+        for (int i=0; i<param.length; i++) jparam[i] = new JavaType(param[i]);
+        
+        return new SignatureTypeResource(new JavaType(result),null,jparam);
     }
 
     public Resource[] getSources() {

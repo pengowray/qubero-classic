@@ -38,7 +38,7 @@ public class IntPrimativeResource extends IntResource
     }
     
     public void setValue(BigInteger value) {
-        value = this.value;
+        this.value = value;
     }
     
 }

@@ -846,17 +846,44 @@ public class SegmentalLongListSelectionModel implements LongListSelectionModel {
             return "empty";
         } else if (segs == 1){
             long size = getSelectionLength();
-            return size + " bytes"; 
+            return size + " bytes";
             //return getMinSelectionIndex() +"-"+ getMaxSelectionIndex();
         } else {
-            return segs + " segs "; 
-            //+ size +" length";   
+            return segs + " segs ";
+            //+ size +" length";
         }
         //String s =  ((getValueIsAdjusting()) ? "~" : "=") + value.toString();
         //return getClass().getName() + " " + Integer.toString(hashCode()) + " " + s;
     }
     
-    
+	//fixme: general and very inefficient, not to mention ugly.
+	public LongListSelectionModel slice(long start, long length) {
+    	long[] bits = getSelectionIndexes();
+		
+		long index = start;
+		long remain = length;
+			
+		if (start < 0) {
+			// skip negatives
+			index = 0;
+			remain = length + start;
+		}
+		
+		if (start >= bits.length)
+			// start as after the end
+			return new SimpleLongListSelectionModel(-1,-1);
+		
+		SegmentalLongListSelectionModel ret = new SegmentalLongListSelectionModel();
+		
+		while (remain > 0 && index < bits.length) {
+			ret.addSelectionInterval(bits[(int)index],bits[(int)index]);
+			
+			index++;
+			remain--;
+		}
+		
+		return ret;
+	}
     
     
     

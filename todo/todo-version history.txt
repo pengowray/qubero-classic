@@ -122,11 +122,25 @@ Log started Aug 21 2002:
  2003-12-14  JavaPointer
  2003-12-15  ResourceRegistry, ResourceListPage, and stuff.
  2003-12-20  SimpleResTree - disabled cell editing
- 
+ 2004-01-xx  Lots of ResourceType work and stuff
+ 2004-03-31  Compiles and runs again
+ 2004-04-09  Editing a resource now grows its selection if necessary
+ 2004-07-10  fixed recurisvely update-too-much bug (mostly)
+ 2004-07-21  fixed double build of property editor pages (MultiPage no longer builds subpages on init)
+             fixed IntPrimativeResource failure to update value (assignment was backwards)
+ 2004-07-25  created ListPointer
+             fixed JavaType so it could be displayed in the Property Editor (with a proper valueDesc
+ 2004-08-01  created ListEditor and ListPage (needs much work)
+
  see also:
- - C:\My Documents\notes-ideas+todo\hexeditor.txt
+ - C:\mydocs\notes-ideas+todo\hexeditor.txt
 
 priority/immediate/current bugs/features:
+
+2004-07-21
+ - Get menu updating again + jump to correct selection
+2004-03-31
+ D setting a string (to a longer value) repeats the append 3 times
 2003-12-15
  - PropertyPages should have a 2 step initialization. (Constructor + init()) to avoid chicken-egg problems
 2003-10-04

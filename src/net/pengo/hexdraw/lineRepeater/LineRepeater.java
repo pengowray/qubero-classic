@@ -8,12 +8,11 @@
 // without recreating it (i.e. just using one). didn't work. too fiddly.
 
 package net.pengo.hexdraw.lineRepeater;
-import net.pengo.splash.*;
+
 import net.pengo.data.*;
 
 import javax.swing.*;
 import java.awt.*;
-import java.util.*;
 import java.io.IOException;
 
 /**

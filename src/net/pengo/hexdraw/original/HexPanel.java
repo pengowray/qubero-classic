@@ -194,7 +194,7 @@ public class HexPanel extends JPanel implements DataListener, ActiveFileListener
                 //new SeperatorRenderer(fm, columns, true),
                 new HexRenderer(fm, columns, true),
                 new HexRenderer(fm, columns, false, 10, false), // decimal (last false=no zeropad)
-                new HexRenderer(fm, columns, false, 8, true), //binary 
+                new HexRenderer(fm, columns, false, 8, true), //octal 
                 new HexRenderer(fm, columns, false, 2, true), //binary 
                 new AsciiRenderer(fm, columns, true),
                 //new SeperatorRenderer(fm, columns, true),

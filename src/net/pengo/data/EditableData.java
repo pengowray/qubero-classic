@@ -50,18 +50,29 @@ public abstract class EditableData extends Data {
 
     public abstract void overwrite(Data data);
     
-    public void insertReplace(LongListSelectionModel selection, Data newData) {
-	
-	//use overwrite if possible
-	if (selection.getSegmentCount() == 1 &&
-	    newData.getLength() == selection.getMaxSelectionIndex() - selection.getMinSelectionIndex() +1) {
-	    //fixme: if newData is has holes, this may stuff up
-	    overwrite(selection.getMinSelectionIndex(), newData);
-	    return;
-	}
-	
+    /**
+     * inserts data, replacing whatever is contained in <code>selection</code>.
+     * 
+     * @param selection selection to replace
+     * @param newData data to replace selection with
+     * @return selection fitting the new data
+     */
+    public LongListSelectionModel insertReplace(LongListSelectionModel selection, Data newData) {
+		
+		//use overwrite if possible
+		if (selection.getSegmentCount() == 1 &&
+		    newData.getLength() == selection.getMaxSelectionIndex() - selection.getMinSelectionIndex() +1) {
+		    //fixme: if newData is has holes, this may stuff up
+		    overwrite(selection.getMinSelectionIndex(), newData);
+		    return selection;
+		}
+		
+		
         delete(selection);
-	//fixme: multiple selection insertion?
-        insert(selection.getAnchorSelectionIndex(), newData);
+        //FIXME: multiple selection insertion?
+        //insert(selection.getAnchorSelectionIndex(), newData); // this seems dangerous
+        insert(selection.getMinSelectionIndex(), newData);
+        long start = selection.getMinSelectionIndex();
+        return new SimpleLongListSelectionModel(start,start+newData.getLength()-1);
     }
 }

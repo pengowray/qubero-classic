@@ -2,9 +2,7 @@ package net.pengo.app;
 
 import javax.swing.AbstractAction;
 import java.awt.event.ActionEvent;
-import java.awt.*;
 import javax.swing.*;
-import net.pengo.data.*;
 
 public class OpenAction extends AbstractAction {
     private GUI gui;

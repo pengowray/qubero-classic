@@ -9,6 +9,9 @@
 
 package net.pengo.pointer;
 
+import java.util.List;
+
+import net.pengo.propertyEditor.ResourceSelectorPage;
 import net.pengo.resource.Resource;
 
 public class JavaPointer extends SmartPointer {
@@ -33,10 +36,19 @@ public class JavaPointer extends SmartPointer {
     
     
     public String valueDesc() {
+    	Resource r = evaluate();
+    	String desc;
+    	
+    	if (r == null) {
+    		desc = "[null]";
+    	} else {   	
+    		desc = r.valueDesc();
+    	}
         
-        String desc = evaluate().valueDesc();
+        if (value == null)
+        	return "[null]";
         
-        if (value.getName()==null)
+    	if (value.getName()==null)
             if (value.isPointer())
                 return "(->"+desc+")";
             else
@@ -76,6 +88,13 @@ public class JavaPointer extends SmartPointer {
         return (cl.isAssignableFrom(type));
     }
     
+    
+    /** @return list of PropertyPage's */ 
+    public List getPrimaryPages() {
+        List pp = super.getPrimaryPages();
+        pp.add(new ResourceSelectorPage(this));
+        return pp;
+    }        
     
     
 }

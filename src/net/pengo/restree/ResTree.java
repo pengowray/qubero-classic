@@ -334,6 +334,14 @@ public class ResTree extends JTree implements ResourceListener, OpenFileListener
     public void resourceTypeChanged(ResourceEvent e)
 	{
     }
+
+    /* (non-Javadoc)
+     * @see net.pengo.resource.ResourceListener#resourceValueChanged(net.pengo.resource.ResourceEvent)
+     */
+    public void resourceValueChanged(ResourceEvent e) {
+        // TODO Auto-generated method stub
+        
+    }
     
 }
 

@@ -47,3 +47,8 @@ Features (complete or mostly complete):
   - promote global awareness and change
   - to make all levels and processes within software human-viewable, and to allow "manual override"
   - open source.. truly open to all, minimal barriers
+
+
+Others:
+<gab> so that's a kind of binary-file reverse engineering tool right ?
+Sid's friend.. bob? "so it's like the matrix"

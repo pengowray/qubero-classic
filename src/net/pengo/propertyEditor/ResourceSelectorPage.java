@@ -25,6 +25,10 @@ public class ResourceSelectorPage extends EditablePage {
 
     Resource context; // the parent context.. for naming and checking ownership
     
+    public ResourceSelectorPage(JavaPointer jp) {
+        this(jp,null);
+    }
+    
     public ResourceSelectorPage(JavaPointer jp, PropertiesForm form) {
         super(form);
         this.jp = jp;

@@ -6,9 +6,6 @@
 
 package net.pengo.resource;
 
-import net.pengo.propertyEditor.ResourceForm;
-
-
 public class BooleanPrimativeResource  extends BooleanResource
 {
     private boolean value;

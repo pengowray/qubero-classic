@@ -20,26 +20,37 @@ public class SmartPointer extends Resource // extends QNodeResource
         ResourceRegistry.instance().add(this);
         
     }
-//    
+//
 //    public String toString() {
 //        if (getName()==null)
 //            return "SmartPointer to " + value;
-//        
+//
 //        return getName();
 //    }
     
     public void setValue(Resource value) {
+        if (this.value == value)
+            return;
+        
         if (this.value != null)
             this.value.removeSink(this);
         
         if (value != null)
             value.addSink(this);
         
+//        if (this.value.equals(value)) {
+//            //FIXME: do not alert listeners ? .. should alert SOME type of listener
+//            // this really needs contexts to decide
+//            this.value = value;
+//            return;
+//        }
+        
         this.value = value;
+        alertChangeListenerer();
     }
     
     /** note: use getPrimarySource for what is being pointing directly to.
-     *  getValue() will "evalute" a pointer (and any pointers it points to) to get a final value 
+     *  getValue() will "evalute" a pointer (and any pointers it points to) to get a final value
      */
     
     public Resource evaluate() {
@@ -47,6 +58,10 @@ public class SmartPointer extends Resource // extends QNodeResource
         HashSet circularity = new HashSet();
         circularity.add(this);
         Resource c = getPrimarySource();
+        
+        if (c == null)
+        	return null;  //FIXME: is this right?
+        
         while (c.isReference()) {
             if (circularity.contains(c)) {
                 //circular reference found!
@@ -86,7 +101,6 @@ public class SmartPointer extends Resource // extends QNodeResource
      */
     public void editProperties() {
         // TODO Auto-generated method stub
-        
     }
 }
 

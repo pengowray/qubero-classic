@@ -198,7 +198,7 @@ public class IntAddressedResource extends IntResource implements AddressedResour
     /** notify binary listeners that the value (and thus the binary) has changed */
     private void alertBinaryListener(Data newdata) throws NumberFormatException {
         SelectionResource sel = getSelectionResource();
-        sel.insertReplace(newdata);
+        sel.insertReplaceResize(newdata);
     }
     
     public void setValue(BigInteger value) throws NumberFormatException {
@@ -296,11 +296,7 @@ public class IntAddressedResource extends IntResource implements AddressedResour
         //sel.setValue(val);level4.php
         
     }
-    
-    public void editProperties() {
-        new ResourceForm(this).show();
-    }
-    
+
     
 }
 

@@ -64,7 +64,7 @@ public interface LongListSelectionModel extends Cloneable {
     // return all segments
     public Segment[] getSegments();
     
-    // return all selected indexes
+    // return all selected indexes, in order
     public long[] getSelectionIndexes();
     
     /**
@@ -276,4 +276,14 @@ public interface LongListSelectionModel extends Cloneable {
      */
     public Object clone(); // throws CloneNotSupportedException;
     
+	/* returns a slice of the selection. e.g. slice(0, 3) will return a
+	 * selection containing the the first 4 selected indexes.
+	 *
+	 * start may be negative (head will be trimmed)
+	 * length must be positive or 0
+	 *
+	 * the slice is always a subsection of the original. no new indicies are
+	 * added.
+	 */
+	public LongListSelectionModel slice(long start, long length);
 }

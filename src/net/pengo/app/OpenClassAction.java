@@ -2,8 +2,6 @@ package net.pengo.app;
 
 import javax.swing.AbstractAction;
 import java.awt.event.ActionEvent;
-import java.awt.*;
-import javax.swing.*;
 import net.pengo.data.*;
 import java.io.*;
 import java.util.zip.ZipFile;

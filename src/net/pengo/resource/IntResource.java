@@ -18,6 +18,7 @@ import javax.swing.JSeparator;
 
 import net.pengo.propertyEditor.IntValuePage;
 import net.pengo.restree.ResourceList;
+import net.pengo.propertyEditor.PropertyPage;
 
 /**
  *
@@ -59,15 +60,19 @@ abstract public class IntResource extends DefinitionResource {
                 System.out.println("you want fries with that? ...maybe next time");
             }
         };
-        m.add(pointerAction);        
+        m.add(pointerAction);
     }
     
-    /** @return list of PropertyPage's */ 
+    /** @return list of PropertyPage's */
     public List getPrimaryPages() {
         List pp = super.getPrimaryPages();
         pp.add(new IntValuePage(this));
         return pp;
     }
+	
+	public PropertyPage getValuePage() {
+		return new IntValuePage(this);
+	}
     
     public long toLong() {
         return getValue().longValue();
@@ -111,7 +116,7 @@ abstract public class IntResource extends DefinitionResource {
     }
     
     public String valueDesc(){
-        return getValue().toString();    
+        return getValue().toString();
     }
     
 }

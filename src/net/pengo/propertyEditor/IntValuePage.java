@@ -1,6 +1,9 @@
 /*
  * ValuePage.java
  *
+ * Used when editing IntegerResources (including IntPrimativeResource and
+ * IntAddressedResource).
+ *
  * Created on July 11, 2003, 11:51 PM
  */
 
@@ -41,16 +44,21 @@ public class IntValuePage extends EditablePage {
     
     
     public void saveOp() {
+		System.out.println("saveOp() IntValuePage for: " + res + "...");
         try {
+			System.out.println(" - setting value to: " + inputField.getText());
             res.setValue(inputField.getText());
         } catch (IOException e ) {
             //fixme
             e.printStackTrace();
         }
+		System.out.println(" - saveOp() complete.");
     }
     
     public void buildOp() {
+		System.out.println("building IntValuePage for: " + res + "..." );
         inputField.setText( res.getValue() + "" );
+		System.out.println(" - build complete.");
     }
     
     public boolean isValid() {

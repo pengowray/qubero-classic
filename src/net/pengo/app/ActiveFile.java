@@ -65,13 +65,19 @@ public class ActiveFile {
         }
         
         //fixme: close all does not work. (ConcurrentModificationException)
-        for (Iterator i = available.iterator(); i.hasNext(); ) {
-            OpenFile of = (OpenFile)i.next();
+        //for (Iterator i = available.iterator(); i.hasNext(); ) {
+        //    OpenFile of = (OpenFile)i.next();
+		
+		//fixme: should be able to use iterator. fix iterator in ResourceList!
+		OpenFile[] availArray = (OpenFile[])available.toArray(new OpenFile[0]);
+		for (int i=0; i<availArray.length; i++) {
+			OpenFile of = availArray[i];
             boolean success = close(of, source);
             if (!success)
                 return false;
             
             //i.remove(); //fixme. can't be done with ResourceList's iterator yet
+			available.remove(of);
             
             ActiveFileEvent e = new ActiveFileEvent(source, this, of);
             for (Iterator it=listeners.iterator(); it.hasNext(); ) {
@@ -80,7 +86,7 @@ public class ActiveFile {
             }
         }
         
-        available.clear();
+        //available.clear();
         
         setActive(null, source);
         return true;

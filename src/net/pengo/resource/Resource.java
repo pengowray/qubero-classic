@@ -3,6 +3,7 @@ import java.awt.event.ActionEvent;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashSet;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Set;
 
@@ -11,8 +12,10 @@ import javax.swing.Icon;
 import javax.swing.JMenu;
 import javax.swing.JSeparator;
 
+import net.pengo.pointer.QFunction;
 import net.pengo.propertyEditor.NamePage;
 import net.pengo.propertyEditor.ResourceForm;
+import net.pengo.propertyEditor.PropertyPage;
 
 /*
  * MoojNode.java
@@ -26,13 +29,17 @@ import net.pengo.propertyEditor.ResourceForm;
 public abstract class Resource {
 
     protected String name;
-    private Set sinkSet = new HashSet();
+    private Set sinkSet = new HashSet(); // sinks
+    private Set alertSinkSet = new HashSet(); // ResourceAlertListeners
+    private Set evalSinkSet = new HashSet(); // ResourceAlertListeners
+    
+    //will this work? time will tell..
+    private Set deepAlertSinkSet = new HashSet(); // ResourceAlertListener that need notification of any changes to resources or sources
     
     public Resource(){
         super();
     }
-    
-
+	
     
     // to hide: override and make return true.
     // FIXME: replace with getDefaultResourceView()
@@ -67,7 +74,7 @@ public abstract class Resource {
             
             m.add(resMenu);
             
-        }        
+        }
         m.add(new JSeparator());
         
         m.add(
@@ -80,12 +87,18 @@ public abstract class Resource {
         
     }
     
-    /** @return list of PropertyPage's */ 
+    /** @return list of PropertyPage's */
     public List getPrimaryPages() {
         List pp = new ArrayList();
         pp.add(new NamePage(this));
         return pp;
     }
+
+	/** @return the main value page for the resource. null for none. */
+	public PropertyPage getValuePage() {
+		//fixme: maybe change the default to a text-only description page
+		return null;
+	}
     
     public JMenu getJMenu() {
 		JMenu menu = new JMenu("Default");
@@ -138,10 +151,10 @@ public abstract class Resource {
      */
     public void setName(String name) {
         this.name = name;
+        alertChangeListenerer();
     }
     
     public String toString() {
-        String name;
         String pointer = "";
         if (isPointer()) {
             pointer = "(*)";
@@ -162,10 +175,10 @@ public abstract class Resource {
     
     /** a description of the (evalutated) value stored by this resource */
     public String valueDesc() {
-        return "none";
+        return "";
     }
 
-    /** @return true if this a pointer or wrapper or reference or the like */ 
+    /** @return true if this a pointer or wrapper or reference or the like */
     public boolean isPointer() {
         return false;
     }
@@ -174,15 +187,15 @@ public abstract class Resource {
      * @returns eg "IntResource" instead of "net.pengo.resource.IntResource" */
     public String getTypeName(){
         return shortTypeName(getClass());
-    }    
+    }
 
     public static String shortTypeName(Class cl){
         String name = cl.getName();
         int dot = name.lastIndexOf(".");
-        String shortName = name.substring(dot+1); 
+        String shortName = name.substring(dot+1);
         
         return shortName;
-    }    
+    }
 
     
     // qnode things
@@ -201,7 +214,89 @@ public abstract class Resource {
     public void removeSink(Resource sink){
         sinkSet.remove(sink);
     }
+
+    /** listenerer and top resource */
+    private class LnTR {
+        ResourceAlertListener listener;
+        Resource top;
+        
+        public LnTR(ResourceAlertListener listener, Resource top) {
+            this.listener = listener;
+            this.top = top;
+        }
+        
+        public boolean equals(LnTR o){
+            if (this.top == o.top && this.listener == o.listener)
+                return true;
+            
+            return false;
+        }
+    }
     
+    public synchronized void addAlertListenerer(ResourceAlertListener l){
+        alertSinkSet.add(l);
+    }
+    
+    public synchronized void removeAlertListenerer(ResourceAlertListener l){
+        alertSinkSet.remove(l);
+    }
+    
+    /** call this when the value of this resource changes.
+     *  if its value is the same, but a sub-resource has changed, then dont call it.
+     */
+    protected synchronized void alertChangeListenerer(){
+        //FIXME: should be able to listen to a particular CONTEXT of the resource
+        //System.out.println(this+" alerting..");
+		System.out.println("changing: " + alertSinkSet.size() + " + " + deepAlertSinkSet.size() + "(deep) by " + this);
+		
+        for (Iterator iter = alertSinkSet.iterator(); iter.hasNext();) {
+            ResourceAlertListener r = (ResourceAlertListener) iter.next();
+            r.valueChanged(this);
+            
+        }
+        
+        Set deepAlertSinkSetCopy = new HashSet(deepAlertSinkSet);
+		for (Iterator iter = deepAlertSinkSetCopy.iterator(); iter.hasNext();) {
+            ResourceAlertListener r = ((LnTR) iter.next()).listener;
+            r.valueChanged(this);
+            //System.out.println(" deep change "+r);
+        }
+
+    }
+    
+    // to get alerts about all changes to all sub resources
+    public synchronized void addDeepAlertListener(ResourceAlertListener l){
+        addDeepAlertListener(new LnTR(l, this));
+    }
+        
+    private synchronized void addDeepAlertListener(LnTR sinkAndTop){
+        deepAlertSinkSet.add(sinkAndTop);
+        
+        Resource[] sources = getSources();
+        for (int i = 0; i < sources.length; i++) {
+            sources[i].addDeepAlertListener(sinkAndTop);
+        }
+    }
+    
+    public synchronized void removeDeepAlertListener(ResourceAlertListener l){
+        LnTR tester = new LnTR(l, this);
+        for (Iterator iter = deepAlertSinkSet.iterator(); iter.hasNext();) {
+            LnTR sinkAndTop = (LnTR) iter.next();
+            if (tester.equals(sinkAndTop)) {
+                deepAlertSinkSet.remove(sinkAndTop);
+            }
+        }
+    }
+    
+    private synchronized void removeDeepAlertListenerer(LnTR sinkAndTop){
+        deepAlertSinkSet.remove(sinkAndTop);
+        
+        Resource[] sources = getSources();
+        for (int i = 0; i < sources.length; i++) {
+            sources[i].removeDeepAlertListenerer(sinkAndTop);
+        }
+    }
+        
     //fixme: future versions will have a more complete assignment/conversion API
     public boolean isAssignableFrom(Class cl) {
         return (this.getClass().isAssignableFrom(cl));
@@ -221,6 +316,10 @@ public abstract class Resource {
     public Resource evaluate() {
         return this;
     }
+
+    public Resource evaluate(TypeResource type, QFunction failure) {
+        return this;
+    }
     
     public void editProperties() {
         new ResourceForm(this).show();
@@ -235,17 +334,29 @@ public abstract class Resource {
     public boolean isOwner(Resource qnr) {
         List srcs = Arrays.asList(this.getSources());
         if (qnr.getSinkCount() == 1 &&
-                (srcs.contains(qnr) 
+                (srcs.contains(qnr)
                         //||  // or check if parent is owner maybe or something
                 )) {
             return true;
         }
         
-        //System.out.println("sinks: " + qnr.getSinkCount());
         return false;
-    }    
+    }
     
+    public QFunction[] getMethods(){
+        return new QFunction[]{};
+    }
+        
+    // return the type of this resource (similiar to java's getClass())
+    // ... but this isn't static, because that's not allowed, is it? grrr.
+    public TypeResource type() {
+    	//FIXME: at least fix the subtypes?
+        //FIXME: make this static, and make a macro for subtypes to insert class name?
+    	return new JavaType(this.getClass());
+    }
     
     // listener stuff? etc etc
+    
+    
     
 }

@@ -3,12 +3,15 @@
  *
  * @author Created by Omnicore CodeGuide
  *
- * a restricted sort of SelectionResource
+ * A restricted SelectionResource, which can only contain a start and length.
+ * However it doesn't use a SimpleLongListSelectionModel and is pretty useless.
+ * I dont think it's used by anything.
  */
 
 package net.pengo.resource;
 
 import net.pengo.app.OpenFile;
+import net.pengo.data.Data;
 import net.pengo.data.SelectionData;
 import net.pengo.selection.LongListSelectionModel;
 import net.pengo.selection.SimpleLongListSelectionModel;
@@ -19,7 +22,7 @@ public class AddressResource extends SelectionResource
     private IntResource address;
     private IntResource length;
 
-    private LongListSelectionModel sel;
+    //private LongListSelectionModel sel;
     private SelectionData selData; // cache thing
     
 	public Resource[] getSources()
@@ -38,13 +41,17 @@ public class AddressResource extends SelectionResource
     }
     
     public void setAddress(IntResource startAddress) {
-	this.address = startAddress;
-	updated();
+		this.address = startAddress;
+		updated();
     }
 
     public void setLength(IntResource length) {
-	this.length = length;
-	updated();
+		this.length = length;
+		updated();
+    }
+    
+    public void setSelection(LongListSelectionModel sel){
+    	//FIXME: pending.
     }
     
     public IntResource getAddress() {
@@ -70,7 +77,7 @@ public class AddressResource extends SelectionResource
 
     
     public void updated() {
-	sel = null;
+    	//sel = null;
         selData = null;
     }
     
@@ -79,13 +86,20 @@ public class AddressResource extends SelectionResource
     //public void dependencyChanged(Resource changed) {}
 
     
-
-    
     public String descValue() {
         //return "Pointer@" + Long.toString(address.getSelectionResource().getSelectionData().getStart(), 16) +" -> address:" + address.getValue().toString(16) + " = " + toSelection();
         //return address.getValue().toString(16) + " = " + getSelection();
         return getSelection().toString();
     }
+
+
+	/* (non-Javadoc)
+	 * @see net.pengo.resource.SelectionResource#insertReplaceResize(net.pengo.data.Data)
+	 */
+	public void insertReplaceResize(Data newdata) {
+		
+		
+	}
 
 
 }

@@ -7,6 +7,7 @@
 package net.pengo.pointer;
 
 import net.pengo.resource.Resource;
+import net.pengo.resource.SignatureTypeResource;
 
 /**
  * @author Smiley
@@ -22,12 +23,7 @@ abstract public class QFunction extends Resource {
     }
  
     
-    //FIXME: make "object" part of param ('owner' parameter)
-    //FIXME: make it: public void invoke(SmartPointer result, ListResource param){
-    //FIXME: make "result" part of param too ('writable' param)
-    //FIXME: add an exceptions param too 
-    //FIXME: add access bits (public/protected/etc)
-    //FIXME: add continuation as a param
+
     
     abstract public void invoke(SmartPointer result, Resource obj, Resource[] param);
     
@@ -39,6 +35,6 @@ abstract public class QFunction extends Resource {
     }
     
     //FIXME: should be native types
-    abstract public Class[] callSignature();
+    abstract public SignatureTypeResource callSignature();
     
 }

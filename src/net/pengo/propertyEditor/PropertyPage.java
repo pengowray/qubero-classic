@@ -8,8 +8,6 @@ package net.pengo.propertyEditor;
 
 
 import javax.swing.JPanel;
-
-import net.pengo.resource.Resource;
 /**
  *
  * @author  Smiley

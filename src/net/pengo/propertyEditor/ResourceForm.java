@@ -13,22 +13,23 @@ import javax.swing.JTree;
 import javax.swing.tree.DefaultMutableTreeNode;
 
 import net.pengo.resource.Resource;
+import net.pengo.resource.ResourceAlertListener;
 
-/**
- *
- * @author  Smiley
- */
-public class ResourceForm extends PropertiesForm {
+public class ResourceForm extends PropertiesForm implements ResourceAlertListener
+{
+
     //private OpenFile openFile;
     private Resource res;
     
     public ResourceForm(Resource res) {
         super();
         this.res = res;
+		
+		//fixme: this should be a weak reference!
+		res.addDeepAlertListener(this);
     }
     
     protected synchronized JTree getMenu() {
-        
         DefaultMutableTreeNode root = deepSources(res);
         JTree jt = new JTree(root);
         jt.setSelectionPath(jt.getPathForRow(0));
@@ -37,19 +38,20 @@ public class ResourceForm extends PropertiesForm {
     
     public DefaultMutableTreeNode deepSources(Resource r) {
         
-        //fixme: put all primaries onto one main page and make that the root
-    	PropertyPage[] pp = (PropertyPage[]) r.getPrimaryPages().toArray(new PropertyPage[0]);
-    	MultiPage mp = new MultiPage(this, pp, r.nameOrType());
+     	//PropertyPage[] pp = (PropertyPage[]) r.getPrimaryPages().toArray(new PropertyPage[0]);
+    	//MultiPage mp = new MultiPage(this, pp, r.nameOrType());
+        
+        ResourceMultiPage mp = new ResourceMultiPage(this, r);
     	DefaultMutableTreeNode resNode = new DefaultMutableTreeNode(mp);
     	
-    	// add pages as seperate nodes 
+    	// add pages as seperate nodes
     	// ...(dont bother.. we'll do them as a multipage)
 //    	for (Iterator iter = pp.iterator(); iter.hasNext();) {
 //    	    PropertyPage page = (PropertyPage) iter.next();
 //    	    page.setForm(this);
 //    	    DefaultMutableTreeNode dmtn = new DefaultMutableTreeNode(page);
 //    	    resNode.add(dmtn);
-//    	    
+//
 //    	}
     	
     	Resource[] source = r.getSources();
@@ -59,10 +61,22 @@ public class ResourceForm extends PropertiesForm {
 	        resNode.add(deepSources(resource));
 	    }
 	    
-	    return resNode; 
+	    return resNode;
     }
 	
-    
+	public void valueChanged(Resource updated)
+	{
+		//ResourceForm.this.rebuild();
+		//System.out.println("rebuild of "+ ResourceForm.this.res + " form DUE TO " + updated);
+		updateNav();
+		
+	}
+	
+
+	public void resourceRemoved(Resource removed)
+	{
+		updateNav();
+	}
     
     
 }

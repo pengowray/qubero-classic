@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Project version="7.0" slimMode="false">
+    <SourceDirectories>
+        <Directory relativePath="src" absolutePath="G:\peter\mydocs-current\project-moojasm\src\"/>
+    </SourceDirectories>
+    <ProjectDirectories>
+        <Directory relativePath="src" absolutePath="G:\peter\mydocs-current\project-moojasm\src\"/>
+    </ProjectDirectories>
+    <LibraryClassDirectories/>
+    <Targets active="1">
+        <Target name="Mooj" java2RuntimeVmType="" java2DebugVmType="CLASSIC">
+            <File relativePath="src/net/pengo/app/Mooj.java" absolutePath="G:\peter\mydocs-current\project-moojasm\src\net\pengo\app\Mooj.java"/>
+        </Target>
+        <Target name="Mooj" java2RuntimeVmType="" java2DebugVmType="CLASSIC">
+            <File relativePath="src/net/pengo/app/Mooj.java" absolutePath="G:\peter\mydocs-current\project-moojasm\src\net\pengo\app\Mooj.java"/>
+        </Target>
+    </Targets>
+    <CompilerOptions targetVM="1.4" generateDebugInfo="true" showCompilerWarnings="false" showDeprecationWarnings="false" languageVersion="JAVA_1_1" maximumHeapSize="128" otherOptions=""/>
+    <BuildExclusionPattern>CVS</BuildExclusionPattern>
+    <BuildExclusionPattern>SCCS</BuildExclusionPattern>
+    <Ant useAnt="true" additionalVmArguments="" buildTargets="backup" rebuildTargets="" additionalArguments="">
+        <AdditionalClasspaths/>
+        <BuildFile relativePath="build.xml" absolutePath="G:\peter\mydocs-current\project-moojasm\build.xml"/>
+        <WorkingDirectory relativePath="" absolutePath="G:\peter\mydocs-current\project-moojasm\"/>
+    </Ant>
+    <CompilationMappings>
+        <CompilationMapping type="COMPILATION" filter="">
+            <SourcePath relativePath="src" absolutePath="G:\peter\mydocs-current\project-moojasm\src\"/>
+            <DestinationPath relativePath="build" absolutePath="G:\peter\mydocs-current\project-moojasm\build\"/>
+        </CompilationMapping>
+    </CompilationMappings>
+    <VersionControl system="NONE"/>
+    <FileEncoding encoding="windows-1252" outputEncoding="windows-1252"/>
+</Project>

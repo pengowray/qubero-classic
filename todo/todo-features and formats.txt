@@ -1,6 +1,7 @@
 for v0.2
  - sequential + recursive + random access + dependent + compression definitions of parts of file
- - defintion -> xml -> definition
+ - arrays, unions.
+ - define new types (i.e. create default settings for existing types)
  - scoped type definition with inheritance
  - external main definition file
 D hex display
@@ -14,6 +15,8 @@ D display: tree of parts
  - backup files as .diff + save changes as diff (or patch and .reg files or cvs or rcs)
 
 for v0.3
+ - make everything take >4gb sizes, remove int-addressed arrays
+ - defintion -> xml -> definition
  - use java.nio ByteBuffer + Channels
  - "command line" commands / macros
  - keyboard editing (no mouse)
@@ -27,15 +30,17 @@ for v0.3
  - overview/summary view: show whole file as one screen w/ areas of text/binary/etc
  
 for 0.4
+ - 
  - BRASS (bedrock altered state server).
- - text only display
+ - text only (cursors) display
  
 initial chunk types to support:
  - internal types: template references
  - internal types: variables (defined within/from the template)
+ - java types: char, short, boolean, unicode string
  - java bytecode types (edit and display): int, long, reference, etc.
- - java types: char, short, boolean, unicode
- -  http://java.sun.com/docs/books/vmspec/2nd-edition/html/ClassFile.doc.html
+   http://java.sun.com/docs/books/vmspec/2nd-edition/html/ClassFile.doc.html
+   cafebabe decompiler: http://www.geocities.com/CapeCanaveral/Hall/2334/Programs/cafebabe.html
    class file types: u1, u2, u4,
    infos: cp_info, field_info, method_info, attribute_info
    arrays: count then array
@@ -46,8 +51,17 @@ initial chunk types to support:
  - table of constants
  - xml + schema: types, patterns, restrictions, enumerations, list types, unions, etc.
  - Simple Outline XML (SOX): http://www.langdale.com.au/SOX/
+ - persistence frameworks (Hibernate, Castor, and OJB)
  - python's pickled objects
-   see also: http://www.brpreiss.com/books/opus7/
+   see also: "Data Structures and Algorithms with Object-Oriented Design Patterns in Python"
+   http://www.brpreiss.com/books/opus7/
+ - Ruby's serialized objects (method dump, module Marshal)
+ - PERL: Data::Dumper::Dumper, Storable, FreezeThaw, Data::Dumper
+   http://perlmonks.thepen.com/Object%20Serialization%20Basics.html
+ - YAML serialization language. "YAML Ain't Markup Language"
+   http://www.yaml.org/spec/
+ - Squeak: Smalltalk snapshot, File Dictionary, ImageSegments, OmniBase, MinneStore, GemSqueak, Kats, and more
+   http://minnow.cc.gatech.edu/squeak/512
  - PyProtocols: http://peak.telecommunity.com/PyProtocols.html
  - truncated types (last 8 bits of a 32-bit float?)
  - Math.BigNumber
@@ -209,9 +223,12 @@ future formats:
    VIPS free image processing system "half way between Excel and Photoshop": http://www.vips.ecs.soton.ac.uk/
    http://ltilib.sourceforge.net/doc/homepage/index.shtml
  - jpeg: auto use same compression (work out current compression, even variable compression from photoshop)
- - rar / zip / jar / ace / bz2 / lzh / lzw / lzx / tar / z / gzip / cpio / ar / compress / pack / PAK (quake?) / cloop / zlib_deflate / zoo / arc / lzo / lzop / LIBZ / arj / cab / / ace / tar / GZip / UUE / ISO
+ - rar / zip / jar / ace / bz2 / lzh / lzw / lzx / tar / z / gzip / cpio / ar / compress / pack / PAK / cloop / zlib_deflate / zoo / arc / lzo / lzop / LIBZ / arj / cab / ace / tar / GZip / UUE / ISO / HAP + PAH / BWT algorithm / SIT (stuffit) / ASD / LZSS (algorithms) / SQX / PPM-based / GCA (G Compression Archiver)
+   http://datacompression.info/NonCommercialProgs.shtml
+   http://compression.ca/act-index.html
+ - IZArc: ACE, ARC, ARJ, BH, BZ2, CAB, ENC, GZ, HA, JAR, LHA, LZH, MBF, MIM, PAK, PK3, RAR, TAR, TBZ, TGZ, UUE, XXE, Z, ZIP, ZOO
    speed (adding/removing/decompressing), features and size comparison for above
- - encrypted files (pgp, css, etc,
+ - encrypted files (pgp, css, etc)
  - LaTeX
  - flash
  - javadoc viewer/editor!
@@ -221,6 +238,7 @@ future formats:
  - configuration files (.ini + unix, including new quota files)
  - DVD + subtitles + VCD (.VCD, .DAT)
  - fat12/fat16 (ask rob_ert.. or ww). Fat32, NTFS, EXT2, etc.
+ - fistgen (package of stackable templates).. filesystem templates? http://lwn.net/Articles/95730/
  - CIF Easy CD Creator image
  - ISO: the ISO 9660 CD-ROM file system standard
  - CD pit predictor. See where data would physically lay on a burnt CD.
@@ -298,9 +316,10 @@ future formats:
  - domain names (valid, available, whois, historical)
  - recipe management / database (auto calories, nutrition, categorise (vego, vegan...), variants, guess cooking times..)
  - Universal Dive Computer Format (UDCF)
- - persistence frameworks (Hibernate, Castor, and OJB)
  - Microsoft Tape Format which is used by NT Backup.
  - credit card checks.. see CCVS (Credit Card Verification System)
+ - magstripe cards
+   http://stripesnoop.sourceforge.net/
  - vcard
  - ipv6 structures
  - CORBA/IDL/ORB/IIOP
@@ -312,7 +331,7 @@ future formats:
  - "disk sherif" type applications that undo changes to hard drives
  - hibernate: http://www.hibernate.org
  - mail boxes.. import/export/convert various email boxen.. Pine, Evolution, Outlook, Eudora, Sylpheed, Thunderbird, etc
- - juice (byte code from UoC): http://www.modulaware.com/mdlt69.htm
+ - juice (byte code bytecode from UoC): http://www.modulaware.com/mdlt69.htm
 
 Content Management Systems: http://lwn.net/Articles/34007
   (see also: Open Source Content Management (OSCOM) Conference http://www.oscom.org/ )
@@ -337,7 +356,7 @@ priority programs to obsolete (in order):
  - java decompiler (javap)
  - diff tools (see below for list)
  - excel + open spreadsheets functionality (check out calc's java api stuff)
- - text formatters: vim, emacs
+ - text formatters: vim, emacs, jedit
  - source code formatters: leo [literate programming]
  - table formatting (word/excel, html, smart/auto formatting)
  - text editors: notepad + wordpad

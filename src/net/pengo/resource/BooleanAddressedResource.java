@@ -116,7 +116,7 @@ public class BooleanAddressedResource extends BooleanResource implements Address
 	    Data newdata = new ArrayData(valueBytes);
 	    //xxx: this is new.. must be changed in IntResource too
 	    //openFile.getEditableData().insertReplace(getSelectionResource().getSelection(), newdata);
-	    getSelectionResource().insertReplace(newdata);
+	    getSelectionResource().insertReplaceResize(newdata);
         } catch (java.io.IOException e) {
 	    //fixme
 	    e.printStackTrace();

@@ -240,5 +240,13 @@ public class HexTable extends JTable implements ResourceListener
     public void resourceTypeChanged(ResourceEvent e)
 	{
     }
+
+	/* (non-Javadoc)
+	 * @see net.pengo.resource.ResourceListener#resourceValueChanged(net.pengo.resource.ResourceEvent)
+	 */
+	public void resourceValueChanged(ResourceEvent e) {
+		// TODO Auto-generated method stub
+		
+	}
     
 }

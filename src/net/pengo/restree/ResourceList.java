@@ -2,9 +2,9 @@
  * ResourceList.java
  *
  * (as oppposed to ListResource)
- * 
+ *
  *  A list which will update trees automatically as items are added and removed.
- * 
+ *
  *  A ResourceFactory is used to turn objects into tree nodes
  *
  * @author Peter Halasz
@@ -72,6 +72,7 @@ public class ResourceList implements List {
     }
     
     public ListIterator listIterator() {
+		//fixme..
         return list.listIterator();
     }
     
@@ -187,6 +188,7 @@ public class ResourceList implements List {
     }
     
     public Iterator iterator() {
+		//fixme: NYI  properly
         return list.iterator();
     }
     

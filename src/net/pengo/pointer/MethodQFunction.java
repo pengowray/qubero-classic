@@ -1,21 +1,17 @@
 /*
  * Created on Jan 1, 2004
  *
- * To change the template for this generated file go to
- * Window - Preferences - Java - Code Generation - Code and Comments
  */
 package net.pengo.pointer;
 
 import java.lang.reflect.Method;
 
+import net.pengo.resource.JavaType;
 import net.pengo.resource.Resource;
-import net.pengo.resource.Resource;
+import net.pengo.resource.SignatureTypeResource;
 
 /**
  * @author Smiley
- *
- * To change the template for this generated type comment go to
- * Window - Preferences - Java - Code Generation - Code and Comments
  */
 public class MethodQFunction extends QFunction {
     private Method method;
@@ -48,12 +44,17 @@ public class MethodQFunction extends QFunction {
         }
     }
 
-    /* (non-Javadoc)
-     * @see net.pengo.pointer.QFunction#callSignature()
-     */
-    public Class[] callSignature() {
-        return method.getParameterTypes();
+    
+    public SignatureTypeResource callSignature() {
+        Class result = method.getDeclaringClass();
+        
+        Class[] param = method.getParameterTypes();
+        JavaType[] jparam = new JavaType[param.length];
+        for (int i=0; i<param.length; i++) jparam[i] = new JavaType(param[i]);
+        
+        return new SignatureTypeResource(new JavaType(result),null,jparam);
     }
+    
 
     public Resource[] getSources() {
         return null;

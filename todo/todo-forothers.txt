@@ -181,6 +181,21 @@ Mur:
  - <mur> will you add easter-egg tetris to it? :) [2003-14-12]
    <pengo> yes
    <pengo> just for you
+- spectrum selection
+<mur> one question, in the middle picture there are those bars, but you have selected some text, and it makes the blue, why are there the colours if they are not important while edited?
+ - dna:
+<mur> it'd be interesting if you had so much customizability that you coudl map certain values to T, G, C and A etc. and then even specify the spectrum, how it works
+<mur> pengo, and it'd be cool if it woudul be possible to organize the order of data (spectrums, values etc)<mur> like, if you were analysing DNA in it, you are probably more interested in other things than how many line breaks the file has
+<mur> it'd be interesting use for qubero, if you coudl compare 5 DNA raw data next to each other, select part and if it showed differences
+[22:46:56] <mur> i think select shoudl be more of highlight than to show selection
+[22:47:47] <mur> you could perhaps try how it woudl work if the spectrum selections had bars next to spectrum and so that you coudl see the spectrum<mur> hmm that woudl make it more different to interpret the spectrum
+[22:52:17] <mur> related to TGAC etc, you might have "adjust characterset" function
+[22:53:02] <mur> and "set of preferences" which woudl have the predefined or saved preferences of displaying information, charactersets etc
+
+
+gab:
+<gab> did you try to compile it with gcj+SwingWT ?
+
 
 Mathis:
   <Mathis> you could also use nasm or gas or wasm or tasm or masm
@@ -292,3 +307,10 @@ crunge using irc.freenode.net http://freenode.net/
 [21:59:00] <deluxe_247> www.hibernate.org
 [21:59:19] <crunge> deluxe_247: I'll check it out, thanks
 
+mrd is abcdefghij@pcp201395pcs.uprtnw01.nj.comcast.net * Mike
+mrd on #osdev 
+mrd using irc.freenode.net http://freenode.net/
+ - <mrd> I think that'd be nice: len, str = get_string();
+   <pengo> mrd: maybe i could do that with my casting engine
+   <pengo> for the casting.. if len and str are defined as an int and a byte array.. then get_string() could return a struct which can be cast into len and str.. programmer confirms via the IDE that's what they meant if it's ambiguous.. blah.. yeah it works cool :)
+ - <mrd> a suggestion, make an ability to add invisible tokens to numbers. I hate having numbers like 1000000 in code. it'd be nice to write 1_000_000 or 1,000,000 or something

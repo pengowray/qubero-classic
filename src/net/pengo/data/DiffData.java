@@ -13,7 +13,6 @@ import java.util.SortedSet;
 import java.util.TreeSet;
 import net.pengo.app.Cursor;
 import net.pengo.app.OpenFile;
-import net.pengo.resource.ResourceFactory;
 import net.pengo.restree.ResourceList;
 import net.pengo.restree.ResourceSortedSet;
 import net.pengo.selection.LongListSelectionModel;
@@ -116,9 +115,9 @@ public class DiffData extends EditableData {
         addMod(new OverwriteMod(data));
     }
     
-    public void insertReplace(LongListSelectionModel selection, Data newData) {
+    public LongListSelectionModel insertReplace(LongListSelectionModel selection, Data newData) {
         //FIXME: optimize with new Mod class
-        super.insertReplace(selection,newData);
+        return super.insertReplace(selection,newData);
     }
     
     protected void addMod(Mod mod){

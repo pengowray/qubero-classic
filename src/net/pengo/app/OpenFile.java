@@ -13,8 +13,6 @@ import javax.swing.event.EventListenerList;
 import net.pengo.data.Data;
 import net.pengo.data.DataListener;
 import net.pengo.data.EditableData;
-import net.pengo.pointer.JavaPointer;
-import net.pengo.pointer.SmartPointer;
 import net.pengo.resource.LiveSelectionResource;
 import net.pengo.resource.OpenFileResourceFactory;
 import net.pengo.resource.Resource;

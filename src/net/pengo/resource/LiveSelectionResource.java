@@ -35,6 +35,10 @@ public class LiveSelectionResource extends SelectionResource implements OpenFile
         return openFile.getSelectionModel();
     }    
     
+    public void setSelection(LongListSelectionModel sel){
+    	openFile.setSelectionModel(sel);
+    }
+    
     public Resource[] getSources()
     {
         //  xxx:

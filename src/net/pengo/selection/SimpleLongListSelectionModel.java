@@ -77,6 +77,11 @@ public class SimpleLongListSelectionModel implements LongListSelectionModel {
     
     public long[] getSelectionIndexes() {
         long length = lastIndex - firstIndex + 1;
+        
+        if (length <= 0) {
+        	return new long[0];
+        }
+        
         long[] indexes = new long[(int)length]; //FIXME: possible loss of precision. always a prob.
         for (int i = 0; i < length; i++ ) {
 	    indexes[i] = firstIndex + i;
@@ -153,5 +158,19 @@ public class SimpleLongListSelectionModel implements LongListSelectionModel {
 	    return null;
 	}
     }
-    
+
+	public LongListSelectionModel slice(long start, long length) {
+		if (start < 0) {
+			// trim pre 0
+			length = length + start; //note: start is negative
+			start = 0;
+		}
+		
+		if (start+length > (lastIndex-firstIndex) ) {
+			// trim tail
+			length = lastIndex-firstIndex;
+		}
+			
+		return new SimpleLongListSelectionModel(firstIndex+start, firstIndex+start+length);
+	}
 }

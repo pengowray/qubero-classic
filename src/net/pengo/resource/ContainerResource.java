@@ -23,6 +23,9 @@ public class ContainerResource extends Resource
 	}
 
 	public String valueDesc() {
+		if (o==null)
+			return "[NULL]";
+		
 		return o.toString();
 	}
 
@@ -35,6 +38,9 @@ public class ContainerResource extends Resource
 //	}
 	
 	public String getTypeName() {
+		if (o==null)
+			return "[NULL container]";
+		
 	    return shortTypeName(o.getClass());
 	}
 	
