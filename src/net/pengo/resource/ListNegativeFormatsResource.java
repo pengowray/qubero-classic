@@ -13,7 +13,7 @@ import net.pengo.pointer.SmartPointer;
  *
  * @author  Que
  */
-public class ListNegativeFormatsResource extends ListSingleChoiceResource{
+public class ListNegativeFormatsResource extends ListSingleChoiceResource {
    
     
     /** Creates a new instance of ListNegativeFormatsResource */
