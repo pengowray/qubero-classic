@@ -1,8 +1,31 @@
 /*
+
+Qubero, binary editor
+http://www.qubero.org
+Copyright (C) 2002-2004 Peter Halasz
+
+This program is free software; you can redistribute it and/or
+modify it under the terms of the GNU General Public License
+as published by the Free Software Foundation; either version 2
+of the License, or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+The GNU General Public License is distributed with this application, or is
+available at:
+- http://www.qubero.org/license.html
+- http://www.gnu.org/copyleft/gpl.html
+- or by writing to Free Software Foundation, Inc., 
+  59 Temple Place - Suite 330, Boston, MA  02111-1307, USA. 
+
+*/
+
+/*
  * Created on 19/01/2005
  *
- * TODO To change the template for this generated file go to
- * Window - Preferences - Java - Code Style - Code Templates
  */
 package net.pengo.hexdraw.layout;
 
@@ -11,14 +34,13 @@ import java.awt.Rectangle;
 
 import net.pengo.bitSelection.BitCursor;
 import net.pengo.bitSelection.BitSegment;
+import net.pengo.bitSelection.SegmentalBitSelectionModel;
 import net.pengo.data.Data;
 import net.pengo.splash.SimpleSize;
 
 /**
- * @author Que
+ * @author Peter Halasz
  * 
- * TODO To change the template for this generated type comment go to Window -
- * Preferences - Java - Code Style - Code Templates
  */
 public class RepeatSpacerSimple extends MultiSpacer {
 
@@ -109,8 +131,6 @@ public class RepeatSpacerSimple extends MultiSpacer {
 	public BitCursor bitIsHere(long x, long y,
 			net.pengo.hexdraw.layout.SuperSpacer.Round r, BitCursor bits) {
 		
-		
-		
 		if (isHorizontal()) {
 			    //FIXME: check both y too
 	    		long one = contents.getPixelWidth(bits(bits));
@@ -123,8 +143,9 @@ public class RepeatSpacerSimple extends MultiSpacer {
 	            	return bitLocation;
 	            } else {
 	            	where =  x /one; // round down, let contents do real rounding
+	            	long xOffset = one * where;
 	            	BitCursor bitLocation = (bits(bits)).multiply( (int) where );
-		            BitCursor contentLoc = contents.bitIsHere(x,y,r,bits(bits));
+		            BitCursor contentLoc = contents.bitIsHere(x-xOffset,y,r,bits(bits));
 		            
 		            return bitLocation.add(contentLoc);
 	            	
@@ -141,8 +162,9 @@ public class RepeatSpacerSimple extends MultiSpacer {
             	return bitLocation;
             } else {
             	where =  y /one; // round down, let contents do real rounding
+            	long yOffset = one * where;
             	BitCursor bitLocation = (bits(bits)).multiply( (int) where );
-	            BitCursor contentLoc = contents.bitIsHere(x,y,r,bits(bits));
+	            BitCursor contentLoc = contents.bitIsHere(x,y-yOffset,r,bits(bits));
 	            
 	            return bitLocation.add(contentLoc);
             }
@@ -150,13 +172,7 @@ public class RepeatSpacerSimple extends MultiSpacer {
 		
 	}
 	
-	/*
-	 * (non-Javadoc)
-	 * 
-	 * @see net.pengo.hexdraw.layout.SuperSpacer#paint(java.awt.Graphics,
-	 *         net.pengo.data.Data, net.pengo.bitSelection.BitSegment)
-	 */
-	public void paint(Graphics g, Data d, BitSegment seg) {
+	public void paint(Graphics g, Data d, BitSegment seg, SegmentalBitSelectionModel sel) {
 		BitCursor length = seg.getLength();
 		// check for empty
 		if (length.equals(BitCursor.zero))
@@ -228,7 +244,7 @@ public class RepeatSpacerSimple extends MultiSpacer {
 			BitCursor segStart = segEnd;
 			segEnd = segStart.add(bitLength);
 			
-			contents.paint(g, d, new BitSegment(segStart, segEnd));
+			contents.paint(g, d, new BitSegment(segStart, segEnd), sel);
 			
 			g.translate(xPixels, yPixels);
 			totalXChange += xPixels; 

@@ -1,7 +1,7 @@
 /**
  * DepLink.java
  *
- * @author Created by Omnicore CodeGuide
+ * @author  Peter Halasz
  */
 
 package net.pengo.dependency;

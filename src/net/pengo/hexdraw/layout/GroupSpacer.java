@@ -1,4 +1,29 @@
 /*
+
+Qubero, binary editor
+http://www.qubero.org
+Copyright (C) 2002-2004 Peter Halasz
+
+This program is free software; you can redistribute it and/or
+modify it under the terms of the GNU General Public License
+as published by the Free Software Foundation; either version 2
+of the License, or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+The GNU General Public License is distributed with this application, or is
+available at:
+- http://www.qubero.org/license.html
+- http://www.gnu.org/copyleft/gpl.html
+- or by writing to Free Software Foundation, Inc., 
+  59 Temple Place - Suite 330, Boston, MA  02111-1307, USA. 
+
+*/
+
+/*
  * PageSpacer.java
  *
  * all spacers except the TopSpacer will have fixed max sizes
@@ -14,13 +39,14 @@ import java.util.Iterator;
 
 import net.pengo.bitSelection.BitCursor;
 import net.pengo.bitSelection.BitSegment;
+import net.pengo.bitSelection.SegmentalBitSelectionModel;
 import net.pengo.data.Data;
 import net.pengo.splash.SimpleSize;
 
 
 /**
  *
- * @author  Que
+ * @author Peter Halasz
  */
 public class GroupSpacer extends MultiSpacer {
     
@@ -121,15 +147,33 @@ public class GroupSpacer extends MultiSpacer {
     //x and y are relative to this component. i.e. 0,0 is top left of this.
     public BitCursor bitIsHere(long x, long y, Round round, BitCursor bits) {
         //fixme: cache locations in tree
-        long yOffset = 0;
-        long nextOffset = 0;
-        for (SuperSpacer s : contents) {
-            nextOffset = s.getPixelHeight(bits);
-            if (y >= yOffset && y < nextOffset) {
-                return s.bitIsHere(x, y - yOffset, round, bits);
-            }
-            
-            yOffset = nextOffset;
+    	
+    	if (isHorizontal()) {
+    	
+	        long xOffset = 0;
+	        long nextOffset = 0;
+	        for (SuperSpacer s : contents) {
+	            nextOffset = xOffset + s.getPixelWidth(bits);
+	            if (x >= xOffset && x < nextOffset) {
+	                return s.bitIsHere(x - xOffset, y, round, bits);
+	            }
+	            
+	            xOffset = nextOffset;
+	        }
+        
+    	} else {
+
+        	long yOffset = 0;
+	        long nextOffset = 0;
+	        for (SuperSpacer s : contents) {
+	            nextOffset =yOffset +  s.getPixelHeight(bits);
+	            if (y >= yOffset && y < nextOffset) {
+	                return s.bitIsHere(x, y - yOffset, round, bits);
+	            }
+	            
+	            yOffset = nextOffset;
+	        }
+
         }
         
         return null; //fixme: error.. should have been in here?
@@ -235,7 +279,7 @@ public class GroupSpacer extends MultiSpacer {
     //public abstract Point whereGoes(BitCursor bit);
     
     // 0,0 is top left
-    public void paint(Graphics g, Data d, BitSegment seg) {
+    public void paint(Graphics g, Data d, BitSegment seg, SegmentalBitSelectionModel sel) {
         BitCursor len = seg.getLength();
         int totalXChange = 0;
         int totalYChange = 0;
@@ -257,7 +301,7 @@ public class GroupSpacer extends MultiSpacer {
             totalYChange += i.getYChange();
             
             //if (seg.getLength().compareTo())
-            sp.paint(g, d, seg);
+            sp.paint(g, d, seg, sel);
         }
         
         g.translate(-totalXChange, -totalYChange);
