@@ -35,6 +35,7 @@ public class ConstructorQFunction extends QFunction {
     
     /* obj always = null */
     public void invoke(SmartPointer result, Resource obj, Resource[] param) {
+	System.out.println("cons:" + cons);
         try {
             result.setValue((Resource)cons.newInstance(param));
         } catch (InstantiationException e) {
@@ -42,6 +43,8 @@ public class ConstructorQFunction extends QFunction {
             e.printStackTrace();
         } catch (InvocationTargetException e){
             e.printStackTrace();
+	    System.err.println("real cause:");
+	    e.getCause().printStackTrace();
         } catch (IllegalAccessException e) {
             e.printStackTrace();
         }

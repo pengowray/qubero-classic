@@ -1,5 +1,6 @@
 /*
- * SimpleLongListSelectionModel.java
+* Based on SimpleLongListSelectionModel
+  * SimpleLongListSelectionModel.java
  *
  * Created on 19 November 2002, 10:09
  */

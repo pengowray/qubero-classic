@@ -8,16 +8,29 @@ import net.pengo.hexdraw.original.Place;
 
 public class AsciiRenderer extends SeperatorRenderer {
 
+    private boolean hideHighAscii; // hide ascii > 127 and control characters (0
+    
     public AsciiRenderer(FontMetrics fm, int columnCount, boolean render) {
+	this(fm, columnCount, render, true);
+    }
+
+    public AsciiRenderer(FontMetrics fm, int columnCount, boolean render, boolean hideHighAscii) {
         super(fm, columnCount, render);
+	this.hideHighAscii = hideHighAscii;
     }
     
-    public static String byte2ascii(byte b)  {
-        //if (b <= 0x20)
-        //return " ";
-        
+    private String byte2ascii(byte b)  {
         //return Character.toString((char)b); //FIXME: do this some other way?
-        return (char)(((int)b) & 0xff) + "";
+
+	int unsigned = (((int)b) & 0xff);
+	//Character.is
+
+        if (hideHighAscii) {
+	    if (unsigned < 0x20 || unsigned >= 0x7F)
+		return "·";
+	}
+	
+        return (char)unsigned + "";
     }
     
     public void renderBytes( Graphics g, long lineNumber,
@@ -54,7 +67,10 @@ public class AsciiRenderer extends SeperatorRenderer {
     }
     
     public String toString() {
-        return "Ascii";
+	if (!hideHighAscii)
+	    return "Ascii (extended)";
+	
+	return "Ascii";
     }
 
 }

@@ -251,9 +251,9 @@ public class ResTree extends JTree implements ResourceListener, OpenFileListener
     
     protected DefaultMutableTreeNode findChild(DefaultMutableTreeNode parent, String child)
 	{
-		for (Enumeration enum = parent.children(); enum.hasMoreElements(); )
+		for (Enumeration enumu = parent.children(); enumu.hasMoreElements(); )
 		{
-			DefaultMutableTreeNode node = (DefaultMutableTreeNode)enum.nextElement();
+			DefaultMutableTreeNode node = (DefaultMutableTreeNode)enumu.nextElement();
 			if (child.equals(node.getUserObject()))
 			{
 				return node;

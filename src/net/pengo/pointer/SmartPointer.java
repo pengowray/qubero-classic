@@ -9,8 +9,9 @@ package net.pengo.pointer;
 import java.util.HashSet;
 
 import net.pengo.resource.Resource;
+import net.pengo.resource.ResourceAlertListener;
 
-public class SmartPointer extends Resource // extends QNodeResource
+public class SmartPointer extends Resource implements ResourceAlertListener // extends QNodeResource
 {
     protected Resource value;
     
@@ -32,11 +33,15 @@ public class SmartPointer extends Resource // extends QNodeResource
         if (this.value == value)
             return;
         
-        if (this.value != null)
+        if (this.value != null) {
             this.value.removeSink(this);
+	    this.value.removeAlertListenerer(this);
+	}
         
-        if (value != null)
+        if (value != null) {
             value.addSink(this);
+	    value.addAlertListenerer(this);
+	}
         
 //        if (this.value.equals(value)) {
 //            //FIXME: do not alert listeners ? .. should alert SOME type of listener
@@ -49,6 +54,15 @@ public class SmartPointer extends Resource // extends QNodeResource
         alertChangeListenerer();
     }
     
+    //propagate changes up to parent
+    public void valueChanged(Resource updated) {
+	alertChangeListenerer();
+    }
+    
+    public void resourceRemoved(Resource removed) {
+	//fixme: something something
+    }
+
     /** note: use getPrimarySource for what is being pointing directly to.
      *  getValue() will "evalute" a pointer (and any pointers it points to) to get a final value
      */

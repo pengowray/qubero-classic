@@ -33,7 +33,7 @@ public class DefaultSelectionResource extends SelectionResource
 
          //xxx: alert the others
      }
-
+	
      public SelectionData getSelectionData() {
         if (selData == null)
             selData = new SelectionData(getSelection(), openFile.getData());

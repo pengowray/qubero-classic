@@ -109,6 +109,9 @@ public class JavaType extends TypeResource {
     }
 
     public String valueDesc() {
+	if (theClass==null)
+	    return "(null)";
+	    
         return theClass.getName();
     }
 

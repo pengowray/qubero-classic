@@ -19,7 +19,7 @@ public class ContainerResource extends Resource
 	
 	public void doubleClickAction() {
 		super.doubleClickAction();
-        System.out.println("  " + o.getClass() + " -- " + o);
+	    //System.out.println("  " + o.getClass() + " -- " + o);
 	}
 
 	public String valueDesc() {

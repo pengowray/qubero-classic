@@ -44,7 +44,7 @@ public class IntValuePage extends EditablePage {
     
     
     public void saveOp() {
-		System.out.println("saveOp() IntValuePage for: " + res + "...");
+//		System.out.println("saveOp() IntValuePage for: " + res + "...");
         try {
 			System.out.println(" - setting value to: " + inputField.getText());
             res.setValue(inputField.getText());
@@ -52,13 +52,13 @@ public class IntValuePage extends EditablePage {
             //fixme
             e.printStackTrace();
         }
-		System.out.println(" - saveOp() complete.");
+//		System.out.println(" - saveOp() complete.");
     }
     
     public void buildOp() {
-		System.out.println("building IntValuePage for: " + res + "..." );
+		//System.out.println("building IntValuePage for: " + res + "..." );
         inputField.setText( res.getValue() + "" );
-		System.out.println(" - build complete.");
+		//System.out.println(" - build complete.");
     }
     
     public boolean isValid() {

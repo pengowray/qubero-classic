@@ -14,19 +14,18 @@
 
 package net.pengo.resource;
 
+import java.util.List;
 import net.pengo.pointer.SmartPointer;
 import net.pengo.pointer.JavaPointer;
 import net.pengo.propertyEditor.PropertyPage;
 import net.pengo.propertyEditor.ListSingleChoicePage;
 
-
-
 public class ListSingleChoiceResource extends Resource
 {
-    public final SmartPointer choiceP = new JavaPointer("net.pengo.resource.IntResource");
-	public final SmartPointer listP = new JavaPointer("net.pengo.resource.ListResource");
+    public final SmartPointer choiceP = new JavaPointer(net.pengo.resource.IntResource.class);
+    public final SmartPointer listP = new JavaPointer(net.pengo.resource.ListResource.class);
 
-	public ListSingleChoiceResource(IntResource choice, ListResource list) {
+    public ListSingleChoiceResource(IntResource choice, ListResource list) {
         choiceP.addSink(this);
         choiceP.setName("Choice");
         setChoice(choice);
@@ -61,7 +60,16 @@ public class ListSingleChoiceResource extends Resource
 		return new ListSingleChoicePage(this);
 	}
 	
-	
+    public List getPrimaryPages() {
+        List pp = super.getPrimaryPages();
+	pp.add(new ListSingleChoicePage(this));
+        return pp;
+    }	
+    
+    public String valueDesc() {
+	//fixme: maybe ok
+        return getList().elementAt(getChoice()).valueDesc();
+    }
 	
 }
 

@@ -38,7 +38,9 @@ public class IntPrimativeResource extends IntResource
     }
     
     public void setValue(BigInteger value) {
+	System.out.println("int.prim set value: " + value);
         this.value = value;
+	alertChangeListenerer();
     }
     
 }

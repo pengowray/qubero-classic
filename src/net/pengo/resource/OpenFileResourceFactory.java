@@ -5,6 +5,7 @@
  */
 
 package net.pengo.resource;
+
 import java.util.Collection;
 import java.util.List;
 import net.pengo.app.OpenFile;
@@ -21,16 +22,16 @@ public class OpenFileResourceFactory extends ResourceFactory {
     }
     
     public Resource wrap(Object o) {
-        if (o instanceof LongListSelectionModel)
-            return wrap((LongListSelectionModel)o);
-        
         if (o instanceof OpenFile)
             return wrap((OpenFile)o);
         
         if (o instanceof Resource)
             return wrap((Resource)o);
         
-        if (o instanceof Collection)
+        if (o instanceof LongListSelectionModel)
+            return wrap((LongListSelectionModel)o);
+
+	if (o instanceof Collection)
             return wrap((Collection)o);
         
         //if (o instanceof Selection)

@@ -19,7 +19,8 @@ import net.pengo.propertyEditor.ResourceForm;
 
 public class IntAddressedResource extends IntResource implements AddressedResource {
     public final SmartPointer selResP = new JavaPointer("net.pengo.resource.SelectionResource"); //private SelectionResource selRes;
-    public final SmartPointer signedResP = new JavaPointer("net.pengo.resource.IntResource"); //private IntResource signedRes;
+    //public final SmartPointer signedResP = new JavaPointer("net.pengo.resource.IntResource"); //private IntResource signedRes;
+    public final SmartPointer signChoiceP = new JavaPointer("net.pengo.resource.ListNegativeFormatsResource");
     public final SmartPointer allowResizeP  = new JavaPointer("net.pengo.resource.BooleanResource");
     
     //fixme: separate "allowShrink" and "allowGrow"?
@@ -35,16 +36,17 @@ public class IntAddressedResource extends IntResource implements AddressedResour
         this(selRes, IntResource.TWOS_COMP);
     }
     
-    public IntAddressedResource(SelectionResource selRes, IntResource signedRes) {
+    public IntAddressedResource(SelectionResource selRes, ListSingleChoiceResource signedRes) {
         super();
         
         selResP.addSink(this);
         selResP.setName("Selection");
         setSelectionResource(selRes);
         
-        signedResP.addSink(this);
-        signedResP.setName("Negatives");
-        setSignedRes(signedRes);
+        signChoiceP.addSink(this);
+        signChoiceP.setName("Negatives");
+        setSignChoice(signedRes);
+        //getSigned
         
         allowResizeP.addSink(this);
         allowResizeP.setName("Allow resize");
@@ -52,18 +54,24 @@ public class IntAddressedResource extends IntResource implements AddressedResour
         
         //new IntAddressedResourcePropertiesForm(this).show();
     }
+
+    public IntAddressedResource(SelectionResource selRes, IntResource signed) {
+        
+        this(selRes, new ListNegativeFormatsResource(signed));
+    }
     
     public IntAddressedResource(SelectionResource selRes, int signed) {
+        
         this(selRes, new IntPrimativeResource((long)signed));
     }
     
     public Resource[] getSources() {
-        return new Resource[]{selResP, signedResP, allowResizeP};
+        return new Resource[]{selResP, signChoiceP, allowResizeP};
     }
     
     //fixme: does this make the above redundant? this is dodgy.
     public JavaPointer[] getJPointers() {
-        return new JavaPointer[]{(JavaPointer)selResP, (JavaPointer)signedResP, (JavaPointer)allowResizeP};
+        return new JavaPointer[]{(JavaPointer)selResP, (JavaPointer)signChoiceP, (JavaPointer)allowResizeP};
     }
     
     public SelectionResource getSelectionResource() {
@@ -71,15 +79,26 @@ public class IntAddressedResource extends IntResource implements AddressedResour
     }
     
     public void setSelectionResource(SelectionResource selRes) {
+	alertChangeListenerer();
         selResP.setValue(selRes);
     }
     
+    // convinence method / backwards compatibility
     public IntResource getSignedRes() {
-        return (IntResource)signedResP.evaluate();
+        return (IntResource)getSignChoice().getChoice().evaluate();
     }
     
+    // convinence method / backwards compatibility
     public void setSignedRes(IntResource signedRes) {
-        signedResP.setValue(signedRes);
+         getSignChoice().choiceP.setValue(signedRes);
+    }
+
+    public ListSingleChoiceResource getSignChoice() {
+        return (ListSingleChoiceResource)signChoiceP.evaluate();
+    }
+    
+    public void setSignChoice(ListSingleChoiceResource choice) {
+        signChoiceP.setValue(choice);
     }
     
     public void setSigned(int signage) {
@@ -206,6 +225,7 @@ public class IntAddressedResource extends IntResource implements AddressedResour
         Data newdata = new ArrayData(b);
         //openFile.getEditableData().insertReplace(sel, newdata);
         alertBinaryListener(newdata);
+	alertChangeListenerer(); // need both?
         //System.out.println("replacing: " + sel.getMinSelectionIndex() + "-" + sel.getMaxSelectionIndex());
     }
     

@@ -10,18 +10,29 @@ public class HexRenderer extends SeperatorRenderer {
     
     //FIXME: allow setting of groupings widths
     
-    int[] hexStart; // cached/lazy
-    int base;
-    boolean zeropad = true; // pad short numbers with 0's
+    private int[] hexStart; // cached/lazy
+    private int base;
+    private boolean zeropad = true; // pad short numbers with 0's
+    private boolean showPrintables = false;
+    private boolean showSpecials = false;  //fixme: should have a seperate option whether to show \a (0x07) and \v (0x0b)
+
+    private String specials = "\b\f\n\r\t\0\007\013";
     
-    public HexRenderer(FontMetrics fm, int columnCount, boolean render, int base, boolean zeropad) {
+    
+    public HexRenderer(FontMetrics fm, int columnCount, boolean render, int base, boolean zeropad,  boolean showPrintables, boolean showSpecials) {
         super(fm,columnCount,render);
         setBase(base);
         setZeropad(zeropad);
+	setShowPrintables(showPrintables);
+	setShowSpecials(showSpecials);
+    }
+    
+    public HexRenderer(FontMetrics fm, int columnCount, boolean render, int base, boolean zeropad) {
+	this(fm,columnCount,render,base,zeropad,false,false);
     }
         
     public HexRenderer(FontMetrics fm, int columnCount, boolean render) {
-        this(fm,columnCount,render,16,true);
+        this(fm,columnCount,render,16,true,false,false);
     }
     
     public void setBase(int base) {
@@ -30,6 +41,14 @@ public class HexRenderer extends SeperatorRenderer {
     
     public void setZeropad(boolean zeropad) {
         this.zeropad = zeropad;
+    }
+
+    public void setShowPrintables(boolean showPrintables) {
+        this.showPrintables = showPrintables;
+    }
+    
+    public void setShowSpecials(boolean showSpecials) {
+        this.showSpecials = showSpecials;
     }
     
     // longest length for a byte "symbol"
@@ -41,17 +60,43 @@ public class HexRenderer extends SeperatorRenderer {
     //FIXME: make this a static lookup
     private String byte2hex(byte b) {
         int unsigned = ((int)b & 0xff);
-        String hex = Integer.toString(unsigned, base);
+	boolean dozeropad; 
+	
+        String hex;
+
+	// note: code kinda duplicated in AsciiRenderer
+	if (showPrintables && (unsigned >= 0x20 && unsigned < 0x7F)) {
+	    // printable character
+	    hex = (char)unsigned + "";
+	    dozeropad = false;
+	} else if (showSpecials && specials.indexOf(unsigned) != -1) {
+	    if (unsigned=='\b') hex = "\\b";
+	    else if (unsigned=='\f') hex = "\\f";
+	    else if (unsigned=='\n') hex = "\\n";
+	    else if (unsigned=='\r') hex = "\\r";
+	    else if (unsigned=='\t') hex = "\\t";
+	    else if (unsigned=='\0') hex = "\\0";
+	    else if (unsigned=='\007') hex = "\\a"; // note: \a is not in java
+	    else if (unsigned=='\013') hex = "\\v"; // 0x0b, note: \v is not in java
+	    else hex = "??"; // error
+	    dozeropad = false;
+	} else {
+	    //usual case
+	    hex = Integer.toString(unsigned, base); 
+	    dozeropad = zeropad;
+	}
+	
         
         int padlen = maxChars() - hex.length(); 
         for (int i=0; i<padlen; i++){
-            if (zeropad) {
+            if (dozeropad) {
                 hex = "0"+hex;
             } else {
                 hex = " "+hex;
             }
         }
         
+	
         return hex;
     }
         
@@ -138,7 +183,15 @@ public class HexRenderer extends SeperatorRenderer {
     }
     
     public String toString() {
-        if (base==16)
+	if (showPrintables && showSpecials)
+	    return "character display (" + base(base) + ")";
+	
+	return base(base);
+	
+    }
+    
+    private static String base(int base) {
+	if (base==16)
             return "Hex";
         
         if (base==10)
@@ -151,6 +204,7 @@ public class HexRenderer extends SeperatorRenderer {
             return "Binary";
 
         return "base " + base;
+
     }
 
 }

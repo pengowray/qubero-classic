@@ -18,7 +18,7 @@ public class CallSignature extends Resource {
     
     // TypeResources 
     public final JavaPointer subject = new JavaPointer("net.pengo.resource.TypeResource");
-    public final ListResource parameters = new ListResource("net.pengo.resource.TypeResource");
+    public final ListResource parameters = new ListPrimativeResource("net.pengo.resource.TypeResource");
     public final JavaPointer returnValue = new JavaPointer("net.pengo.resource.TypeResource");
     
     // these must be types compatible with QFunction's Type 

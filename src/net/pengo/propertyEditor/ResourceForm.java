@@ -40,7 +40,10 @@ public class ResourceForm extends PropertiesForm implements ResourceAlertListene
         
      	//PropertyPage[] pp = (PropertyPage[]) r.getPrimaryPages().toArray(new PropertyPage[0]);
     	//MultiPage mp = new MultiPage(this, pp, r.nameOrType());
-        
+        if (r==null) {
+	    return new DefaultMutableTreeNode("[null]");
+	}
+	
         ResourceMultiPage mp = new ResourceMultiPage(this, r);
     	DefaultMutableTreeNode resNode = new DefaultMutableTreeNode(mp);
     	

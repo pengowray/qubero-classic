@@ -51,12 +51,12 @@ public class OpenClassAction extends AbstractAction {
 					int totalEntries = zf.size();
 					int count = (new Random().nextInt(totalEntries));
 					
-					Enumeration enum = zf.entries();
+					Enumeration enumu = zf.entries();
 					while (count > 1) {
-						enum.nextElement();
+						enumu.nextElement();
 						count--;
 					}
-					ZipEntry ze = (ZipEntry)enum.nextElement();
+					ZipEntry ze = (ZipEntry)enumu.nextElement();
 					gui.open(new SmallFileData(zf.getInputStream(ze),ze.getName()));
 				}
 			}

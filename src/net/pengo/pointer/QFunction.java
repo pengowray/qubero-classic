@@ -30,6 +30,7 @@ abstract public class QFunction extends Resource {
     /** for your convenience */
     public SmartPointer invoke(Resource obj, Resource[] param){
         SmartPointer sp = new SmartPointer();
+	System.out.println("object:" + obj + ", param[0]:" + param[0]);
         invoke(sp, obj, param);
         return sp;
     }
