@@ -35,10 +35,25 @@ public class UnitSpacer extends SingleSpacer {
     }
     
     public long getPixelWidth(BitCursor bits) {
-        return tileSet.maxWidth();
+    	if (bits.equals(BitCursor.zero))
+    		return 0;    	
+
+    	
+        return getMaxPixelWidth();
     }
     
     public long getPixelHeight(BitCursor bits) {
+    	if (bits.equals(BitCursor.zero))
+    		return 0;    	
+    	
+    	return getMaxPixelHeight();
+    }
+
+    public long getMaxPixelWidth() {
+    	return tileSet.maxWidth();
+    }
+    
+    public long getMaxPixelHeight() {
     	return tileSet.maxHeight();
     }
     
@@ -73,8 +88,8 @@ public class UnitSpacer extends SingleSpacer {
     		if (seg.getLength().compareTo(bitCount) > 0) {
     			//crop seg to bitLength
     			seg = new BitSegment(seg.firstIndex, seg.firstIndex.add(bitCount));
-    		}
     		//System.out.println("old seg:" + seg + " tile.bitCount:" + bitCount + " cropped:" + croppedSeg);
+    		}
     		
     		tileSet.draw(g, d.readBitsToInt(seg));
 		} catch (Exception e) {

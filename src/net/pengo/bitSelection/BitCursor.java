@@ -17,6 +17,10 @@ public class BitCursor implements Comparable {
     private int bitOffset;
     //public static void NULL_BIT_CURSOR = new BitCursor {}
     
+	public static final BitCursor zero = new BitCursor();
+	public static final BitCursor oneByte = new BitCursor(1,0);
+	public static final BitCursor oneBit = new BitCursor(0,1);
+	
     /** Creates a new instance of BitCursor */
     public BitCursor() {
         byteOffset = 0;
@@ -41,6 +45,7 @@ public class BitCursor implements Comparable {
     public BitCursor(long byteOffset, int bitOffset) {
         this.byteOffset = byteOffset ;
         this.bitOffset = bitOffset;
+        normalize();
     }
     
     /**
@@ -173,7 +178,8 @@ public class BitCursor implements Comparable {
     //}
     
     public BitCursor multiply(int multiplyBy) {
-        return new BitCursor(byteOffset * multiplyBy, bitOffset * multiplyBy);
+        return new BitCursor(byteOffset * multiplyBy, 
+        		bitOffset * multiplyBy);
     }
 
     public BitCursor mod(BitCursor mod) {

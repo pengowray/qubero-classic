@@ -15,6 +15,8 @@ import java.awt.Graphics;
 import javax.swing.JPanel;
 
 import net.pengo.app.ActiveFile;
+import net.pengo.app.ActiveFileEvent;
+import net.pengo.app.ActiveFileListener;
 import net.pengo.bitSelection.BitCursor;
 import net.pengo.bitSelection.BitSegment;
 import net.pengo.bitSelection.BitSelectionEvent;
@@ -25,7 +27,7 @@ import net.pengo.data.Data;
  *
  * @author  Que
  */
-public class MainPanel extends JPanel implements BitSelectionListener {
+public class MainPanel extends JPanel implements BitSelectionListener, ActiveFileListener {
     /**
 	 * Comment for <code>serialVersionUID</code>
 	 */
@@ -46,25 +48,39 @@ public class MainPanel extends JPanel implements BitSelectionListener {
     	defaultSize = 11;
     	TextTileSet tiles = new TextTileSet("hex", false);
     	UnitSpacer unit = new UnitSpacer(tiles);
-    	
-    	SuperSpacer[] lineContents = new SuperSpacer[] { 
-        		unit, unit, unit, unit };
-    	
-    	/*
-    	GroupSpacer line = new GroupSpacer();
-    	line.setContents(lineContents);
-        line.setLength(new BitCursor(0,4)); //shouldn't need...? or should it?-
-        line.setHorizontal(false);
+
+        RepeatSpacer row = new RepeatSpacer();
+        row.setHorizontal(true);
+        row.setContents(unit);
+        row.setMaxRepeats(32);
         
-        spacer = line;
-        */
+    	GroupSpacer rowWrap = new GroupSpacer();
+    	rowWrap.setContents(new SuperSpacer[] { row } );
+    	rowWrap.setLength(new BitCursor(16,0));
+    	//rowWrap.setHorizontal(false); // n/a
 
         RepeatSpacer column = new RepeatSpacer();
-        column.setHorizontal(true);
-        column.setContents(unit);
+        column.setHorizontal(false);
+        //column.setContents(rowWrap);
+        column.setContents(row);
+        
+
+
+    	SuperSpacer[] pageContents = new SuperSpacer[] { 
+        		column, column };
+
+    	GroupSpacer page = new GroupSpacer();
+    	page.setContents(pageContents);
+    	//page.setContents(pageContents);
+    	//page.setLength(new BitCursor(0,4)); //shouldn't need...? or should it?-
+    	page.setHorizontal(true);
+        
+//        spacer = page;
         
         spacer = column;
-    	
+        
+        //spacer = row;
+        
     	recalc();
     }
     public void loadDefaults_proper() {
@@ -107,10 +123,15 @@ public class MainPanel extends JPanel implements BitSelectionListener {
     		return;
     	
     	BitCursor len = activeFile.getActive().getData().getBitLength();
-    	Dimension size = new Dimension((int) spacer.getPixelWidth(len), (int) spacer.getPixelWidth(len));
+    	Dimension size = new Dimension((int) spacer.getPixelWidth(len), (int) spacer.getPixelHeight(len));
     	setMinimumSize(size);
     	setMaximumSize(size);
+    	setPreferredSize(size);
     	setSize(size);
+    	System.out.println("size:" + size);
+    	//doesn't help
+    	invalidate();
+    	repaint();
     }
     
     
@@ -140,6 +161,7 @@ public class MainPanel extends JPanel implements BitSelectionListener {
     public void setActiveFile(ActiveFile activeFile) {
         this.activeFile = activeFile;
         activeFile.getActive().getSelection().addBitSelectionListener(this);
+        activeFile.addActiveFileListener(this);
         recalc();
     }
     
@@ -149,11 +171,43 @@ public class MainPanel extends JPanel implements BitSelectionListener {
     }
     
     public void paintComponent(Graphics g) {
+    	super.paintComponent(g);
+    	
     	Data d = activeFile.getActive().getData();
     	
     	//d.
     	spacer.paint(g, activeFile.getActive().getData(), 
     			new BitSegment(new BitCursor(), d.getBitLength()) );
     }
+
+	public void activeChanged(ActiveFileEvent e) {
+		recalc();
+		
+	}
+
+	public void openFileAdded(ActiveFileEvent e) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	public void openFileRemoved(ActiveFileEvent e) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	public void openFileNameChanged(ActiveFileEvent e) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	public boolean readyToCloseOpenFile(ActiveFileEvent e) {
+		// TODO Auto-generated method stub
+		return true;
+	}
+
+	public void closedOpenFile(ActiveFileEvent e) {
+		// TODO Auto-generated method stub
+		
+	}
     
 }

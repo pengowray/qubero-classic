@@ -30,7 +30,11 @@ public abstract class SuperSpacer {
     
     public abstract long getPixelWidth(BitCursor bits);
     public abstract long getPixelHeight(BitCursor bits);
-    
+
+    /** the max or default width/height */
+    //public abstract long getMaxPixelWidth();
+    //public abstract long getMaxPixelHeight();
+
     public abstract BitCursor getBitCount(BitCursor bits);
     
     //public abstract long subIsHere(int x, int y, Round round);

@@ -211,7 +211,7 @@ public abstract class Data implements Comparable {
 
         int bytesInUnit = 1+ ((unitSize+xBit)/8); // how many bytes will we need to read
 
-        System.out.println("reading " + xByte);
+        //System.out.println("reading " + xByte);
         byte[] bytes = readByteArray(xByte, bytesInUnit);
 
         int readBytes = 0;

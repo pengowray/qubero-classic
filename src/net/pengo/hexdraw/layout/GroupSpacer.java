@@ -44,6 +44,10 @@ public class GroupSpacer extends MultiSpacer {
     //public abstract long getDeepSubSpacerCount();
     
     public long getPixelWidth(BitCursor bits) {
+    	System.out.println("bits:" + bits);
+    	if (bits.equals(BitCursor.zero))
+    		return 0;    	
+    	
         //fixme: cache result
         //fixme: messy
         
@@ -70,6 +74,9 @@ public class GroupSpacer extends MultiSpacer {
     }
     
     public long getPixelHeight(BitCursor bits) {
+    	if (bits.equals(BitCursor.zero))
+    		return 0;    	
+    	
         if (bits.equals(getBitCount(bits))) {
             //return cached value
         }
@@ -103,7 +110,8 @@ public class GroupSpacer extends MultiSpacer {
     
     // AKA max bit count
     public BitCursor getBitCount(BitCursor bits) {
-        return length;
+    	return getLength();
+        //return length;
     }
     
     //public long subIsHere(int x, int y, Round round);
@@ -132,8 +140,8 @@ public class GroupSpacer extends MultiSpacer {
 
             int xChange = 0;
             int yChange = 0;
-            int totalXChange = 0;
-            int totalYChange = 0;
+//            int totalXChange = 0;
+//            int totalYChange = 0;
             
             Point next = null;
             
@@ -156,11 +164,11 @@ public class GroupSpacer extends MultiSpacer {
                 
                 if (pos >= 0) {
                     if (horizontal) {
-                        xChange += contents[(int)pos].getPixelWidth(bits); // if horizontal spacer
-                        totalXChange += xChange;
+                        xChange = (int)contents[(int)pos].getPixelWidth(bits); // if horizontal spacer
+//                        totalXChange += xChange;
                     } else {
                         yChange = (int)contents[(int)pos].getPixelHeight(bits);
-                        totalYChange += yChange;
+//                        totalYChange += yChange;
                     }
                     
                     next = null;
@@ -203,16 +211,20 @@ public class GroupSpacer extends MultiSpacer {
             public int getYChange() {
                 return yChange;
             }
-            public int getTotalXChange() {
-                return totalXChange;
-            }
-            public int getTotalYChange() {
-                return totalYChange;
-            }
+//            public int getTotalXChange() {
+//                return totalXChange;
+//            }
+//            public int getTotalYChange() {
+//                return totalYChange;
+//            }
 
 			public BitCursor getBitOffset() {
 				//fixme?
 				return new BitCursor();
+			}
+
+			public void init(BitSegment range, long startPos) {
+				// TODO / FIXME 
 			}
             
         };
@@ -224,6 +236,8 @@ public class GroupSpacer extends MultiSpacer {
     // 0,0 is top left
     public void paint(Graphics g, Data d, BitSegment seg) {
         BitCursor len = seg.getLength();
+        int totalXChange = 0;
+        int totalYChange = 0;
         
         // check for empty
         if (len.equals(new BitCursor())) // fixme: optimise
@@ -238,14 +252,20 @@ public class GroupSpacer extends MultiSpacer {
             //System.out.println("  " + sp + " seg:" + seg);
             
             g.translate(i.getXChange(), i.getYChange());
+            totalXChange += i.getXChange();
+            totalYChange += i.getYChange();
+            
             //if (seg.getLength().compareTo())
             sp.paint(g, d, seg);
         }
         
-        g.translate(-i.getTotalXChange(), -i.getTotalYChange());
+        g.translate(-totalXChange, -totalYChange);
     }
     
 	public BitCursor getLength() {
+		if (length == null)
+			System.out.println("error: length not set on GroupSpacer!");
+		
 		return length;
 	}
 	public void setLength(BitCursor length) {
