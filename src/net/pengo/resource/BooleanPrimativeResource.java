@@ -9,6 +9,7 @@ package net.pengo.resource;
 import net.pengo.app.OpenFile;
 import net.pengo.restree.ResourceList;
 import net.pengo.propertyEditor.BooleanPrimativeResourcePropertiesForm;
+import net.pengo.dependency.QNode;
 
 
 public class BooleanPrimativeResource  extends BooleanResource
@@ -20,6 +21,11 @@ public class BooleanPrimativeResource  extends BooleanResource
         this.value = value;
     }
 
+	public QNode[] getSources() {
+		// primatives can have no sources.
+		return new QNode[]{};
+	}
+	
     public boolean isPrimative() {
 	return true;
     }

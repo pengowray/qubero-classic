@@ -2,9 +2,10 @@ Name:
  - Qubero (quartz bedrock) (BRQ/QUBERO)
  - quartz syntax (QSYN)
  - templatation / templater
-
+ - hexellent
+ 
 Qubero is: (subtitle)
- - Buzzword: Table based, declarative, optimisable, OO, visualising, vertical development, compiling, PnP, bean-like, templating, collaboration
+ - Buzzword: Table based, declarative, optimisable, OO, visualising, vertical development, compiling, bean-like, templating, collaborative
  - Noun: compiler/modeller/development environment/architecture/technology/assembler
  - Vertical Modeller/Assembler VMA
  - Visual templating compiler

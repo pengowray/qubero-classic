@@ -1,5 +1,5 @@
 /**
- * QNode, for Qubero Node. 
+ * QNode, for Qubero Node.
  * A node that can tell you what its sources are, and how many sinks it's got (for now)
  *
  * @author Peter Halasz

@@ -26,9 +26,6 @@ import java.awt.event.*;
 public class AddressPage extends MethodSelectionPage {
     private AddressedResource res;
     
-    private JRadioButton simpleRadio;
-    private JRadioButton multiRadio;
-    
     /** Creates a new instance of AddressPage */
     public AddressPage(AddressedResource res, AbstractResourcePropertiesForm form) {
 	super(form, new PropertyPage[] {new SimpleAddressPage(res,form), new TextOnlyPage("Multi-selection","NYI"), new TextOnlyPage("Empty selection","NYI") }, "Address");

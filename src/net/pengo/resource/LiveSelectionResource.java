@@ -11,8 +11,11 @@ import net.pengo.restree.ResourceList;
 import net.pengo.selection.LongListSelectionEvent;
 import net.pengo.selection.LongListSelectionModel;
 import net.pengo.selection.Segment;
+import net.pengo.dependency.QNode;
 
-public class LiveSelectionResource extends SelectionResource implements OpenFileListener {
+public class LiveSelectionResource extends SelectionResource implements OpenFileListener
+{
+	
     private SelectionData selData; // cache thing
     
     public LiveSelectionResource(OpenFile openFile) {
@@ -21,9 +24,14 @@ public class LiveSelectionResource extends SelectionResource implements OpenFile
     }
     
     public LongListSelectionModel getSelectionModel() {
-	return openFile.getSelectionModel();
+		return openFile.getSelectionModel();
     }
     
+	public QNode[] getSources()
+	{
+		//  xxx:
+		return new QNode[]{};
+	}
     public SelectionData getSelectionData() {
         if (selData == null)
             selData = new SelectionData(getSelection(), openFile.getData());

@@ -45,7 +45,7 @@ public class SetTypePage extends EditablePage {
     
     public void saveOp() {
         res.setSigned( type.getSelectedIndex() );
-        System.out.println("setting sign to: " + type.getSelectedIndex());
+        //System.out.println("setting sign to: " + type.getSelectedIndex());
     }
     
     public String toString() {

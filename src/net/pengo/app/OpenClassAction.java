@@ -38,11 +38,14 @@ public class OpenClassAction extends AbstractAction {
 			String ps = System.getProperty("path.separator");
 			String[] scp = cp.split(ps);
 			String failed = "";
+			//System.out.println("sun.boot.class.path: "+ cp);
 			for (int i=0; i<scp.length; i++) {
 				File dir = new File(scp[i]);
 				File rtjar = dir;
 				failed += "nondir:" + rtjar + "\r\n";
-				if (rtjar.getName().equalsIgnoreCase("rt.jar")) {
+				//System.out.print(rtjar.getName() + ", ");
+				//note: OSX (apple jvm 1.4.1_01) has "classes.jar".instead of "rt.jar"
+				if (rtjar.getName().equalsIgnoreCase("rt.jar") || rtjar.getName().equalsIgnoreCase("classes.jar") ) {
 					//gui.open(rtjar.getAbsolutePath());
 					ZipFile zf = new ZipFile(rtjar);
 					

@@ -10,7 +10,7 @@ package net.pengo.propertyEditor;
 import net.pengo.app.*;
 import net.pengo.selection.*;
 import net.pengo.data.*;
-import net.pengo.resource.*;
+
 
 import java.util.*;
 import java.awt.*;

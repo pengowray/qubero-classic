@@ -22,9 +22,10 @@ public class BooleanAddressedResourcePropertiesForm extends AbstractResourceProp
     
     protected PropertyPage[] getMenu() {
         return new PropertyPage[] {
-            new SetBooleanPage(boolRes, this),
-	    new AddressPage(boolRes, this)
-		
+	    new SetBooleanPage(boolRes, this),
+		new AddressPage(boolRes, this),
+		new BooleanRbitPage(boolRes, this),
+		new QNodePage(boolRes),
         };
     }
     

@@ -14,8 +14,17 @@ import net.pengo.data.*;
 
 
 import java.util.*;
+import net.pengo.dependency.QNode;
 
-public class AddressResource extends SelectionResource {
+public class AddressResource extends SelectionResource
+{
+	
+
+	public QNode[] getSources()
+	{
+		return new QNode[]{address, length};
+	}
+	
     private IntResource address;
     private IntResource length;
 

@@ -13,21 +13,21 @@ import net.pengo.resource.*;
 
 import java.util.*;
 import java.awt.*;
+import java.awt.event.*;
 import javax.swing.*;
 import javax.swing.text.*;
 import javax.swing.event.*;
-import java.awt.event.*;
 import java.io.IOException;
 /**
  *
- * @author  Smiley
+ * @author  Peter Halasz
  */
-public class ValuePage extends EditablePage {
+public class IntValuePage extends EditablePage {
     private IntResource res;
     private JTextField inputField;
     
     /** Creates a new instance of ValuePage */
-    public ValuePage(IntResource res, AbstractResourcePropertiesForm form) {
+    public IntValuePage(IntResource res, AbstractResourcePropertiesForm form) {
         super(form);
         this.res = res;
         this.form = form;

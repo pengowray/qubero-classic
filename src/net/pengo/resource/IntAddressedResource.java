@@ -21,36 +21,41 @@ import java.awt.event.ActionEvent;
 import java.math.*;
 import java.io.IOException;
 
+import net.pengo.dependency.QNode;
+import net.pengo.pointer.SmartPointer;
+import net.pengo.pointer.JavaPointer;
+
 
 
 public class IntAddressedResource extends IntResource implements AddressedResource {
+    private SmartPointer signedResP = new JavaPointer(getOpenFile(), "net.pengo.resource.IntResource"); //private IntResource signedRes;
+    private SmartPointer selResP = new JavaPointer(getOpenFile(), "net.pengo.resource.SelectionResource"); //private SelectionResource selRes;
+    private SmartPointer allowResizeP  = new JavaPointer(getOpenFile(), "net.pengo.resource.BooleanResource");
     
+    //fixme: separate "allowShrink" and "allowGrow"?
+    //fixme: not to mention "grow by 4 bytes" etc
     
-    private IntResource signedRes;
-    private SelectionResource selRes;
-    
-    //private boolean allowStretch = false; //3:
-    //private boolean allowShrink = false; //4:
-    private BooleanResource allowResize = new BooleanPrimativeResource(getOpenFile(), false);
+    //private BooleanResource allowResize = new BooleanPrimativeResource(getOpenFile(), false);
     
     public boolean isPrimative() {
 	return false;
     }
     
-    public DepLink[] getDepLinkList() {
-	"
-    }
-    
-    public InfoLink[] getInfoLinkList() {
-	// TODO
-	return null;
-    }
-    
     public IntAddressedResource(OpenFile openFile, SelectionResource selRes, IntResource signedRes) {
         super(openFile);
 	
-        this.selRes = selRes; // note: may be replaced as above
-        this.signedRes = signedRes;
+	signedResP.setName("Signed");
+	selResP.setName("Selection");
+	allowResizeP.setName("Allow resize");
+	
+	signedResP.addSink(this);
+	selResP.addSink(this);
+	allowResizeP.addSink(this);
+	
+        setSelectionResource(selRes);
+        setSignedRes(signedRes);
+	setAllowResize(new BooleanPrimativeResource(getOpenFile(), false));
+	
 	//new IntAddressedResourcePropertiesForm(this).show();
     }
     
@@ -58,18 +63,53 @@ public class IntAddressedResource extends IntResource implements AddressedResour
 	this(openFile, selRes, new IntPrimativeResource(openFile, (long)signed));
     }
     
+    public QNode[] getSources() {
+	return new QNode[]{signedResP, selResP, allowResizeP};
+    }
+    
+    //fixme: does this make the above redundant? this is dodgy.
+    public JavaPointer[] getJPointers() {
+	return new JavaPointer[]{(JavaPointer)signedResP, (JavaPointer)selResP, (JavaPointer)allowResizeP};
+    }
+    
     public SelectionResource getSelectionResource() {
-        return selRes;
+        return (SelectionResource)selResP.evalute();
     }
     
     public void setSelectionResource(SelectionResource selRes) {
-        this.selRes = selRes;
+	selResP.setValue(selRes);
+    }
+    
+    public IntResource getSignedRes() {
+	return (IntResource)signedResP.evalute();
+    }
+    
+    public void setSignedRes(IntResource signedRes) {
+	signedResP.setValue(signedRes);
+    }
+    
+    public void setSigned(int signage) {
+        //fixme: allow proper conversion between signage types?
+	
+	setSignedRes( new IntPrimativeResource(openFile, signage) );
+    }
+    
+    public int getSigned() {
+	return getSignedRes().getValue().intValue();
+    }
+    
+    public BooleanResource getAllowResize() {
+	return (BooleanResource)allowResizeP.evalute();
+    }
+    
+    public void setAllowResize(BooleanResource allowResize) {
+	allowResizeP.setValue(allowResize);
     }
     
     public void doubleClickAction() {
 	// duplicated in BooleanAddrssdResource
 	//LongListSelectionModel selection = (LongListSelectionModel)selRes.getSelection().clone();
-	LongListSelectionModel selection = selRes.getSelection();
+	LongListSelectionModel selection = getSelectionResource().getSelection();
         openFile.setSelectionModel(selection);
     }
     
@@ -78,7 +118,7 @@ public class IntAddressedResource extends IntResource implements AddressedResour
 	int signed = getSigned();
 	
 	try {
-	    byte[] data = selRes.getSelectionData().readByteArray();
+	    byte[] data = getSelectionResource().getSelectionData().readByteArray();
 	    if (data.length == 0) {
 		return BigInteger.ZERO;
 	    }
@@ -118,7 +158,7 @@ public class IntAddressedResource extends IntResource implements AddressedResour
 			int trimmedSize = data.length - padcount;
 			byte[] trimmed = new byte[trimmedSize];
 			System.arraycopy(data, padcount, trimmed, 0, trimmedSize);
-			System.out.println( trimmed );
+			//System.out.println( trimmed );
 			return new BigInteger(trimmed);
 		    }
 		} else {
@@ -155,7 +195,7 @@ public class IntAddressedResource extends IntResource implements AddressedResour
     public void setValue(BigInteger value) throws NumberFormatException, IOException {
 	byte[] b = encodeBigInt(value);
         Data newdata = new ArrayData(b);
-        LongListSelectionModel sel = selRes.getSelection();
+        LongListSelectionModel sel = getSelectionResource().getSelection();
         openFile.getEditableData().insertReplace(sel, newdata);
         //System.out.println("replacing: " + sel.getMinSelectionIndex() + "-" + sel.getMaxSelectionIndex());
     }
@@ -163,14 +203,14 @@ public class IntAddressedResource extends IntResource implements AddressedResour
     public byte[] encodeBigInt(BigInteger bigInt) throws IOException {
 	
         byte[] data = bigInt.toByteArray();
-        SelectionData selData = selRes.getSelectionData();
+        SelectionData selData = getSelectionResource().getSelectionData();
         int signed = getSigned();
 	
         if (data.length == 0) {
 	    return data;
         } else if (signed == UNSIGNED) {
 	    // strip leading 0x00
-	    if (!allowResize.getValue()) {
+	    if (!getAllowResize().getValue()) {
 		int paddingNeeded = (int)( selData.getLength() - data.length );
 		if (paddingNeeded == 0) {
 		    return data;
@@ -209,7 +249,7 @@ public class IntAddressedResource extends IntResource implements AddressedResour
 	    }
         } else if (signed == TWOS_COMP) {
 	    // big-endian, two's comp.
-	    if (!allowResize.getValue()) {
+	    if (!getAllowResize().getValue()) {
 		int paddingNeeded = (int)( selData.getLength() - data.length );
 		
 		if (paddingNeeded == 0) {
@@ -246,19 +286,6 @@ public class IntAddressedResource extends IntResource implements AddressedResour
         //getModLayer(); //FIXME:X
         //sel.setValue(val);level4.php
         
-    }
-    
-    public void setSigned(int signage) {
-        //fixme: allow to convert between?
-	
-	signedRes = new IntPrimativeResource(openFile, signage);
-	
-        //this.signed = signage;
-    }
-    
-    public int getSigned() {
-	return signedRes.getValue().intValue();
-        //return signed;
     }
     
     public void editProperties() {

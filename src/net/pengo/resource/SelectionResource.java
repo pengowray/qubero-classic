@@ -12,12 +12,13 @@ package net.pengo.resource;
 import net.pengo.app.*;
 import net.pengo.selection.*;
 import net.pengo.data.*;
+import net.pengo.dependency.QNode;
 
 import javax.swing.*;
 
 //acts as a wrapper for LongListSelectionModel.
 
-abstract public class SelectionResource extends Resource implements LongListSelectionListener {
+abstract public class SelectionResource extends QNodeResource implements LongListSelectionListener, QNode {
 
     
     public SelectionResource(OpenFile openFile) {

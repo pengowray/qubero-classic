@@ -27,7 +27,8 @@ public class BooleanPrimativeResourcePropertiesForm extends AbstractResourceProp
     
     protected PropertyPage[] getMenu() {
         return new PropertyPage[] {
-            new SetBooleanPage(boolRes, this)
+            new SetBooleanPage(boolRes, this),
+			new QNodePage(boolRes)
         };
     }
     

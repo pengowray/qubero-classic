@@ -116,11 +116,18 @@ Log started Aug 21 2002:
              Minimal interface for QNode to push thing thing forward, all good
  2003-11-14  Starting to turn AddressedResources into QNodes
              QNode: A node that can tell you what its sources are, and how many sinks it's got (for now)
+ 2003-12-xx  OpenClassAction - random class now works on mac
+ 2003-12-xx  QNode work
+ 2003-12-11  started SmartPointer
+ 2003-12-14  JavaPointer
+ 2003-12-15  ResourceRegistry, ResourceListPage, and stuff.
 
  see also:
  - C:\My Documents\notes-ideas+todo\hexeditor.txt
 
 priority/immediate/current bugs/features:
+2003-12-15
+ - PropertyPages should have a 2 step initialization. (Constructor + init()) to avoid chicken-egg problems
 2003-10-04
  - open random class might open non-class files
 2003-10-02

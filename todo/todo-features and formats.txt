@@ -48,6 +48,7 @@ initial chunk types to support:
  - Simple Outline XML (SOX): http://www.langdale.com.au/SOX/
  - python's pickled objects
    see also: http://www.brpreiss.com/books/opus7/
+ - PyProtocols: http://peak.telecommunity.com/PyProtocols.html
  - truncated types (last 8 bits of a 32-bit float?)
  - Math.BigNumber
  - roman numerals (ascii and unicode, u/lcase)
@@ -226,7 +227,9 @@ future formats:
  - resource fork (mac) .RS_
  - b-trees [eks's homepage: http://void-core.2y.net/ ]
  - comms app histories (icq data / irc logs / outlook / eudora / lotus / etc)
- - midi + kar + mod + other musical notations (see keykit http://nosuch.com/keykit/)
+ - midi + kar + mod + other musical notations: Finale .MUS 2002, MusicXML, Nokia Ringtone
+    see keykit: http://nosuch.com/keykit/
+    also: http://www.gutenberg.net/music/
  - w3c: CSS, DOM, HTTP, URL/URI, SVG, SMIL, SOAP, XLink, XFORMS...
  - weights and measures (metric->imperial,dB,etc) google calculator
  - web logs
@@ -306,6 +309,7 @@ future formats:
  - Mozilla's Internet Keywords
  - Haystack (personal information manager)
  - "disk sherif" type applications that undo changes to hard drives
+ - hibernate: http://www.hibernate.org
 
 Content Management Systems: http://lwn.net/Articles/34007
   (see also: Open Source Content Management (OSCOM) Conference http://www.oscom.org/ )
@@ -436,3 +440,7 @@ academic: (ideas from uni)
  - that physics lab software
  - biotechnology software
  - exam paper "OCR" multichoice test scanner
+ - symbolic algebra:
+	http://www.xs4all.nl/~apinkus/yacas.html
+	http://www.detachedsolutions.com/symbolic/ [ti83+]
+

@@ -1,5 +1,12 @@
 /*
  * DefaultDefinitionResource.java
+
+   DefaultDefinitionResource is an "untyped" resource. (or not yet typed).
+   It is based on a selection.
+
+   XXX: Perhaps this should be mereged with DefaultSelectionResource as
+        this class is converted to that one when it is used.
+
  *
  * Created on 21 August 2002, 18:18
  */
@@ -17,18 +24,19 @@ import net.pengo.dependency.QNode;
 
 /**
  *
- * @author  administrator
+ * @author  peter halasz
  */
-public class DefaultDefinitionResource extends DefinitionResource {
-    
+public class DefaultDefinitionResource extends DefinitionResource
+{
     private int sinkCount;
     
-    public void editProperties() {
-	// TODO
-    }
-    
-    
     final protected LongListSelectionModel sel;
+
+	public QNode[] getSources() {
+		return new QNode[]{};
+	}
+
+    public void editProperties(){};
 
     public DefaultDefinitionResource(OpenFile openFile, LongListSelectionModel sel) {
 		super(openFile);

@@ -48,6 +48,10 @@ public abstract class Resource {
         //return new JMenu(this.getClass().getName());
     }
     
+	//xxx: put this back in
+	//abstract public boolean isPrimative();
+	
+	//xxx: get rid of this
     public Object[] getChildren() {
         return NO_CHILDREN;
     }

@@ -10,6 +10,7 @@ import net.pengo.data.*;
 import net.pengo.app.OpenFile;
 import net.pengo.selection.LongListSelectionEvent;
 import net.pengo.selection.LongListSelectionModel;
+import net.pengo.dependency.QNode;
 
 public class DefaultSelectionResource extends SelectionResource
 {
@@ -20,9 +21,15 @@ public class DefaultSelectionResource extends SelectionResource
             super(openFile);
             this.sel = sel;
             getSelection().addLongListSelectionListener(this);
-}
+	}
 
-     public void setSelection(LongListSelectionModel sel) {
+	public QNode[] getSources()
+	{
+		//xxx: umm.. this acts as a primative?
+		return new QNode[]{};
+	}
+	
+	public void setSelection(LongListSelectionModel sel) {
          selData = null;
          this.sel = sel;
 

@@ -19,19 +19,23 @@ public class MethodSelectionPage extends EditablePage {
     
     private PropertyPage[] page;
     private String name;
-    private int selected = 0;
+    protected int selected = 0;
     private JComboBox selectBox;
     
     private JPanel main;
     
     public MethodSelectionPage(AbstractResourcePropertiesForm form, PropertyPage[] page, String name) {
+	this(form, page, page, name);
+    }
+    
+    public MethodSelectionPage(AbstractResourcePropertiesForm form, PropertyPage[] page, Object[] pagenames, String name) {
 	super(form);
 	this.page = page;
 	this.name = name;
 	
 	setLayout(new BorderLayout());
 	
-	selectBox = new JComboBox(page);
+	selectBox = new JComboBox(pagenames);
 	selectBox.addActionListener( new ActionListener() {
 		    public void actionPerformed(ActionEvent e) {
 			setNewSelected(MethodSelectionPage.this.selectBox.getSelectedIndex());

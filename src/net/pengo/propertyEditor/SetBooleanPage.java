@@ -21,7 +21,7 @@ import java.awt.event.*;
 
 /**
  *
- * @author  Smiley
+ * @author  Peter Halasz
  */
 public class SetBooleanPage extends EditablePage {
     private BooleanResource boolRes;
@@ -34,7 +34,7 @@ public class SetBooleanPage extends EditablePage {
 
         add(new JLabel( "Boolean value: " ));
         type = new JComboBox(new String[] {
-            "false (0)", "true (1)"} );
+            "false (or 0)", "true (or 1)"} );
         add(type);
         build(); // build before listener to stop apply being hit
         type.addActionListener( getModActionListener() );

@@ -74,8 +74,34 @@ Craig Huggins (Cehbab):
  - 3d game: quake3 character format, custom map formats (doomish, quake-ish, tiles), openGL, scripting language
  - mpeg4 low-bandwidth video conf (for mobiles)
  - netmeeting video conf
- - "COMPILE BUTTON"
+ - "COMPILE BUTTON" [due: 29/02/2004]
+    <cehbab> and i changed your task.
+    [16:18:46] <cehbab> it now has to be red, in some way.
+    [16:18:49] <cehbab> :)
+    [16:18:53] <cehbab> busy boy.
+    [16:18:54] <pengo> damn you and your spec changes!
+    [16:19:03] <pengo> i'll have to make a whole colour framework for that!
+    [16:19:09] <cehbab> yes. i'll formally lodge it later, through babelfish..
  - png, color of pixel
+ - [2003-12-15]:
+    <cehbab> whens quebero released..
+    <cehbab> then i can morph someone elses game into what I want :)
+    <cehbab> well thats when mines gunna be done, only a little later.
+    <cehbab> after i get you to make a tutorial on converting other ppls games into an online rpg with quebero, in 7 easy steps :)
+    <cehbab> busy boy :)
+    <cehbab> id like it as a pdf please.
+ - <pengo> but honestly.. how can you improve on mario?
+    <cehbab> online ?
+    <cehbab> on a dreamcast!
+    <pengo> damn
+    <pengo> more for my todo list
+    <cehbab> like bomberman.. i like bomberman.
+    <cehbab> how about a bomberman online, 2d, with a huge chat forum.. you challenge ppl.
+    <cehbab> knockout round championships and so on :)
+    <cehbab> maybe scrollable..
+    <cehbab> maybe not bomberman graphics.. pick a theme. clowns :).. knights.
+    <cehbab> but bomberman style play!.
+    <pengo> i'm starting to see the down side to promising a tool that does everything
 
 quantis@cg166.halls.umist.ac.uk * jason mcginty
 quantis on #osdev (03 May 2003)
@@ -140,6 +166,9 @@ Mur:
 	[23:11:42] <pengo> 3d software screws with your head :(
 	[23:12:33] * mur is born 12.18.9.14.13
 	[23:40:38] <mur> http://www.michielb.nl/maya/calendar.html
+ - <mur> will you add easter-egg tetris to it? :) [2003-14-12]
+   <pengo> yes
+   <pengo> just for you
 
 Mathis:
   <Mathis> you could also use nasm or gas or wasm or tasm or masm
@@ -150,3 +179,10 @@ Saman (8/8/03)
  - more uplifting music (sade)
  - Windows but better
  - "Enhance" button (NASA technology)
+ 
+ waltervn #dreamcastdev (2003-12-14):
+  - <waltervn> I could use a good rom hacking tool for linux ;)
+    <pengo> game roms?
+    <waltervn> yeah
+    <waltervn> I use this one: http://www.geocities.com/noprgress/patchrom.html which is ok but unfortunately it's closed source
+

@@ -22,7 +22,7 @@ package net.pengo.propertyEditor;
 import net.pengo.app.*;
 import net.pengo.selection.*;
 import net.pengo.data.*;
-import net.pengo.resource.*;
+
 
 import java.util.*;
 import java.awt.*;
@@ -39,8 +39,8 @@ import java.awt.event.ActionEvent;
 abstract public class AbstractResourcePropertiesForm extends JFrame {
     //private OpenFile openFile;
     //private IntResource intRes;
-    public JSplitPane sp;
-    public JTree nav;
+    private JSplitPane sp;
+    private JTree nav;
     //private ActionListener modListener;
     private JButton apply;
     private PropertyPage[] menu;
@@ -55,8 +55,8 @@ abstract public class AbstractResourcePropertiesForm extends JFrame {
     
     /** Creates a new instance of IntResourceForm */
     //public IntResourceForm(OpenFile openFile) {
-//        this.openFile = openFile;
-//    }
+    //        this.openFile = openFile;
+    //    }15
     
     
     public AbstractResourcePropertiesForm() {
@@ -66,7 +66,7 @@ abstract public class AbstractResourcePropertiesForm extends JFrame {
     
     public void setVisible(boolean b) {
         if (!setup) {
-            setupFrame();
+	    setupFrame();
         }
         
         super.setVisible(b);
@@ -74,7 +74,7 @@ abstract public class AbstractResourcePropertiesForm extends JFrame {
     
     public void show() {
         if (!setup) {
-            setupFrame();
+	    setupFrame();
         }
         
         super.show();
@@ -86,39 +86,39 @@ abstract public class AbstractResourcePropertiesForm extends JFrame {
         buttons.setLayout(new FlowLayout(FlowLayout.RIGHT));
         JButton okay = new JButton("Okay");
         okay.addActionListener(new ActionListener() {
-            public void actionPerformed(ActionEvent e) {
-                AbstractResourcePropertiesForm.this.save();
-                AbstractResourcePropertiesForm.this.close();
-            }
-        });
+		    public void actionPerformed(ActionEvent e) {
+			AbstractResourcePropertiesForm.this.save();
+			AbstractResourcePropertiesForm.this.close();
+		    }
+		});
         buttons.add(okay);
         
         JButton cancel = new JButton("Cancel");
         cancel.addActionListener(new ActionListener() {
-            public void actionPerformed(ActionEvent e) {
-                AbstractResourcePropertiesForm.this.close();
-            }
-        });
+		    public void actionPerformed(ActionEvent e) {
+			AbstractResourcePropertiesForm.this.close();
+		    }
+		});
         buttons.add(cancel);
         
         apply = new JButton("Apply");
         apply.addActionListener(new ActionListener() {
-            public void actionPerformed(ActionEvent e) {
-                AbstractResourcePropertiesForm.this.save();
-            }
-        });
+		    public void actionPerformed(ActionEvent e) {
+			AbstractResourcePropertiesForm.this.save();
+		    }
+		});
         justSaved(); // grey Apply button
         buttons.add(apply);
-
+	
         /*
-        modListener = new ActionListener() {
-            public void actionPerformed(ActionEvent e) {
-                //AbstractResourcePropertiesForm.this.apply.setEnabled(true);
-                //fixme: do anyhting else when modded? keep track?
-                AbstractResourcePropertiesForm.this.mod();
-            }
-        };
-         */
+	 modListener = new ActionListener() {
+	 public void actionPerformed(ActionEvent e) {
+	 //AbstractResourcePropertiesForm.this.apply.setEnabled(true);
+	 //fixme: do anyhting else when modded? keep track?
+	 AbstractResourcePropertiesForm.this.mod();
+	 }
+	 };
+	 */
         
         menu = getMenu();
         
@@ -130,24 +130,24 @@ abstract public class AbstractResourcePropertiesForm extends JFrame {
         getContentPane().add(buttons, BorderLayout.SOUTH);
         
         nav.addTreeSelectionListener(new TreeSelectionListener() {
-            public void valueChanged(TreeSelectionEvent treeEvent) {
-                DefaultMutableTreeNode node = (DefaultMutableTreeNode)nav.getLastSelectedPathComponent();
-                if (node == null)
-                    return;
-                
-                Object userObj = node.getUserObject();
-                if (userObj == null) {
-                    //System.out.println("nully wully: " + userObj);
-                    return;
-                } else if (userObj instanceof PropertyPage) {
-                    //System.out.println("yay prop: " + userObj);
-                    AbstractResourcePropertiesForm.this.setPage((PropertyPage)userObj);
-                } else {
-                    //System.out.println("sumtingelse: " + userObj + "\n  type:" + node.getClass());
-                }
-            }
-        });
-
+		    public void valueChanged(TreeSelectionEvent treeEvent) {
+			DefaultMutableTreeNode node = (DefaultMutableTreeNode)nav.getLastSelectedPathComponent();
+			if (node == null)
+			    return;
+			
+			Object userObj = node.getUserObject();
+			if (userObj == null) {
+			    //System.out.println("nully wully: " + userObj);
+			    return;
+			} else if (userObj instanceof PropertyPage) {
+			    //System.out.println("yay prop: " + userObj);
+			    AbstractResourcePropertiesForm.this.setPage((PropertyPage)userObj);
+			} else {
+			    //System.out.println("sumtingelse: " + userObj + "\n  type:" + node.getClass());
+			}
+		    }
+		});
+	
         
         setSize(500,400);
     }
@@ -163,21 +163,21 @@ abstract public class AbstractResourcePropertiesForm extends JFrame {
     
     public void save() {
         for (int i=0; i < menu.length; i++) {
-            if (!menu[i].isValid()) {
-                sp.setRightComponent(menu[i]);
-                System.out.println("This page is not valid.");
-                return;
-            }
+	    if (!menu[i].isValid()) {
+		sp.setRightComponent(menu[i]);
+		System.out.println("This page is not valid.");
+		return;
+	    }
         }
         
         for (int i=0; i < menu.length; i++) {
-            menu[i].save();
+	    menu[i].save();
         }
         
         for (int i=0; i < menu.length; i++) {
-            menu[i].build();
+	    menu[i].build();
         }
-
+	
         justSaved();
     }
     
@@ -192,13 +192,13 @@ abstract public class AbstractResourcePropertiesForm extends JFrame {
     }
     
     /*
-    public ActionListener getModListener(){
-        return modListener;
-    }
+     public ActionListener getModListener(){
+     return modListener;
+     }
      */
     
     // override this please.
     abstract protected PropertyPage[] getMenu();
     
 }
-    
+
