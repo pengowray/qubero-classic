@@ -1,0 +1,185 @@
+#
+# An unexpected error has been detected by HotSpot Virtual Machine:
+#
+#  EXCEPTION_ACCESS_VIOLATION (0xc0000005) at pc=0x77fcc8e1, pid=2292, tid=1088
+#
+# Java VM: Java HotSpot(TM) Client VM (1.5.0-b64 mixed mode)
+# Problematic frame:
+# C  [ntdll.dll+0x4c8e1]
+#
+
+---------------  T H R E A D  ---------------
+
+Current thread (0x0ad235e0):  JavaThread "AWT-EventQueue-0" [_thread_in_native, id=1088]
+
+siginfo: ExceptionCode=0xc0000005, writing address 0x000fdf80
+
+Registers:
+EAX=0x0014af80, EBX=0x00230000, ECX=0x000fdf80, EDX=0x0adc9868
+ESP=0x0b04e948, EBP=0x0b04e954, ESI=0x0adc3cb0, EDI=0x0adc9868
+EIP=0x77fcc8e1, EFLAGS=0x00010206
+
+Top of Stack: (sp=0x0b04e948)
+0x0b04e948:   00230000 0adc6420 0adc6428 0b04ea00
+0x0b04e958:   77fcc774 00230000 0adc6420 0b04e9cc
+0x0b04e968:   00000000 0ad80fc8 0adc6428 78001db0
+0x0b04e978:   00010000 00000000 00000000 00010000
+0x0b04e988:   7ffaf000 7ffaf000 0b04e9a4 00000001
+0x0b04e998:   0adc8994 0adc8968 00000000 6d24e8dd
+0x0b04e9a8:   10000000 000d9d00 0adc8994 00000000
+0x0b04e9b8:   0adc8968 6d24ecc9 0adc8968 00001000 
+
+Instructions: (pc=0x77fcc8e1)
+0x77fcc8d1:   47 57 53 e8 ca 5b fb ff 8b 4f 0c 8b 47 08 3b c1
+0x77fcc8e1:   89 01 89 48 04 74 57 8a 47 05 a8 04 0f 85 a4 35 
+
+
+Stack: [0x0b010000,0x0b050000),  sp=0x0b04e948,  free space=250k
+Native frames: (J=compiled Java code, j=interpreted, Vv=VM code, C=native code)
+C  [ntdll.dll+0x4c8e1]
+C  [ntdll.dll+0x4c774]
+C  [MSVCRT.dll+0x1e00]
+
+Java frames: (J=compiled Java code, j=interpreted, Vv=VM code)
+j  sun.font.FileFont.getGlyphOutline(JIFF)Ljava/awt/geom/GeneralPath;+0
+j  sun.font.FileFontStrike.getGlyphOutline(IFF)Ljava/awt/geom/GeneralPath;+11
+j  sun.font.CompositeStrike.getGlyphOutline(IFF)Ljava/awt/geom/GeneralPath;+15
+j  sun.font.StandardGlyphVector$GlyphStrike.appendGlyphOutline(ILjava/awt/geom/GeneralPath;FF)V+31
+J  sun.font.StandardGlyphVector.getGlyphsOutline(IIFF)Ljava/awt/Shape;
+v  ~RuntimeStub::alignment_frame_return Runtime1 stub
+j  sun.font.StandardGlyphVector.getOutline(FF)Ljava/awt/Shape;+9
+j  sun.font.ExtendedTextSourceLabel.handleGetOutline(FF)Ljava/awt/Shape;+6
+j  sun.font.Decoration.getOutline(Lsun/font/Decoration$Label;FF)Ljava/awt/Shape;+3
+j  sun.font.ExtendedTextSourceLabel.getOutline(FF)Ljava/awt/Shape;+7
+j  java.awt.font.TextLine.getOutline(Ljava/awt/geom/AffineTransform;)Ljava/awt/Shape;+70
+j  java.awt.font.TextLayout.getOutline(Ljava/awt/geom/AffineTransform;)Ljava/awt/Shape;+9
+j  sun.java2d.pipe.OutlineTextRenderer.drawString(Lsun/java2d/SunGraphics2D;Ljava/lang/String;DD)V+36
+j  sun.java2d.pipe.GlyphListPipe.drawString(Lsun/java2d/SunGraphics2D;Ljava/lang/String;DD)V+24
+j  sun.java2d.SunGraphics2D.drawString(Ljava/lang/String;II)V+25
+j  net.pengo.hexdraw.original.renderer.UnicodeRenderer.renderBytes(Ljava/awt/Graphics;J[BII[ZLnet/pengo/hexdraw/original/Place;)V+123
+j  net.pengo.hexdraw.original.HexPanel.paintLines(Ljava/awt/Graphics;JJ)V+327
+j  net.pengo.hexdraw.original.HexPanel.paintComponent(Ljava/awt/Graphics;)V+79
+j  javax.swing.JComponent.paint(Ljava/awt/Graphics;)V+260
+j  javax.swing.JComponent.paintChildren(Ljava/awt/Graphics;)V+495
+j  javax.swing.JComponent.paint(Ljava/awt/Graphics;)V+292
+j  javax.swing.JViewport.paint(Ljava/awt/Graphics;)V+192
+j  javax.swing.JComponent.paintChildren(Ljava/awt/Graphics;)V+495
+j  javax.swing.JComponent.paint(Ljava/awt/Graphics;)V+292
+j  javax.swing.JComponent.paintChildren(Ljava/awt/Graphics;)V+495
+j  javax.swing.JSplitPane.paintChildren(Ljava/awt/Graphics;)V+2
+j  javax.swing.JComponent.paint(Ljava/awt/Graphics;)V+292
+j  javax.swing.JComponent.paintChildren(Ljava/awt/Graphics;)V+495
+j  javax.swing.JComponent.paint(Ljava/awt/Graphics;)V+292
+j  javax.swing.JComponent.paintChildren(Ljava/awt/Graphics;)V+495
+j  javax.swing.JComponent.paint(Ljava/awt/Graphics;)V+292
+j  javax.swing.JLayeredPane.paint(Ljava/awt/Graphics;)V+73
+j  javax.swing.JComponent.paintChildren(Ljava/awt/Graphics;)V+495
+j  javax.swing.JComponent.paint(Ljava/awt/Graphics;)V+292
+j  javax.swing.JComponent.paintWithOffscreenBuffer(Ljavax/swing/JComponent;Ljava/awt/Graphics;IIIILjava/awt/Image;)V+174
+j  javax.swing.JComponent.paintDoubleBuffered(Ljavax/swing/JComponent;Ljava/awt/Component;Ljava/awt/Graphics;IIII)Z+131
+j  javax.swing.JComponent._paintImmediately(IIII)V+739
+j  javax.swing.JComponent.paintImmediately(IIII)V+83
+j  javax.swing.RepaintManager.paintDirtyRegions()V+314
+j  javax.swing.SystemEventQueueUtilities$ComponentWorkRequest.run()V+32
+j  java.awt.event.InvocationEvent.dispatch()V+47
+j  java.awt.EventQueue.dispatchEvent(Ljava/awt/AWTEvent;)V+26
+j  java.awt.EventDispatchThread.pumpOneEventForHierarchy(ILjava/awt/Component;)Z+200
+j  java.awt.EventDispatchThread.pumpEventsForHierarchy(ILjava/awt/Conditional;Ljava/awt/Component;)V+26
+j  java.awt.EventDispatchThread.pumpEvents(ILjava/awt/Conditional;)V+4
+j  java.awt.EventDispatchThread.pumpEvents(Ljava/awt/Conditional;)V+3
+j  java.awt.EventDispatchThread.run()V+9
+v  ~StubRoutines::call_stub
+
+---------------  P R O C E S S  ---------------
+
+Java Threads: ( => current thread )
+  0x00235f38 JavaThread "DestroyJavaVM" [_thread_blocked, id=2172]
+=>0x0ad235e0 JavaThread "AWT-EventQueue-0" [_thread_in_native, id=1088]
+  0x0ad110a0 JavaThread "AWT-Windows" daemon [_thread_in_native, id=2036]
+  0x0ad07fe0 JavaThread "AWT-Shutdown" [_thread_blocked, id=1964]
+  0x0ad0ad28 JavaThread "Java2D Disposer" daemon [_thread_blocked, id=660]
+  0x009c1b38 JavaThread "Low Memory Detector" daemon [_thread_blocked, id=1796]
+  0x009c0640 JavaThread "CompilerThread0" daemon [_thread_blocked, id=1644]
+  0x009bf8a8 JavaThread "Signal Dispatcher" daemon [_thread_blocked, id=1868]
+  0x009b6d30 JavaThread "Finalizer" daemon [_thread_blocked, id=328]
+  0x009b5840 JavaThread "Reference Handler" daemon [_thread_blocked, id=2364]
+
+Other Threads:
+  0x009b2e90 VMThread [id=2088]
+  0x009c30d8 WatcherThread [id=932]
+
+VM state:not at safepoint (normal execution)
+
+VM Mutex/Monitor currently owned by a thread: None
+
+Heap
+ def new generation   total 576K, used 14K [0x02a80000, 0x02b20000, 0x02f60000)
+  eden space 512K,   2% used [0x02a80000, 0x02a839c0, 0x02b00000)
+  from space 64K,   0% used [0x02b00000, 0x02b00000, 0x02b10000)
+  to   space 64K,   0% used [0x02b10000, 0x02b10000, 0x02b20000)
+ tenured generation   total 1728K, used 1036K [0x02f60000, 0x03110000, 0x06a80000)
+   the space 1728K,  59% used [0x02f60000, 0x03063250, 0x03063400, 0x03110000)
+ compacting perm gen  total 8192K, used 7595K [0x06a80000, 0x07280000, 0x0aa80000)
+   the space 8192K,  92% used [0x06a80000, 0x071eaeb8, 0x071eb000, 0x07280000)
+No shared spaces configured.
+
+Dynamic libraries:
+0x00400000 - 0x0040c000 	C:\Program Files\Java\jdk1.5.0\jre\bin\java.exe
+0x77f80000 - 0x77ffd000 	C:\WINDOWS\system32\ntdll.dll
+0x7c2d0000 - 0x7c332000 	C:\WINDOWS\system32\ADVAPI32.dll
+0x7c570000 - 0x7c628000 	C:\WINDOWS\system32\KERNEL32.DLL
+0x77d30000 - 0x77da1000 	C:\WINDOWS\system32\RPCRT4.DLL
+0x78000000 - 0x78045000 	C:\WINDOWS\system32\MSVCRT.dll
+0x6d640000 - 0x6d7c5000 	C:\Program Files\Java\jdk1.5.0\jre\bin\client\jvm.dll
+0x77e10000 - 0x77e75000 	C:\WINDOWS\system32\USER32.dll
+0x77f40000 - 0x77f7e000 	C:\WINDOWS\system32\GDI32.DLL
+0x77570000 - 0x775a0000 	C:\WINDOWS\system32\WINMM.dll
+0x6d280000 - 0x6d288000 	C:\Program Files\Java\jdk1.5.0\jre\bin\hpi.dll
+0x690a0000 - 0x690ab000 	C:\WINDOWS\system32\PSAPI.DLL
+0x6d610000 - 0x6d61c000 	C:\Program Files\Java\jdk1.5.0\jre\bin\verify.dll
+0x6d300000 - 0x6d31d000 	C:\Program Files\Java\jdk1.5.0\jre\bin\java.dll
+0x6d630000 - 0x6d63f000 	C:\Program Files\Java\jdk1.5.0\jre\bin\zip.dll
+0x6d000000 - 0x6d166000 	C:\Program Files\Java\jdk1.5.0\jre\bin\awt.dll
+0x77800000 - 0x7781e000 	C:\WINDOWS\system32\WINSPOOL.DRV
+0x76620000 - 0x76630000 	C:\WINDOWS\system32\MPR.DLL
+0x75e60000 - 0x75e7a000 	C:\WINDOWS\system32\IMM32.dll
+0x77a50000 - 0x77b3f000 	C:\WINDOWS\system32\ole32.dll
+0x51000000 - 0x51050000 	C:\WINDOWS\system32\ddraw.dll
+0x728a0000 - 0x728a6000 	C:\WINDOWS\system32\DCIMAN32.dll
+0x5c000000 - 0x5c0c8000 	C:\WINDOWS\system32\D3DIM700.DLL
+0x6d240000 - 0x6d27d000 	C:\Program Files\Java\jdk1.5.0\jre\bin\fontmanager.dll
+0x60000000 - 0x60045000 	C:\WINDOWS\system32\MSCTF.dll
+0x782f0000 - 0x78535000 	C:\WINDOWS\system32\shell32.dll
+0x77c70000 - 0x77cba000 	C:\WINDOWS\system32\SHLWAPI.dll
+0x77b50000 - 0x77bd9000 	C:\WINDOWS\system32\COMCTL32.dll
+0x10000000 - 0x10011000 	C:\WINDOWS\system32\ctagent.dll
+0x51080000 - 0x510e1000 	C:\WINDOWS\system32\DSOUND.dll
+0x77820000 - 0x77827000 	C:\WINDOWS\system32\VERSION.dll
+0x759b0000 - 0x759b6000 	C:\WINDOWS\system32\LZ32.DLL
+0x6d4c0000 - 0x6d4d3000 	C:\Program Files\Java\jdk1.5.0\jre\bin\net.dll
+0x75030000 - 0x75044000 	C:\WINDOWS\system32\WS2_32.dll
+0x75020000 - 0x75028000 	C:\WINDOWS\system32\WS2HELP.DLL
+0x6d4e0000 - 0x6d4e9000 	C:\Program Files\Java\jdk1.5.0\jre\bin\nio.dll
+0x779b0000 - 0x77a4b000 	C:\WINDOWS\system32\OLEAUT32.DLL
+
+VM Arguments:
+java_command: net.pengo.app.Mooj
+
+Environment Variables:
+JAVA_HOME=C:\Program Files\Java\jdk1.5.0
+PATH=C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\apache-ant-1.6.2\bin;C:\Program Files\WinSCP3\
+USERNAME=Que
+OS=Windows_NT
+PROCESSOR_IDENTIFIER=x86 Family 6 Model 8 Stepping 0, AuthenticAMD
+
+
+---------------  S Y S T E M  ---------------
+
+OS: Windows 2000 Build 2195 Service Pack 4
+
+CPU:total 1 family 6, cmov, cx8, fxsr, mmx, sse
+
+Memory: 4k page, physical 1048052k(442896k free), swap 2519392k(2018460k free)
+
+vm_info: Java HotSpot(TM) Client VM (1.5.0-b64) for windows-x86, built on Sep 15 2004 03:00:31 by "java_re" with MS VC++ 6.0
+
