@@ -2,6 +2,7 @@ import java.io.*;
 
 /** 
  * rudimentary file editing. no extending file size.
+ * entire file is cached.
  */
 class SimpleFileChunk extends RawData {
     protected File file;
@@ -18,10 +19,34 @@ class SimpleFileChunk extends RawData {
         this(new File(filename));
     }
 
+    /*
     public byte[] getData() {
         return data; // make copy?
     }
 
+    // an attempt to have my own getData method but i figure i'll go with streams instead.
+    public int getData(byte[] b, int off) {
+        if (b.length + off <= data.length) {
+            System.arraycopy(data, off, b, 0, b.length);
+            return b.length;
+        } else if {
+            int bytes = data.length - off;
+            if (bytes < 0)
+                return -1;
+            System.arraycopy(data, off, b, 0, bytes);
+            return bytes;
+        }
+    }
+    */
+    
+    public InputStream getDataStream(long offset, long length) {
+        return new ByteArrayInputStream(data, (int)offset, (int)length); // no loss.
+    }
+
+    public InputStream getDataStream(){
+        return new ByteArrayInputStream(data);
+    }
+    
     /**
     * reads the entire (hex) file to memory for quick access
     */
@@ -64,7 +89,7 @@ class SimpleFileChunk extends RawData {
     }
 
     // make long eventually?
-    public int getLength() {
+    public long getLength() {
         return data.length;
     }
 
@@ -75,5 +100,6 @@ class SimpleFileChunk extends RawData {
     public String getType() {
         return "file";
     }
+    
     
 }

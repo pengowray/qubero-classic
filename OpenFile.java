@@ -127,38 +127,6 @@ class OpenFile { // previously did extend DefaultMutableTreeNode
         }
     }
     
-   /*
-    protected void fireDefinitionMade(Object source, RawDataSelection resource) {
-        Object[] listeners = listenerList.getListenerList();
-        DefinitionEvent event = null;
-        for (int i = listeners.length-2; i>=0; i-=2) {
-            if (listeners[i]==OpenFileListener.class) {
-                // Lazily create the event:
-                if (event == null) {
-                    if (source == null)
-                        source = this;
-                    event = new DefinitionEvent(source,resource);
-                }
-                ((OpenFileListener)listeners[i+1]).definitionMade(event);
-            }
-        }
-    }
-    protected void fireDefinitionRemoved(Object source, RawDataSelection resource) {
-        Object[] listeners = listenerList.getListenerList();
-        DefinitionEvent event = null;
-        for (int i = listeners.length-2; i>=0; i-=2) {
-            if (listeners[i]==OpenFileListener.class) {
-                // Lazily create the event:
-                if (event == null) {
-                    if (source == null)
-                        source = this;
-                    event = new DefinitionEvent(source,resource);
-                }
-                ((OpenFileListener)listeners[i+1]).definitionRemoved(event);
-            }
-        }
-    }
-    */
     public void setSelection(Object source, RawDataSelection sel){
         // check that RawDataSelection is valid..
         if (sel.getOpenFile() != this)

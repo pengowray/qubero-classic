@@ -19,7 +19,11 @@ class MoojMenuBar extends JMenuBar {
                 gui.closeAll();
             }
         }));
-	nowmenu.add( new JMenuItem(new OpenAction(gui))); // "Open"
+	nowmenu.add( new JMenuItem(new AbstractAction("Open") { 
+            public void actionPerformed(ActionEvent e) { 
+                gui.open();
+            }
+        }));
 	nowmenu.add( new JMenuItem("Save"));
 	nowmenu.add( new JMenuItem("Save as..."));
 	nowmenu.add( new JMenuItem("Print..."));
@@ -33,17 +37,22 @@ class MoojMenuBar extends JMenuBar {
 	nowmenu = new JMenu("View");
 	nowmenu.add( new JMenuItem(new AbstractAction("ASCII") {
             public void actionPerformed(ActionEvent e) { 
-                gui.setGreyMode(false);
+                gui.setGreyMode(0);
+            }
+        }));
+	nowmenu.add( new JMenuItem(new AbstractAction("Grey scale") {
+            public void actionPerformed(ActionEvent e) { 
+                gui.setGreyMode(1);
+            }
+        }));
+	nowmenu.add( new JMenuItem(new AbstractAction("Grey scale II") {
+            public void actionPerformed(ActionEvent e) { 
+                gui.setGreyMode(2);
             }
         }));
         this.add(nowmenu);
-	nowmenu.add( new JMenuItem(new AbstractAction("Grey scale") {
-            public void actionPerformed(ActionEvent e) { 
-                gui.setGreyMode(true);
-            }
-        }));
 
-	nowmenu = new JMenu("Go");
+        nowmenu = new JMenu("Go");
 	this.add(nowmenu);
 
 	nowmenu = new JMenu("Tools");

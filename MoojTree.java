@@ -91,9 +91,12 @@ class MoojTree extends JTree implements ResourceListener, OpenFileListener {
                             } else */
                              if (innerSelected instanceof Resource) {
                                 popup = ((Resource)innerSelected).getJMenu().getPopupMenu();
+                                popup.show(thisTree, e.getX(), e.getY());
                             } else {
                                 // default popup menu
-                                // XXX: should there be a default?
+                                // XXX: should there be a default? no.
+                                // 
+                                /*
                                 JMenu pop = new JMenu("test");
                                 Action aa = new AddToTemplateAction(selPath);
                                 Action da = new DeleteDefinitionAction(selPath);
@@ -108,8 +111,8 @@ class MoojTree extends JTree implements ResourceListener, OpenFileListener {
                                 pop.add(new JSeparator());
                                 pop.add(new JMenuItem("sock puppets are fun!"));
                                 popup = pop.getPopupMenu();
+                                 */
                             }
-			    popup.show(thisTree, e.getX(), e.getY());
 			}
 		    }
 		}
@@ -211,12 +214,6 @@ class MoojTree extends JTree implements ResourceListener, OpenFileListener {
     public void dataLengthChanged(EditEvent e) {
     }
     
-    public void definitionMade(DefinitionEvent e) {
-    }
-    
-    public void definitionRemoved(DefinitionEvent e) {
-    }
-    
     public void fileSaved(FileEvent e) {
     }
     
@@ -291,21 +288,6 @@ class InfoAction extends AbstractAction {
 	}
     }
 }
-
-/*
-abstract class NodeAction extends AbstractAction() {
-
-    public PathAction (String name, Icon icon, TreePath selPath) {
-	super(name, icon);
-	this.selPath = selPath;
-    }
-
-    public PathAction (String name, TreePath selPath) {
-	super(name);
-	this.selPath = selPath;
-    }
-}
-
 
 // do something with a tree node.
 abstract class NodeVisitor {

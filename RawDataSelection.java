@@ -1,13 +1,14 @@
+import java.io.*;
+
 class RawDataSelection extends RawData {
     //XXX: should listen for updates from its source data (rawdata)
     protected OpenFile openFile = null; // may be left null
     protected RawData sourceData;
-    protected int start;
-    protected int length;
-    protected byte data[] = null;
+    protected long start;
+    protected long length;
     protected String name = null;
     
-    public RawDataSelection(OpenFile openFile, int start, int length) {
+    public RawDataSelection(OpenFile openFile, long start, long length) {
 	this.openFile = openFile;
 	this.sourceData = openFile.getRawData();
         this.start = start;
@@ -15,11 +16,11 @@ class RawDataSelection extends RawData {
         //XXX: validate data?
     }
 
-    public int getStart() {
+    public long getStart() {
         return start;
     }
     
-    public int getLength() {
+    public long getLength() {
         return length;
     }
 
@@ -36,7 +37,7 @@ class RawDataSelection extends RawData {
         return false;    
     }
 
-    public RawDataSelection(RawData sourceData, int start, int length) {
+    public RawDataSelection(RawData sourceData, long start, long length) {
         this.sourceData = sourceData;
         this.start = start;
         this.length = length;
@@ -67,17 +68,32 @@ class RawDataSelection extends RawData {
     public String getType() {
         return "selection";
     }
-    
-    public byte[] getData() {
-        if (data == null) {
-            data = new byte[length];
-            System.arraycopy(sourceData.getData(), start, data, 0, length);
-        }
-        return data;
-    }
 
     public OpenFile getOpenFile() {
 	return openFile;
     }
 
+    public InputStream getDataStream() {
+        return sourceData.getDataStream(start, length);
+    }
+    
+    public InputStream getDataStream(long offset, long len) {
+        if (offset+len > length) { //xxx
+            System.out.println("Error. Throw something! Requested range out of bounds");
+        }
+        return sourceData.getDataStream(start+offset, len);
+    }
+    
+    public byte[] getData() {
+        try {
+            byte[] b = new byte[(int)length]; // XXX: possible loss of precision
+            getDataStream().read(b);
+            return b;
+        } catch (IOException e) {
+            e.printStackTrace();
+            return new byte[(int)length];
+            // XXX throw
+        }
+    }
+    
 }

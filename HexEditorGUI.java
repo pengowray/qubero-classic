@@ -4,6 +4,7 @@ import java.awt.event.*;
 import javax.swing.*;
 import javax.swing.tree.*;
 import java.io.*;
+import java.net.*;
 
 /** HexEditorGUI creates and coordinates all the graphical components. */
 class HexEditorGUI {
@@ -14,13 +15,25 @@ class HexEditorGUI {
     protected JLabel statusbar;
     protected MoojTree moojtree;
     protected MoojMenuBar mmb;
+    protected Image icon;
 
     protected ExitAction exitAction;
 
-    public HexEditorGUI(OpenFile openFile){
-        this.openFile = openFile;
-	
+    public HexEditorGUI() {
+        setIcon();
+        openFile = new OpenFile(new DemoFileChunk(icon));
         start();
+    }
+    public HexEditorGUI(OpenFile openFile){
+        setIcon();
+        this.openFile = openFile;
+        start();
+    }
+    
+    protected void setIcon() {
+        URL url = ClassLoader.getSystemResource("mooj32.png");
+        if (url != null)
+            icon = Toolkit.getDefaultToolkit().createImage(url);
     }
 
     protected void start() {
@@ -34,6 +47,7 @@ class HexEditorGUI {
 
 	// ARRANGE THEM IN A FRAME
         jframe = new JFrame(openFile + " - Mooj" );
+        jframe.setIconImage(icon);
 	jframe.setJMenuBar(mmb);
         JScrollPane sp_hexpanel = new JScrollPane(hexpanel, JScrollPane.VERTICAL_SCROLLBAR_ALWAYS, 
 						  JScrollPane.HORIZONTAL_SCROLLBAR_AS_NEEDED);
@@ -45,6 +59,8 @@ class HexEditorGUI {
 	JSplitPane splitpane = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT, sp_moojtree, sp_hexpanel);
         splitpane.setResizeWeight(1);
 
+        //jframe.setContentPane(sp_hexpanel);
+        
         Container c = jframe.getContentPane();
      	c.add(splitpane, BorderLayout.CENTER);
         c.add(statusbar, BorderLayout.SOUTH);
@@ -58,8 +74,9 @@ class HexEditorGUI {
             (FRAMEBORDER + sp_hexpanel.getVerticalScrollBar().getWidth() + hexpanel.getPreferredSize().width + splitpane.getDividerSize());
         //int treewidth = c.getWidth() - hexpanel.getWidth();
         splitpane.setDividerLocation(treewidth);
-        jframe.setVisible(true);
 
+        jframe.setVisible(true);
+        
         // SET UP EVENTS
         jframe.addWindowListener(new WindowAdapter() {
             public void windowClosing(WindowEvent e) {
@@ -72,16 +89,7 @@ class HexEditorGUI {
 
     }
 
-    //XXX: make this work again
-    /*
-    public void selectionMade(SelectionEvent e) {
-	moojtree.selectionMade(e);
-	SetStatusMessage("Selection " + e);
-    }
-    */
-
     public void setStatusMessage(String msg) {
-        //XXX: in future, a MDI container might use same statusbar for multiple HexEditors and prepend the file name to the message.
 	statusbar.setText(msg);	
     }
 
@@ -102,7 +110,7 @@ class HexEditorGUI {
         
         closeAll();
         
-	SimpleFileChunk raw = new SimpleFileChunk(file);
+	FileChunk raw = new FileChunk(file);
 	OpenFile of = new OpenFile(raw);
 	this.openFile = of;
         hexpanel.setOpenFile(of);
@@ -123,7 +131,7 @@ class HexEditorGUI {
     public void shrink(JFrame jframe) {
 	//XXX: shrink size if too big (hack!)
 	int lowHeight = 50; 
-	int niceHeight = 500; 
+	int niceHeight = 500;
         int addWidth = 100; // give it an extra 100
 	int height = jframe.getHeight();
 	int width = jframe.getWidth();
@@ -135,12 +143,14 @@ class HexEditorGUI {
 	} else {
 	    jframe.setSize(width+addWidth,height);
         }
-            
-        
     }
     
-    public void setGreyMode(boolean mode) {
+    public void setGreyMode(int mode) {
         hexpanel.setGreyMode(mode);
+    }
+    
+    public Image getIcon() {
+        return icon;
     }
     
 }

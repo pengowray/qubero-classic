@@ -36,7 +36,8 @@ public class DefaultDefinitionResource extends DefinitionResource {
         
         Action intAction = new AbstractAction("Convert to int") {
             public void actionPerformed(ActionEvent e) {
-                IntResource intRes = new IntResource(sel,4,IntResource.ONES_COMP);
+                //IntResource intRes = new IntResource(sel,4,IntResource.ONES_COMP);
+                IntResource intRes = new IntResource(sel,(int)sel.getLength(),IntResource.TWOS_COMP); //xxx possible precision loss
                 openFile.definitionChange(e.getSource(), This, intRes); // xxx
             }
         };
