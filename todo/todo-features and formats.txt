@@ -346,7 +346,8 @@ future formats:
  - .MSI, Windows Installer files, OLE Compound Storage Files
  - reStructured Text (reST), http://en.wikipedia.org/wiki/ReStructured_Text
  - GIS or OpenGIS, (Geographic information system), http://en.wikipedia.org/wiki/Open_GIS_Consortium
- 
+ - ogg, mp3, flac, ape, voc, WMA, WAV, etc
+
 Content Management Systems: http://lwn.net/Articles/34007
   (see also: Open Source Content Management (OSCOM) Conference http://www.oscom.org/ )
   OSCOM Matrix of CMS projects. http://www.oscom.org/matrix/index.html

@@ -80,153 +80,15 @@ public class RepeatSpacer extends MultiSpacer {
     }    
     
     /** bits is how many bits we've got to work with total, not the size of the repeated contents. */
-    public SpacerIterator iterator(long startPos, BitSegment range) {
-        SpacerIterator si = iterator(range);
+    public RepeatSpacerIterator iterator(long startPos, BitSegment seg) {
+    	RepeatSpacerIterator si = new RepeatSpacerIterator(seg);
         si.skip(startPos);
+        //si.init(rangeFirstIndex, rangeLastIndex);
         //si.init(range, startPos);
+        
         return si;
     }
 
-    public SpacerIterator iterator() {
-        return new SpacerIterator() {
-            long pos = -1;
-
-            int xChange = 0;
-            int yChange = 0;
-            
-            BitCursor bitOffset = BitCursor.zero;
-            BitSegment range = null; // index 0 starts at range.firstIndex 
-
-            Point next = null;
-            BitCursor nextBitStart = null;
-            
-            public boolean hasNext(BitCursor bits) {
-                if (bits.equals(BitCursor.zero))
-                	return false;
-                
-                if (maxRepeats != -1 && pos >= maxRepeats)
-                	return false;
-                
-                //System.out.println("RepeatSpacer has next if " + nextBitStart + " < " + bits + " result:" + nextBitStart.compareTo(bits));
-                if (range != null && getNextBitStart(bits).compareTo(range.lastIndex) > 0)
-                    return false;
-                
-                return true;
-            }
-            
-            public void skip(int n, BitCursor bits) {
-            	
-            }
-            
-            /** must be called before other methods */
-            public void init(BitSegment range, long startPos) {
-            	this.range = range;
-            	bitOffset = range.firstIndex;
-            	nextBitStart = null;
-            	jumpToNext(startPos, range.getLength());
-            }
-            
-            public BitCursor getNextBitStart(BitCursor bits) {
-	            if (nextBitStart == null)
-	            	nextBitStart = bitOffset.add( contents.getBitCount(bits) ).addBits(1);
-	            
-	            return nextBitStart;
-            }
-
-            
-            /* sets the cursor so that the next() will go to the startPos (nextPos) */
-            public void jumpToNext(long nextPos, BitCursor bits) {
-                pos = nextPos-1;
-                
-                if (nextPos < 0) {
-                	//System.out.println();
-                	new Exception("jump to negative pos:" + nextPos).printStackTrace();
-                }
-
-                if (nextPos > 0) {
-                	BitCursor offset = contents.getBitCount(bits).multiply((int)pos); //fixme: long->int
-	                if (range != null) {
-	                	bitOffset = range.firstIndex.add(offset);
-	                } else {
-	                	bitOffset = offset;
-	                }
-                }
-                
-                //System.out.println("jumping to:" + bitOffset);
-                //fixme: should be more accurate for last repetition?
-                next = null;
-                nextBitStart = null;
-            }
-            
-            public SuperSpacer next(BitCursor bits) {
-                if (pos >= 0) {
-                    if (horizontal) {
-                        xChange = (int)contents.getPixelWidth(bits); // if horizontal spacer
-                        //totalXChange += xChange;
-                    } else {
-                        yChange = (int)contents.getPixelHeight(bits);
-                        //totalYChange += yChange;
-                    }
-                    //System.out.println("Adding: " + contents.getBitCount(bits));
-                    bitOffset = bitOffset.add( contents.getBitCount(bits) );
-                    next = null;
-                    nextBitStart = null;
-                }
-                pos++;
-                return contents;
-            }
-            
-            public BitCursor getBitOffset(){
-            	return bitOffset;
-            }
-            
-            public void remove() {
-                //fixme nyi. throw exception?
-            }
-
-            public SuperSpacer currentSpacer() {
-                return contents;
-            }
-            
-            public long currentIndex() {
-                return pos;
-            }
-            
-            public Point currentStartPoint() {
-                return new Point(xChange, yChange);
-            }
-            
-            public Point nextStartPoint(BitCursor bits) {
-                if (pos < 0)
-                    return new Point(0,0);
-                    
-                if (next == null) {
-                    if (horizontal) {
-                        next = new Point(xChange + (int)contents.getPixelWidth(bits), yChange); //fixme: warning long->int
-                    } else {
-                        next = new Point(xChange, yChange + (int)contents.getPixelHeight(bits)); //fixme: warning long->int
-                    }
-                }
-                
-                return next;
-            }
-            
-            public int getXChange() {
-                return xChange;
-            }
-            public int getYChange() {
-                return yChange;
-            }
-//            public int getTotalXChange() {
-//                return totalXChange;
-//            }
-//            public int getTotalYChange() {
-//                return totalYChange;
-//            }
-            
-        };
-    }    
-    
 	public SuperSpacer getContents() {
 		return contents;
 	}
@@ -272,9 +134,9 @@ public class RepeatSpacer extends MultiSpacer {
 	
 
     public void paint(Graphics g, Data d, BitSegment seg) {
-        SpacerIterator i;
+        RepeatSpacerIterator i;
         BitCursor length = seg.getLength();
-        long last = -1;
+
         int totalXChange = 0;
         int totalYChange = 0;
         int startTranslateX = 0;
@@ -300,14 +162,15 @@ public class RepeatSpacer extends MultiSpacer {
             
         	if (clip.getMinX() > 0) {
 	            first = (long) clip.getMinX()/one;
-	            startTranslateX = (int) (clip.getMinX() * first);
-        	}
-        	
-        	if (clip.getMaxX() > 0) {
-	            last = (long) clip.getMaxX()/one + 2; // cleaner rounding up?
+	            //startTranslateX = (int) (clip.getMinX() * first);
+	            startTranslateX = (int) (one * first);
         	}
 	            
             i = iterator(first, seg);
+
+        	if (clip.getMaxX() > 0) {
+	            i.setEndCrop((long) (clip.getMaxX()/one + 2)); // cleaner rounding up?
+        	}
             
         } else {
             
@@ -317,14 +180,15 @@ public class RepeatSpacer extends MultiSpacer {
             
         	if (clip.getMinY() > 0) {
 	            first = (long) clip.getMinY()/one;
-	            startTranslateY = (int) (clip.getMinY() * first);
+	            startTranslateY = (int) (one * first);
         	}
         	
+            i = iterator(first, seg);
+
         	if (clip.getMaxY() > 0) {
-	            last = (long) clip.getMaxY()/one + 2; // cleaner rounding up?
+	            i.setEndCrop((long) (clip.getMaxY()/one + 2)); // cleaner rounding up?
         	}
 	            
-            i = iterator(first, seg);
             
         }
         
@@ -332,30 +196,42 @@ public class RepeatSpacer extends MultiSpacer {
         totalXChange += startTranslateX;
         totalYChange += startTranslateY;
         
-        BitSegment nextSeg = new BitSegment(seg.firstIndex, seg.firstIndex.add(length));
-        System.out.println("  initial:" + nextSeg + " length:" + length + " index:" + i.currentIndex() + "/" + last);
-        System.out.println("  last: " + last + " X-change:" + totalXChange + " Y-change:" + totalYChange);
+        //BitSegment nextSeg = new BitSegment(seg.firstIndex, seg.firstIndex.add(length));
         
-        while (i.hasNext(length) && (last==-1 || i.currentIndex() < last) ) {
+        
+//        System.out.println("  initial:" + nextSeg + " length:" + length + " index:" + i.currentIndex() + "/" + last);
+//        System.out.println("  last: " + last + " X-change:" + totalXChange + " Y-change:" + totalYChange);
+        
+        while (i.hasNext()) {
         	
-            System.out.println("inloop: " + nextSeg + " length:" + length + " index:" + i.currentIndex() + "/" + last);
+            //System.out.println("inloop: " + nextSeg + " length:" + length + " index:" + i.currentIndex() + "/" + last);
             
-            SuperSpacer sp = i.next(length);
+            SuperSpacer sp = i.next();
             
-            
+            //BitSegment currentSeg = i.currentSegment();
             
             if (i.currentIndex() >= 0) {
 	            
-	            sp.paint(g, d, nextSeg);
+	            sp.paint(g, d, i.currentSegment());
+	            
+	            if (horizontal) {
+	            	long dist = contents.getPixelWidth(i.getBitCount());
+	            	g.translate((int)dist, 0);
+	            	totalXChange += dist;	            	
+	            } else {
+	            	long dist = contents.getPixelHeight(i.getBitCount());
+	            	g.translate(0, (int)dist);
+	            	totalYChange += dist;	            	
+	            }
             
-	            g.translate(i.getXChange(), i.getYChange());
-	            totalXChange += i.getXChange();
-	            totalYChange += i.getYChange();
+//	            g.translate(i.getXChange(), i.getYChange());
+//	            totalXChange += i.getXChange();
+//	            totalYChange += i.getYChange();
 	          	//System.out.println("XChange:" + i.getXChange() + " YChange:" + i.getYChange());
             }
             
             //fixme: check boundries
-            nextSeg = new BitSegment(i.getBitOffset(), seg.lastIndex);
+            //nextSeg = new BitSegment(i.getBitOffset(), seg.lastIndex);
 
         }
 
@@ -373,4 +249,240 @@ public class RepeatSpacer extends MultiSpacer {
 	public void setMaxRepeats(int maxRepeats) {
 		this.maxRepeats = maxRepeats;
 	}
+	
+////////////////////////////////
+	
+	class RepeatSpacerIterator { // implements SpacerIterator
+		
+        long pos = -1;
+
+        int xChange = 0;
+        int yChange = 0;
+        int totalXChange = 0;
+        int totalYChange = 0;
+        
+        BitCursor bitOffset = BitCursor.zero;
+        
+        BitSegment range;
+        //BitCursor rangeFirstIndex = BitCursor.zero;// index 0 starts at range.firstIndex. total[X,Y]change is also 0 at range.firstIndex
+        //BitCursor rangeLastIndex = null;
+        
+        long lastPosCalc  = -1; // calculated from range
+        long lastPosCrop  = -1; // given as a crop value
+        
+        //BitCursor lastPosCursorCalc = null;
+        
+        BitCursor repeatedContentBits; // bits in all but the last repetition of contents 
+        BitCursor finalContentBits; // bits in the last repetition of contents
+        
+        Point next = null;
+        BitCursor nextBitStart = null;
+        
+        public RepeatSpacerIterator(BitSegment range) {
+        	//this.rangeFirstIndex = rangeFirstIndex;
+        	//this.rangeLastIndex = rangeLastIndex;
+        	this.range = range;
+        	calcLastPos();
+        	bitOffset = range.firstIndex;
+        }
+        
+        public void setEndCrop(long lastPosCrop) {
+        	//bitOffset = bits()
+        	//do a skip.. set last
+        	
+        	this.lastPosCrop = lastPosCrop;
+        }
+        
+        //public RepeatSpacerIterator() {
+        	// do nothing
+        	//calcLastPos();
+        //}
+        
+        private void calcLastPos() {
+        	
+        	if (range == null) { // previously: if (rangeLastIndex == null) {
+        		lastPosCalc = -1;
+        		return; 
+        	}
+        	
+        	//BitSegment range = new BitSegment(rangeFirstIndex, rangeLastIndex);
+        	repeatedContentBits = contents.getBitCount(range.getLength());
+        	finalContentBits = range.getLength().mod(repeatedContentBits);
+        	
+        	long lastPos = range.getLength().divide(repeatedContentBits);
+        	if (! finalContentBits.equals(BitCursor.zero)) {
+        		++lastPos;
+        	}
+        			
+        	lastPosCalc = lastPos;
+        }
+//
+//        public boolean hasNext(BitCursor bits) {
+//            if (bits.equals(BitCursor.zero))
+//            	return false;
+//            
+//            // return hasNext();
+//            if (maxRepeats != -1 && pos >= maxRepeats)
+//            	return false;
+//            
+//            //System.out.println("RepeatSpacer has next if " + nextBitStart + " < " + bits + " result:" + nextBitStart.compareTo(bits));
+//            if (rangeLastIndex != null && getNextBitStart(bits).compareTo(rangeLastIndex) > 0)
+//                return false;
+//            
+//            return true;
+//        }
+        
+        public boolean hasNext() {
+        	//maxRepeats from parent class (RepeatSpacer)
+            if (maxRepeats != -1 && pos >= maxRepeats)
+            	return false;
+            
+            if (lastPosCalc != -1 && pos >= lastPosCalc) // tho should never be -1
+            	return false;
+            
+            if (lastPosCrop != -1 && pos >= lastPosCrop)
+            	return false;
+            
+            return true;
+        }
+        
+        public void skip(long n) {
+        	//XXX: do this better!
+        	for(long i=0; i<n; i++) {
+        		next();
+        	}
+        }
+        
+        
+        public BitSegment currentSegment() {
+        	return new BitSegment(getBitOffset(), getBitOffset().add(bits()));
+        }
+        	
+        
+        public BitCursor getNextBitStart(BitCursor bits) {
+            if (nextBitStart == null)
+            	nextBitStart = bitOffset.add( contents.getBitCount(bits) ).addBits(1);
+            
+            return nextBitStart;
+        }
+
+        
+        /* sets the cursor so that the next() will go to the startPos (nextPos) */
+//        public void jumpToNext(long nextPos, BitCursor bits) {
+//            pos = nextPos-1;
+//            
+//            if (nextPos < 0) {
+//            	//System.out.println();
+//            	new Exception("jump to negative pos:" + nextPos).printStackTrace();
+//            }
+//
+//            if (nextPos > 0) {
+//            	BitCursor offset = contents.getBitCount(bits).multiply((int)pos); //fixme: long->int
+//                if (range != null) {
+//                	bitOffset = range.firstIndex.add(offset);
+//                } else {
+//                	bitOffset = offset;
+//                }
+//            }
+//            
+//            //System.out.println("jumping to:" + bitOffset);
+//            //fixme: should be more accurate for last repetition?
+//            next = null;
+//            nextBitStart = null;
+//        }
+        
+        public SuperSpacer next() {
+//			  if (pos < 0) {
+//			  	//should negative pos be allowed? if so this is probably not the best way to handle it
+//			  	new Exception("negative position").printStackTrace();
+//			  }
+			  
+//		  if (horizontal) {
+//		      xChange = (int)contents.getPixelWidth(bits()); // if horizontal spacer
+//		      totalXChange += xChange;
+//		  } else {
+//		      yChange = (int)contents.getPixelHeight(bits());
+//		      totalYChange += yChange;
+//		  }
+
+			  bitOffset = bitOffset.add(bits());
+			  
+	      	  pos++;
+	      	  
+			  return contents;
+        }
+        
+        public BitCursor getBitCount() {
+        	return bits();
+        }
+        
+        //current bits
+        protected BitCursor bits() {
+        	return bits(pos);
+        }
+        
+        //bits for this pos
+        protected BitCursor bits(long pos) { 
+        	if (pos == lastPosCalc)
+        		return finalContentBits;
+        	
+        	if (pos > lastPosCalc || pos < 0)
+        		//FIXME: give warning?
+        		return BitCursor.zero;
+        	
+        	return repeatedContentBits;
+        }
+	
+	
+        
+        public BitCursor getBitOffset(){
+        	return bitOffset;
+        }
+        
+        public void remove() {
+            //fixme nyi. throw exception?
+        }
+
+        public SuperSpacer currentSpacer() {
+            return contents;
+        }
+        
+        public long currentIndex() {
+            return pos;
+        }
+        
+//        public Point currentStartPoint() {
+//            return new Point(xChange, yChange);
+//        }
+        
+//        public Point nextStartPoint(BitCursor bits) {
+//            if (pos < 0)
+//                return new Point(0,0);
+//                
+//            if (next == null) {
+//                if (horizontal) {
+//                    next = new Point(xChange + (int)contents.getPixelWidth(bits), yChange); //fixme: warning long->int
+//                } else {
+//                    next = new Point(xChange, yChange + (int)contents.getPixelHeight(bits)); //fixme: warning long->int
+//                }
+//            }
+//            
+//            return next;
+//        }
+        
+//        public int getXChange() {
+//            return xChange;
+//        }
+//        public int getYChange() {
+//            return yChange;
+//        }
+//        public int getTotalXChange() {
+//            return totalXChange;
+//        }
+//        public int getTotalYChange() {
+//            return totalYChange;
+//        }
+	}    
+	
 }
+
