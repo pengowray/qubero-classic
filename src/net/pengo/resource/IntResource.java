@@ -31,7 +31,7 @@ abstract public class IntResource extends DefinitionResource {
     public final static int ONES_COMP = 1;
     public final static int TWOS_COMP = 2;
     public final static int SIGN_MAG = 3;
-    public final static int UNUSED_SIGN_BIT = 4; //fixme: NYI: Positive signed. e.g. 0-127 only
+    public final static int RESERVED_SIGN_BIT = 4; //fixme: NYI: Positive signed. e.g. 0-127 only
     
     //FIXME: little endian, big endian (2 byte only?), network byte order, local byte order
     
@@ -77,6 +77,10 @@ abstract public class IntResource extends DefinitionResource {
     public long toLong() {
         return getValue().longValue();
     }
+
+    public int toInt() {
+        return getValue().intValue();
+    }
     
     abstract public BigInteger getValue();
     
@@ -85,7 +89,6 @@ abstract public class IntResource extends DefinitionResource {
     }
     
     abstract public void setValue(BigInteger value) throws IOException;
-    
     
     /* no longer used */
     public static byte[] intToByte(int i) {

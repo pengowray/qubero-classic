@@ -30,7 +30,6 @@ public class BooleanRbitPage extends EditablePage {
     public BooleanRbitPage(BooleanAddressedResource res, PropertiesForm form) {
         super(form);
         this.res = res;
-        this.form = form;
         
         //FIXME: really left?
         add(new JLabel( "Bit to use (0 for first on left<?>): " ));

@@ -18,7 +18,7 @@
     <CompilerOptions targetVM="1.4" generateDebugInfo="true" showCompilerWarnings="false" showDeprecationWarnings="false" languageVersion="JAVA_1_1" maximumHeapSize="128" otherOptions=""/>
     <BuildExclusionPattern>CVS</BuildExclusionPattern>
     <BuildExclusionPattern>SCCS</BuildExclusionPattern>
-    <Ant useAnt="true" additionalVmArguments="" buildTargets="backup" rebuildTargets="" additionalArguments="">
+    <Ant useAnt="false" additionalVmArguments="" buildTargets="dist" rebuildTargets="" additionalArguments="">
         <AdditionalClasspaths/>
         <BuildFile relativePath="build.xml" absolutePath="G:\peter\mydocs-current\project-moojasm\build.xml"/>
         <WorkingDirectory relativePath="" absolutePath="G:\peter\mydocs-current\project-moojasm\"/>

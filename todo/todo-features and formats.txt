@@ -1,7 +1,7 @@
 for v0.2
  - sequential + recursive + random access + dependent + compression definitions of parts of file
  - arrays, unions.
- - define new types (i.e. create default settings for existing types)
+ - define new types (i.e. user to create default settings based on existing types)
  - scoped type definition with inheritance
  - external main definition file
 D hex display
@@ -332,6 +332,10 @@ future formats:
  - hibernate: http://www.hibernate.org
  - mail boxes.. import/export/convert various email boxen.. Pine, Evolution, Outlook, Eudora, Sylpheed, Thunderbird, etc
  - juice (byte code bytecode from UoC): http://www.modulaware.com/mdlt69.htm
+ - Runtime libraries:
+    APR (Apache Portable Runtime) http://apr.apache.org/
+    NSPR (Netscape Portable Runtime) http://www.mozilla.org/projects/nspr/
+    ACE http://www.cs.wustl.edu/~schmidt/ACE.html
 
 Content Management Systems: http://lwn.net/Articles/34007
   (see also: Open Source Content Management (OSCOM) Conference http://www.oscom.org/ )

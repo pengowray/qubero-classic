@@ -70,6 +70,26 @@ public class ListResource extends DefinitionResource {
         }
 		
     }
+
+    public ListResource(String classname){
+        //FIXME: probably should be part of TypeRegistry
+        this(StringToJavaType(classname));
+    }
+	
+	private static TypeResource StringToJavaType(String classname) {
+
+        Class cl = null;
+        try {
+            cl = Class.forName(classname);
+
+        } catch (ClassNotFoundException e) {
+			//fixme: handle exception
+            e.printStackTrace();
+        }
+		
+		return new JavaType(cl);
+		
+	}
 	
 	public TypeResource getType() {
 		return (TypeResource)type.evaluate();
@@ -78,30 +98,6 @@ public class ListResource extends DefinitionResource {
 	public void setType(TypeResource type) {
 		this.type.setValue(type);
 	}
-	
-
-    public ListResource(String type){
-        //FIXME: make this a method rather than a true constructor. probably should be part of TypeRegistry
-//
-//        try {
-//            type = Class.forName(classname);
-//        } catch (ClassNotFoundException e) {
-//            //fixme: need proper handling
-//            e.printStackTrace();
-//        }
-//
-//
-//        Class cl = null;
-//        try {
-//            cl = Class.forName(type);
-//
-//        } catch (ClassNotFoundException e) {
-//            e.printStackTrace();
-//        }
-//
-//        this(new JavaType(cl));
-        
-    }
     
     public Resource elementAt(IntResource index) {
         return array[index.getValue().intValue()];
@@ -207,6 +203,18 @@ public class ListResource extends DefinitionResource {
 			
 			
 		};
+	}
+	
+	public synchronized Resource[] toArray() {
+		Iterator iter = iterator();
+		Resource[] ret = new Resource[ getCount().toInt() ];
+		
+		
+		for (int i = 0; iter.hasNext(); i++ ) {
+			ret[i] = (Resource)iter.next();
+		}
+		
+		return ret;
 	}
 
 }

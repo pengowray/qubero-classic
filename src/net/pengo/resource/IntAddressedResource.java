@@ -18,9 +18,9 @@ import net.pengo.pointer.SmartPointer;
 import net.pengo.propertyEditor.ResourceForm;
 
 public class IntAddressedResource extends IntResource implements AddressedResource {
-    private SmartPointer selResP = new JavaPointer("net.pengo.resource.SelectionResource"); //private SelectionResource selRes;
-    private SmartPointer signedResP = new JavaPointer("net.pengo.resource.IntResource"); //private IntResource signedRes;
-    private SmartPointer allowResizeP  = new JavaPointer("net.pengo.resource.BooleanResource");
+    public final SmartPointer selResP = new JavaPointer("net.pengo.resource.SelectionResource"); //private SelectionResource selRes;
+    public final SmartPointer signedResP = new JavaPointer("net.pengo.resource.IntResource"); //private IntResource signedRes;
+    public final SmartPointer allowResizeP  = new JavaPointer("net.pengo.resource.BooleanResource");
     
     //fixme: separate "allowShrink" and "allowGrow"?
     //fixme: not to mention "grow by 4 bytes" etc
@@ -191,9 +191,9 @@ public class IntAddressedResource extends IntResource implements AddressedResour
     }
     
     /** request to updated underlying binary */
-    public void updateBinary(Byte[] b) { 
+    public void updateBinary(Byte[] b) {
         //FIXME: needs to be done.
-    }    
+    }
     
     /** notify binary listeners that the value (and thus the binary) has changed */
     private void alertBinaryListener(Data newdata) throws NumberFormatException {
