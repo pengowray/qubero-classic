@@ -54,7 +54,9 @@ public class IntAddressedResource extends IntResource implements AddressedResour
     }
     
     public void doubleClickAction() {
-	LongListSelectionModel selection = (LongListSelectionModel)selRes.getSelection().clone();
+	// duplicated in BooleanAddrssdResource
+	//LongListSelectionModel selection = (LongListSelectionModel)selRes.getSelection().clone();
+	LongListSelectionModel selection = selRes.getSelection();
         openFile.setSelectionModel(selection);
     }
 

@@ -47,18 +47,10 @@ public class SegmentalLongListSelectionModel implements LongListSelectionModel {
     private boolean destructiveSelection = false; //fixme: allow
     
     
-    protected EventListenerList listenerList = new EventListenerList();
+    private EventListenerList listenerList = new EventListenerList();
     
     /** Creates a new instance of SegmentalLongListSelectionModel */
     public SegmentalLongListSelectionModel() {
-    }
-    
-    public void setEventListenerList(EventListenerList listenerList) {
-	this.listenerList = listenerList;
-    }
-    
-    public EventListenerList getEventListenerList() {
-	return listenerList;
     }
     
     // implements javax.swing.ListSelectionModel
@@ -825,7 +817,6 @@ public class SegmentalLongListSelectionModel implements LongListSelectionModel {
 		if (e == null) {
 		    e = new LongListSelectionEvent(this, firstIndex, lastIndex, isAdjusting);
 		}
-		//System.out.println("Listener" + i + ": " + listeners[i+1]);
 		((LongListSelectionListener)listeners[i+1]).valueChanged(e);
 	    }
 	}

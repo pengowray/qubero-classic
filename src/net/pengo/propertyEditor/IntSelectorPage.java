@@ -6,12 +6,15 @@
 
 package net.pengo.propertyEditor;
 
+import net.pengo.resource.IntAddressedResource;
+
 public class IntSelectorPage extends EditablePage
 {
+    private IntAddressedResource  res;
     
-    
-    public IntSelectorPage() {
-	super();
+    public IntSelectorPage(IntAddressedResource res, AbstractResourcePropertiesForm form) {
+	super(form);
+	this.res = res;
 	
     }
     
@@ -24,8 +27,7 @@ public class IntSelectorPage extends EditablePage
     }
     
     public String toString() {
-	// TODO
-	return null;
+	return "Integer resource selector";
     }
 }
 

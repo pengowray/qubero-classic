@@ -91,7 +91,7 @@ public class LiveSelectionResource extends SelectionResource implements OpenFile
     public void doubleClickAction() {
 	super.doubleClickAction();
 	LongListSelectionModel sel = getSelectionModel();
-	getOpenFile().setSelectionModel(sel);
+	//getOpenFile().setSelectionModel(sel);
 	System.out.println(" - Selection details from selection: " + sel);
 	System.out.println("   Min/Max: " + sel.getMinSelectionIndex() + "-" + sel.getMaxSelectionIndex());
 	System.out.println("   Segments: " + sel.getSegmentCount());

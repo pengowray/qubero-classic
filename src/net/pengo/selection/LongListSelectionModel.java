@@ -34,8 +34,7 @@ import javax.swing.event.*;
  * @see DefaultListSelectionModel
  */
 
-public interface LongListSelectionModel extends Cloneable
-{
+public interface LongListSelectionModel extends Cloneable {
     /**
      * A value for the selectionMode property: select one list index
      * at a time.
@@ -43,7 +42,7 @@ public interface LongListSelectionModel extends Cloneable
      * @see #setSelectionMode
      */
     int SINGLE_SELECTION = 0;
-
+    
     /**
      * A value for the selectionMode property: select one contiguous
      * range of indices at a time.
@@ -51,7 +50,7 @@ public interface LongListSelectionModel extends Cloneable
      * @see #setSelectionMode
      */
     int SINGLE_INTERVAL_SELECTION = 1;
-
+    
     /**
      * A value for the selectionMode property: select one or more
      * contiguous ranges of indices at a time.
@@ -59,21 +58,17 @@ public interface LongListSelectionModel extends Cloneable
      * @see #setSelectionMode
      */
     int MULTIPLE_INTERVAL_SELECTION = 2;
-
-	// so another object can take control of listeners.
-	public void setEventListenerList(EventListenerList listenerList);
-	public EventListenerList getEventListenerList();
-	
-	// number of segments. only more than 1 for MULTIPLE_INTERVAL_SELECTION
-	public long getSegmentCount();
-
-	// return all segments
-	public Segment[] getSegments();
-	
+    
+    // number of segments. only more than 1 for MULTIPLE_INTERVAL_SELECTION
+    public long getSegmentCount();
+    
+    // return all segments
+    public Segment[] getSegments();
+    
     // return all selected indexes
     public long[] getSelectionIndexes();
     
-	/**
+    /**
      * Change the selection to be between index0 and index1 inclusive.
      * If this represents a change to the current selection, then
      * notify each ListSelectionListener. Note that index0 doesn't have
@@ -84,8 +79,8 @@ public interface LongListSelectionModel extends Cloneable
      * @see #addListSelectionListener
      */
     void setSelectionInterval(long index0, long index1);
-
-
+    
+    
     /**
      * Change the selection to be the set union of the current selection
      * and the indices between index0 and index1 inclusive.  If this represents
@@ -98,8 +93,8 @@ public interface LongListSelectionModel extends Cloneable
      * @see #addListSelectionListener
      */
     void addSelectionInterval(long index0, long index1);
-
-
+    
+    
     /**
      * Change the selection to be the set difference of the current selection
      * and the indices between index0 and index1 inclusive.  If this represents
@@ -112,25 +107,25 @@ public interface LongListSelectionModel extends Cloneable
      * @see #addListSelectionListener
      */
     void removeSelectionInterval(long index0, long index1);
-
-
+    
+    
     /**
      * Returns the first selected index or -1 if the selection is empty.
      */
     long getMinSelectionIndex();
-
-
+    
+    
     /**
      * Returns the last selected index or -1 if the selection is empty.
      */
     long getMaxSelectionIndex();
-
-
+    
+    
     /**
      * Returns true if the specified index is selected.
      */
     boolean isSelectedIndex(long index);
-
+    
     
     /**
      * Return the first index argument from the most recent call to
@@ -145,16 +140,16 @@ public interface LongListSelectionModel extends Cloneable
      * @see #addSelectionInterval
      */
     long getAnchorSelectionIndex();
-
-
+    
+    
     /**
      * Set the anchor selection index.
      *
      * @see #getAnchorSelectionIndex
      */
     void setAnchorSelectionIndex(long index);
-
-
+    
+    
     /**
      * Return the second index argument from the most recent call to
      * setSelectionInterval(), addSelectionInterval() or removeSelectionInterval().
@@ -164,14 +159,14 @@ public interface LongListSelectionModel extends Cloneable
      * @see #addSelectionInterval
      */
     long getLeadSelectionIndex();
-
+    
     /**
      * Set the lead selection index.
      *
      * @see #getLeadSelectionIndex
      */
     void setLeadSelectionIndex(long index);
-
+    
     /**
      * Change the selection to the empty set.  If this represents
      * a change to the current selection then notify each ListSelectionListener.
@@ -179,7 +174,7 @@ public interface LongListSelectionModel extends Cloneable
      * @see #addListSelectionListener
      */
     void clearSelection();
-
+    
     /**
      * Returns true if no indices are selected.
      */
@@ -191,14 +186,14 @@ public interface LongListSelectionModel extends Cloneable
      * in the data model.
      */
     void insertIndexInterval(long index, long length, boolean before);
-
+    
     /**
      * Remove the indices in the interval index0,index1 (inclusive) from
      * the selection model.  This is typically called to sync the selection
      * model width a corresponding change in the data model.
      */
     void removeIndexInterval(long index0, long index1);
-
+    
     /**
      * This property is true if upcoming changes to the value
      * of the model should be considered a single event. For example
@@ -213,14 +208,14 @@ public interface LongListSelectionModel extends Cloneable
      * @see #getValueIsAdjusting
      */
     void setValueIsAdjusting(boolean valueIsAdjusting);
-
+    
     /**
      * Returns true if the value is undergoing a series of changes.
      * @return true if the value is currently adjusting
      * @see #setValueIsAdjusting
      */
     boolean getValueIsAdjusting();
-
+    
     /**
      * Set the selection mode. The following selectionMode values are allowed:
      * <ul>
@@ -240,14 +235,14 @@ public interface LongListSelectionModel extends Cloneable
      * @see #getSelectionMode
      */
     void setSelectionMode(int selectionMode);
-
+    
     /**
      * Returns the current selection mode.
      * @return The value of the selectionMode property.
      * @see #setSelectionMode
      */
     int getSelectionMode();
-
+    
     /**
      * Add a listener to the list that's notified each time a change
      * to the selection occurs.
@@ -262,7 +257,7 @@ public interface LongListSelectionModel extends Cloneable
      * @see #removeIndexInterval
      */
     void addLongListSelectionListener(LongListSelectionListener x);
-
+    
     /**
      * Remove a listener from the list that's notified each time a
      * change to the selection occurs.
@@ -280,6 +275,6 @@ public interface LongListSelectionModel extends Cloneable
      *    both (a) implement the Cloneable interface and (b) define a
      *    <code>clone</code> method.
      */
-    public Object clone() ; // throws CloneNotSupportedException
+    public Object clone(); // throws CloneNotSupportedException;
     
 }

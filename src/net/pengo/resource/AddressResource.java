@@ -76,7 +76,8 @@ public class AddressResource extends SelectionResource {
 
     
     public String toString() {
-        return "Pointer@" + Long.toString(address.getSelectionResource().getSelectionData().getStart(), 16) +" -> address:" + address.getValue().toString(16) + " = " + toSelection();
+        //return "Pointer@" + Long.toString(address.getSelectionResource().getSelectionData().getStart(), 16) +" -> address:" + address.getValue().toString(16) + " = " + toSelection();
+	return "Pointer -> address:" + address.getValue().toString(16) + " = " + getSelection();
     }
 }
 

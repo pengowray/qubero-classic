@@ -53,8 +53,7 @@ public class HexPanel extends JPanel implements DataListener, ActiveFileListener
     //    private boolean published = false; // has the current selection been published?
     
     
-    Font font = new Font("Monospaced", Font.PLAIN, 11); // antialias?
-    
+    private Font font = new Font("Monospaced", Font.PLAIN, 11); // antialias?
     private int greyMode = 0;
     
     public HexPanel(ActiveFile activeFile)  {
@@ -167,7 +166,6 @@ public class HexPanel extends JPanel implements DataListener, ActiveFileListener
 	
 	//LongListSelectionModel sm = openFile.getSelectionModel();
 	//repaintHex(sm.getMinSelectionIndex(), sm.getMaxSelectionIndex());
-	
 	repaint();
     }
 
@@ -245,7 +243,7 @@ public class HexPanel extends JPanel implements DataListener, ActiveFileListener
 	    System.out.println("      Size is " + (float)((double)height/MAX_PREC)*100 + "% of Max precise display height" );
 	}
 	else if (height > MAX_PREC )  {
-	    System.out.println("Note: Longish file being displayed. Max precise display height of " + MAX_PREC + " < actual display height of " + height + " < Integer.MAX_VALUE (" + Integer.MAX_VALUE + ")" );
+	    System.out.println("Note (for old versions of Java): Longish file being displayed. Max precise display height of " + MAX_PREC + " < actual display height of " + height + " < Integer.MAX_VALUE (" + Integer.MAX_VALUE + ")" );
 	    System.out.println("      Size is " + (float)((double)height/Integer.MAX_VALUE)*100 + "% of Integer.MAX_VALUE" );
 	    System.out.println("      Size is " + (float)((double)height/MAX_PREC)*100 + "% of Max precise display height" );
 	}
@@ -319,13 +317,6 @@ public class HexPanel extends JPanel implements DataListener, ActiveFileListener
     /** returns a copy of the selection model */
     private LongListSelectionModel getSelectionModel()  {
 	return openFile.getSelectionModel();
-	
-	//fixme: support for multi selection
-	//if (!isActiveSelection())
-	//	return (LongListSelectionModel)openFile.getSelectionModel().clone();
-	
-	//return new SimpleLongListSelectionModel(activeSelectionFirst, activeSelectionLast);
-	
     }
     
     /*
@@ -408,13 +399,13 @@ public class HexPanel extends JPanel implements DataListener, ActiveFileListener
     
     //FIXME: will need def listener?
     
-    protected void reCalcDim()  {
+    private void reCalcDim()  {
 	dimensionsCalculated = false;
 	calcDim();
     }
     
     /** calculate dimensions */
-    protected void calcDim()  {
+    private void calcDim()  {
 	if (dimensionsCalculated == true)
 	    return;
 	
@@ -427,7 +418,7 @@ public class HexPanel extends JPanel implements DataListener, ActiveFileListener
 	}
     }
     
-    protected void calcDim(FontMetrics fm)  {
+    private void calcDim(FontMetrics fm)  {
 	if (dimensionsCalculated == true)
 	    return;
 	
@@ -565,9 +556,7 @@ public class HexPanel extends JPanel implements DataListener, ActiveFileListener
 	try  {
 	    InputStream data = root.getDataStream(startByte,endByte-startByte);
 	    
-	    
 	    for (long i = start*hexPerLine; i < len && i <=lastHex; i += hexPerLine) { // line (y)
-		StringBuffer ascii = new StringBuffer(16);
 		
 		// calc characters to draw on this line (jlen). Can't be moreo than hexPerLine.
 		int jlen = (int)((len-i >= hexPerLine ? hexPerLine : len-i));

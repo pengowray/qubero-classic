@@ -110,5 +110,12 @@ public class BooleanAddressedResource extends BooleanResource implements Address
     public void editProperties() {
 	new BooleanAddressedResourcePropertiesForm(this).show();
     }
+
+    public void doubleClickAction() {
+	//LongListSelectionModel selection = (LongListSelectionModel)selRes.getSelection().clone();
+	LongListSelectionModel selection = selRes.getSelection();
+        openFile.setSelectionModel(selection);
+    }
+
 }
 

@@ -14,11 +14,7 @@ import net.pengo.data.Data;
 import net.pengo.data.DataListener;
 import net.pengo.data.EditableData;
 import net.pengo.restree.ResourceList;
-import net.pengo.selection.LongListSelectionEvent;
-import net.pengo.selection.LongListSelectionListener;
-import net.pengo.selection.LongListSelectionModel;
-import net.pengo.selection.SegmentalLongListSelectionModel;
-import net.pengo.selection.SimpleLongListSelectionModel;
+import net.pengo.selection.*;
 
 /**
  * Node used by MoojTree containing display information for a file/definition.
@@ -28,19 +24,9 @@ import net.pengo.selection.SimpleLongListSelectionModel;
  */
 
 public class OpenFile implements LongListSelectionListener { // previously did extend DefaultMutableTreeNode
-    
-    
-    /**
-     * Called whenever the value of the selection changes.
-     * @param e the event that characterizes the change.
-     */
-    public void valueChanged(LongListSelectionEvent e) {
-	// TODO
-    }
-    
     protected Data rawdata;
     protected String filename;
-    protected LongListSelectionModel selectionModel;
+    protected MetaSelectionModel selectionModel;
     
     protected EventListenerList listenerList = new EventListenerList();
 
@@ -66,8 +52,8 @@ public class OpenFile implements LongListSelectionListener { // previously did e
 	rootResList.add(definitionResList);
 	rootResList.add(selectionDetails);
 	addLongListSelectionListener(this);
-	liveSelection = new LiveSelectionResource(this)
-        getResourceList().add(liveSelection); // adds selection. //xxx: should this be here?
+	liveSelection = new LiveSelectionResource(this);
+        getResourceList().add(liveSelection); //fixme: should this be here?
     }
     
     public ActiveFile getActiveFile() {
@@ -100,15 +86,13 @@ public class OpenFile implements LongListSelectionListener { // previously did e
 	//fixme: else ignore, wont be any changes?
     }
     
-	
-    // register with this instead of with the actual LongListSelection. Tho both should work I guess.
+    //* use this method rather than doing it on the selection directly */
     public void addLongListSelectionListener(LongListSelectionListener l) {
-	listenerList.add(LongListSelectionListener.class, l);
+	getSelectionModel().addLongListSelectionListener(l);
     }
     
-    //
     public void removeLongListSelectionListener(LongListSelectionListener l) {
-	listenerList.remove(LongListSelectionListener.class, l);
+	getSelectionModel().removeLongListSelectionListener(l);
     }
     
     public List getDefinitionList() {
@@ -206,41 +190,15 @@ public class OpenFile implements LongListSelectionListener { // previously did e
 	}
     }
     
-    //fixme: perhaps "SegmentalLongListSelectionModel" should replaced with "EditableLongListSelectionModel"
-    public void setSelectionModel(LongListSelectionModel selectionModel) {
-	//System.out.println("Setting selection model..." + selectionModel);
-	
-	if (this.selectionModel != null) // && this.selectionModel != selectionModel
-	{
-	    this.selectionModel.removeLongListSelectionListener(this);
-	    //getResourceList().remove(this.selectionModel);
-	    //fireResourceRemoved(this,"Selection",this.selectionResource);
-        }
-        
-	if (selectionModel instanceof SimpleLongListSelectionModel) {
-	    selectionModel = ((SimpleLongListSelectionModel)selectionModel).toSegmental();
+    public void setSelectionModel(LongListSelectionModel sm) {
+	if (selectionModel == null) {
+	    selectionModel = new MetaSelectionModel(sm);
+	    selectionModel.addLongListSelectionListener(this);
+	} else {
+	    selectionModel.setModel(sm);
 	}
 	
-	this.selectionModel = selectionModel;
-	selectionModel.setEventListenerList(listenerList);
-	if (selectionModel == null ) { // || selectionModel.isSelectionEmpty()
-	    return;
-	}
-	
-	
-        
-	//selectionResource = new LiveSelectionResource(this); //fixme: probably unnecessary
-	//fireResourceAdded(this,"Selection",selectionResource);
-	
-        // no longer needed.
-        //getResourceList().add(this.selectionModel);
-        
-	//fixme: better way to fire?
-	//selectionModel.setValueIsAdjusting(false);
-	//selectionModel.setValueIsAdjusting(true);
-	
-	liveSelection.updated();
-	
+	//liveSelection.updated();
     }
     
     public LongListSelectionModel getSelectionModel() {
@@ -297,6 +255,14 @@ public class OpenFile implements LongListSelectionListener { // previously did e
     
     public String toString() {
 	return rawdata.toString();
+    }
+
+    /**
+     * Called whenever the value of the selection changes.
+     * @param e the event that characterizes the change.
+     */
+    public void valueChanged(LongListSelectionEvent e) {
+	// TODO
     }
     
 }

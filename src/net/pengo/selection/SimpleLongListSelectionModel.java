@@ -29,24 +29,16 @@ public class SimpleLongListSelectionModel implements LongListSelectionModel {
 	segmental.addSelectionInterval(firstIndex, lastIndex);
 	return segmental;
     }
-
-	public void setEventListenerList(EventListenerList listenerList) {
-		return; // no changes get made.
-	}
-	
-	public EventListenerList getEventListenerList() {
-		return new EventListenerList();
-	}
-	
-	public long getSegmentCount() {
-		return 1;
-	}
-	
-	public Segment[] getSegments() {
-		return new Segment[] { new Segment(firstIndex, lastIndex) };
-	}
     
-	
+    public long getSegmentCount() {
+	return 1;
+    }
+    
+    public Segment[] getSegments() {
+	return new Segment[] { new Segment(firstIndex, lastIndex) };
+    }
+    
+    
     public void setValueIsAdjusting(boolean valueIsAdjusting) {
         // not allowed
         return;
@@ -87,7 +79,7 @@ public class SimpleLongListSelectionModel implements LongListSelectionModel {
         long length = lastIndex - firstIndex + 1;
         long[] indexes = new long[(int)length]; //FIXME: possible loss of precision. always a prob.
         for (int i = 0; i < length; i++ ) {
-            indexes[i] = firstIndex + i;
+	    indexes[i] = firstIndex + i;
         }
         
         return indexes;
@@ -108,14 +100,14 @@ public class SimpleLongListSelectionModel implements LongListSelectionModel {
     
     public boolean isSelectedIndex(long index) {
         if (index <= lastIndex && index >= firstIndex)
-            return true;
+	    return true;
         
         return false;
     }
     
     public boolean isSelectionEmpty() {
         if (firstIndex == -1 && lastIndex == -1)
-            return true;
+	    return true;
         
         return false;
     }
