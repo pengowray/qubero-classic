@@ -148,7 +148,7 @@ abstract public class AbstractResourcePropertiesForm extends JFrame {
         });
 
         
-        setSize(500,400); 
+        setSize(500,400);
     }
     
     public void close() {

@@ -29,7 +29,7 @@ public class MoojMenuBar extends JMenuBar {
         }));
 	
 	nowmenu.add( new OpenAction(gui) );
-        nowmenu.add( new OpenClassAction(gui) );
+    nowmenu.add( new OpenClassAction(gui) );
         
 	nowmenu.add( new JMenuItem("Save")).setEnabled(false);
 	nowmenu.add( new JMenuItem(new AbstractAction("Save as...") {
@@ -46,24 +46,23 @@ public class MoojMenuBar extends JMenuBar {
         nowmenu.add("no undo.").setEnabled(false);
 	this.add(nowmenu);
 
+	ButtonGroup greyModeGroup = new ButtonGroup();
+	JRadioButtonMenuItem grey0 = new JRadioButtonMenuItem( new GreyModeItem("ASCII", 0));
+	JRadioButtonMenuItem grey1 = new JRadioButtonMenuItem( new GreyModeItem("Grey scale", 1));
+	JRadioButtonMenuItem grey2 = new JRadioButtonMenuItem( new GreyModeItem("Grey scale II", 2));
+	greyModeGroup.add(grey0);
+	greyModeGroup.add(grey1);
+	greyModeGroup.add(grey2);
+	grey0.setSelected(true); //fixme: should check.
+	//fixme: Should get feedback from GUI as to which grey mode is used.
+			
 	nowmenu = new JMenu("View");
-	nowmenu.add( new JMenuItem(new AbstractAction("ASCII") {
-            public void actionPerformed(ActionEvent e) {
-                gui.setGreyMode(0);
-            }
-        }));
-	nowmenu.add( new JMenuItem(new AbstractAction("Grey scale") {
-            public void actionPerformed(ActionEvent e) {
-                gui.setGreyMode(1);
-            }
-        }));
-	nowmenu.add( new JMenuItem(new AbstractAction("Grey scale II") {
-            public void actionPerformed(ActionEvent e) {
-                gui.setGreyMode(2);
-            }
-        }));
-        this.add(nowmenu);
-
+	
+	nowmenu.add( grey0 );
+	nowmenu.add( grey1 );
+	nowmenu.add( grey2 );
+	this.add(nowmenu);
+		
         nowmenu = new JMenu("Go");
         nowmenu.add("no go.").setEnabled(false);
 	this.add(nowmenu);
@@ -81,4 +80,18 @@ public class MoojMenuBar extends JMenuBar {
 	this.add(nowmenu);
     }
 
+	private class GreyModeItem extends AbstractAction {
+		int value;
+		public GreyModeItem(String name, int value) {
+				super(name);
+				this.value = value;
+		}
+		public void actionPerformed(ActionEvent e) {
+			GUI gui = MoojMenuBar.this.gui;
+			gui.setGreyMode(value);
+		}
+		
+	}
 }
+
+

@@ -100,7 +100,7 @@ Log started Aug 21 2002:
  2003-07-26  MDI works
              new OpenFileResource
  2003-07-27  file|close now works too :)
- 2003-07-02  started major surgery: new DefinitionFactory, AddressResource.. everything broken 
+ 2003-07-02  started major surgery: new DefinitionFactory, AddressResource.. everything broken
  2003-07-03  broke stuff more
  2003-07-04  fixed bug in SmallFileData
              Made OpenAction more independant
@@ -111,13 +111,14 @@ Log started Aug 21 2002:
  2003-09-19  ResourceSelection becoming the preferred selection type used in Resources
  2003-09-21  AddressPage made more sophisticated
  2003-09-23  Cleaned up property pages
-             Created the abstract EditablePage 
-
+             Created the abstract EditablePage
+ 2003-09-24  Radios on View menu
+ 
  see also:
  - C:\My Documents\notes-ideas+todo\hexeditor.txt
 
 priority/immediate features todo:
-2003-09-23  
+2003-09-23
  - need standard way of attaching "Mod" listener to swing elements in form pages
  - want it so address values can be changed to (int) references
  - value field must be programmable.

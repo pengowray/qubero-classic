@@ -37,7 +37,7 @@ public class SetBooleanPage extends EditablePage {
             "false (0)", "true (1)"} );
         add(type);
         build(); // build before listener to stop apply being hit
-        type.addActionListener( form.getModListener() );
+        type.addActionListener( getModActionListener() );
     }
         
     public void saveOp() {
