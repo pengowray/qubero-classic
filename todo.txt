@@ -1,3 +1,5 @@
+moojasm todo.txt
+
 "templatation" 
 binary data modelling software.
 the photoshop of hex editors.
@@ -5,6 +7,7 @@ view, edit, create java bytecode + automation
 
 """get it working first
 get it right later
+but start working now
 """
 
 Log started Aug 21 2002:
@@ -46,7 +49,11 @@ Log started Aug 21 2002:
  2002-09-06  Intresource setValue from string
  2002-09-07  Can really edit Int's now
  2002-09-10  Save As (slightly buggy?)
-             
+ 2002-09-11  FontMetricsCache + start new drawing algorithms (LinePanel/HexPanel)
+ ...
+ 2002-10-14  "Splash" screen (for FontMentricsCaching)
+             LineRepeater complete (but faulty)
+ 2002-10-30  HexTable now displays with units aligned nicely
 see also:
  - C:\My Documents\notes-ideas+todo\hexeditor.txt
 
@@ -56,7 +63,7 @@ priority/imediate features:
  - layers
  - EDIT hex / ascii
  - ascii as unicode
- - duplicate hex
+ - duplicate hex (copy/paste)
  - error messages / throw exceptions
  - screen updates when needed (after updates)
  - calculate int min + max
@@ -85,8 +92,12 @@ UI to do:
  - header lines (eg "1 Megabyte", "10 Megabytes", or "1st Megabyte"?)
 
 bugs:
+ - making an integer smaller shouldn't (automatically) reduce its byte count
+ - changing the size of an integer SHOULD change its DEFINED size too (and not just grow/shrink the board)
+ - require warnings and options for both of the above. (including an option to only have, say, 4 and 8 byte ints and not 5)
  - Save as does not ask "Are you sure?" for overwrite
  - non-file does not throw exception [FileChunk]
+ - Break resources don't "delete" properly.. sends wrong Category type.
  - fix bug: rename of item destroys it
  - "negative zero" for one's comp and sign magnitude
  - overlap of lines on very big files: 
@@ -139,7 +150,7 @@ initial chunk types to support:
    Fully Qualified Class and Interface Names "java/lang/String"
    Descriptors (4.3)
  - table of constants
- - xml: types and stuff at least
+ - xml + schema: types, patterns, restrictions, enumerations, list types, unions, etc.
  - python's pickled objects
  - truncated types (last 8 bits of a 32-bit float?)
  - Math.BigNumber
@@ -150,7 +161,9 @@ initial chunk types to support:
  - [file/data] sizes (kb / mb / other powers of 1024)
  - partial byte ints (e.g. 3 bit int)
  - from Chunk.java: recordset, Flags, NarrativeSequence, OverviewDisplayChunk
- - pi, the constant, as a "pseudo" large file, scroll to any point.
+ - pi, the constant, as a "pseudo" large file, scroll to any point. Viewable as ascii numbers or as base-255.
+ - end of line: PC (0D 0A), Mac, Unix, [IBM Mainframe's] NEL (0D 85), Unicode line separator character (#x2028), 
+ - uninitialized data
  
 future versions:
  - evidence based error checking (well it doesn't have xyz, but the abcs are in order...)
@@ -200,8 +213,13 @@ future versions:
  - external editors (via command line)
  - altered state server (ASS): aka. flattening file server. display .mooj files as flat files via ftp/nfs
  - artificial neural network patterns
+ - complex numbers, real/imaginary
+ - typical cryptography operations and symbols (xor?)
+ - masks / serial numbers (e.g xxx-xxxx-xxx). Stored with and without the -'s.
+ - C strings (escaped).. \n \t \\ etc \nnn \xHH \cx
 
 future formats:
+ - plain text
  - parse .java files too?
  - java tracestack messages/details
  - .jad : text/vnd.sun.j2me.app-descriptor
@@ -220,16 +238,16 @@ future formats:
  - various flashroms
  - virus detection/definitions (e.g. norton)
  - configuration files (.ini + unix, including new quota files)
- - DVD + subtitles
+ - DVD + subtitles + VCD (.VCD, .DAT)
  - fat12/fat16 (ask rob_ert.. or ww). Fat32, NTFS, EXT2, etc.
  - CIF Easy CD Creator image 
- - ISO: based on the ISO 9660 CD-ROM file system standard 
+ - ISO: the ISO 9660 CD-ROM file system standard 
  - resource fork (mac) .RS_
  - b-trees [eks's homepage: http://void-core.2y.net/ ]
  - comms app histories (icq data / irc logs / outlook / eudora / lotus / etc)
  - midi + kar + mod + other musical notations
  - w3c: CSS, DOM, HTTP, URL/URI, SVG, SMIL, SOAP, XLink, XFORMS...
- - weights and measures (metric->imperial,etc)
+ - weights and measures (metric->imperial,dB,etc)
  - web logs
  - email address + email format + news
  - fonts! ttf, etc.
@@ -265,6 +283,11 @@ future formats:
  - Various Mime Types (esepcially as in java.awt.datatransfer.DataFlavor)
  - various game maps (whatever's popular near release date)
  - mobile phone sim cards
+ - linux packages: rpm, deb, src, tgz(tar.gz,dpak,pkg), apt-rpm, jbl, uhu
+   <distrowatch.planetmirror.com/stats.php>
+ - EDI Electronic Data Interchange
+   http://www.ietf.org/rfc/rfc3335.txt
+ - vga memory map
 
 priority programs to obsolete:
  - notepad + wordpad
@@ -286,8 +309,9 @@ projects to synergise with:
  - linux / bsd
  - compression utilities (share libraries if possible)
 
-silly stuff:
+silly/fun stuff:
  - xmodem end-escape sequence fixing
+ - modem init string
  - ansi music! 
  - ansi animation / 2400 emulation
  - DOS logs (xxx: how to add "invisible" timestamps?)
@@ -297,6 +321,10 @@ silly stuff:
  - backwards filter
  - data format used by maths lego page: (LDRAW .DAT)
    http://www.lipsons.pwp.blueyonder.co.uk/mathlego.htm
+ - fractals
+ - geometry (n-dimensional)
+ - chemistry! (atoms/compounds/ions...)
+ - speak the hex (naturally. calc time between sounds, record each sound in 3-4 different positions, place emphasis on chosen parts)
 
 embrace and obsolete:
  AXE (Advanced Hex Editor 2.0 from Kahei Co)
@@ -331,7 +359,7 @@ hexworkshop.com
  - Date, DOS Time/Date, time_t, binary...
  - red highlighting of changed data
  - character filters: ASCII, DOS, EBCDIC, Macintosh, Window, and Unicode character set
- - output to customizable hex dumps, RTF, HTML, Java, C (MN: java/c choose for size or readability (mixed hex+strings+comments?) or maintainability (eg function to put it together?) or set format)
+ - output to customizable hex dumps, RTF, HTML, Java, C (MN: java/c choose for size or readability (mixed hex+strings+comments?) or maintainability (eg function to put it together?) or set format or for NetBeans, IDE-editor-style, so editing must be done in Mooj)
  - drag and drop
  - physical disk editing
  - mutli-level undo

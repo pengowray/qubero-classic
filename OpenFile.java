@@ -14,8 +14,6 @@ class OpenFile { // previously did extend DefaultMutableTreeNode
     protected Data rawdata;
     
     protected EventListenerList listenerList = new EventListenerList();
-   
-    protected HexPanel hexpanel; //XXX: allow multiple?
 
     protected SelectionResource selection;
     
