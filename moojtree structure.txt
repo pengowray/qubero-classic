@@ -9,14 +9,13 @@ root
     - views for different areas
 
    on a layer/folder.
-    - undo (linked layers?)
     - a mask
+    - default scope ? 
+    - resources (undo, edited area, errors, definitions)
     - raw data
-    - edited area
     - greyed open: currently open/editing (like a mac, yeah?)
-    - errors
-    - definitions
-    - scope
+    - "templated layer" vs "file layer"
+    - linked layers? / parent layer / master layer?
 
    file layer (default layer):
     - locks (locked areas + actual mutexes etc)
@@ -24,7 +23,8 @@ root
 
    floating on top:
     - definitions+
-    - selection
+    - selection+
+    - bookmarks+
 
    off the board:
     - custom type def

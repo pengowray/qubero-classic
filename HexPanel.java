@@ -5,10 +5,13 @@ import javax.swing.*;
 import javax.swing.tree.*;
 import java.awt.geom.*;
 import java.io.*;
+import java.awt.dnd.*;
+import java.awt.datatransfer.*;
 
-class HexPanel extends JPanel implements OpenFileListener, Scrollable { 
+class HexPanel extends JPanel implements OpenFileListener, Scrollable, DropTargetListener { 
     protected OpenFile openFile = null;
-    protected RawData root;
+    protected Data root;
+    protected long rootLength; // cached value to check if it's changed size.
     
     protected boolean dimensionsCalculated = false;
     protected long height; // height of entire "sheet" of hex
@@ -24,7 +27,7 @@ class HexPanel extends JPanel implements OpenFileListener, Scrollable {
     //protected int charWidth = 8, charHeight = 14; // laptop sizes
     protected int charWidth = 7, charHeight = 16, charAscent = 12; // probable sizes(?)
     
-    protected RawDataSelection selection = null;
+    protected Data selection = null;
     protected int cursor = -1;
 
     private boolean draggingMode = false; // mouse is currently dragging a selection
@@ -60,7 +63,7 @@ class HexPanel extends JPanel implements OpenFileListener, Scrollable {
 
                 public void mouseReleased(MouseEvent e) {
                     // e.getModifiers(); // FIXME: later.
-		    if (draggingMode) {
+		    if (draggingMode && selection != null) {
 			setSelection(getSelection(), true);
 			draggingMode = false;
 		    }
@@ -97,14 +100,14 @@ class HexPanel extends JPanel implements OpenFileListener, Scrollable {
 	}
 
 	this.openFile = openFile;
-        this.root = openFile.getRawData();
-	selection = null;
+        this.root = openFile.getData();
+        clearSelection();
 	cursor = -1;
-
+        rootLength = root.getLength();
+        
         openFile.addOpenFileListener(this);
-
-        dimensionsCalculated = false;
-	calcDim();
+        
+        reCalcDim();
         
         long MAX_PREC = 16777216;
         if (height > Integer.MAX_VALUE) {
@@ -141,19 +144,36 @@ class HexPanel extends JPanel implements OpenFileListener, Scrollable {
     }
 
     
- 
-    public RawDataSelection getSelection() {
+    public Data getSelection() {
 	return selection;
     }
 
-    public void setSelection(RawDataSelection sel) {
+    public void clearSelection() {
+        if (selection == null)
+            return;
+        
+        Data oldSel = selection;
+        selection = null;
+        
+        openFile.clearSelection(this);
+        
+        long minC = oldSel.getStart();
+        long maxC = minC + oldSel.getLength();
+
+        //repaint only necessary areas
+        //xxx: this just gets converted back to hex units again, so why bother?
+        //xxx: doesn't trim X-ways
+        repaint(0, (int)((minC/hexPerLine)*lineHeight), width, (int)(((maxC/hexPerLine)+1)*(lineHeight))); //XXX: loss of precision!
+    }
+
+    public void setSelection(TransparentData sel) {
 	setSelection(sel, true);
     }
 
-    public synchronized void setSelection(RawDataSelection sel, boolean publish) {
+    public synchronized void setSelection(Data sel, boolean publish) {
 	if (sel.equals(selection) && (publish==false || published==true)) return;
 
-        RawDataSelection oldSel = this.selection;
+        Data oldSel = this.selection;
 	this.selection = sel;
 
 	if (publish==true) {
@@ -187,7 +207,15 @@ class HexPanel extends JPanel implements OpenFileListener, Scrollable {
 	setSelection(offset, len, true);
     }
     public void setSelection(long offset, long len, boolean publish) {
-        setSelection(new RawDataSelection(openFile, offset, len), publish);
+        if (offset >= root.getLength()) {
+            // off the board!
+            clearSelection();
+            return;
+        }
+        if (offset + len > root.getLength()) {
+            len = root.getLength() - offset;
+        }
+        setSelection(root.getSelection(offset, len), publish);
     }
 
     public Dimension getPreferredSize() {
@@ -208,6 +236,11 @@ class HexPanel extends JPanel implements OpenFileListener, Scrollable {
     
     //XXX: will need def listener?
  
+    protected void reCalcDim() {
+        dimensionsCalculated = false;
+        calcDim();
+    }
+    
     /** calculate dimensions */
     protected void calcDim() {
         if (dimensionsCalculated == true)
@@ -290,6 +323,9 @@ class HexPanel extends JPanel implements OpenFileListener, Scrollable {
     }
     
     public void paintComponent(Graphics g) {
+        if (rootLength != root.getLength()) { // xxx: size change should be given via trigger
+            reCalcDim();
+        }
         Graphics2D g2 = (Graphics2D)g;
         super.paintComponent(g2);
 	//System.out.println("paint called. " + g.getClipBounds());
@@ -454,7 +490,7 @@ class HexPanel extends JPanel implements OpenFileListener, Scrollable {
     }
     
     public void fileClosed(FileEvent e) {
-        setOpenFile(new OpenFile(new NewFileChunk()));
+        setOpenFile(new OpenFile(new EmptyData()));
     }
     public void selectionCopied(ClipboardEvent e) {
     }
@@ -464,11 +500,15 @@ class HexPanel extends JPanel implements OpenFileListener, Scrollable {
             return;
         }
         
-        setSelection(e.getRawDataSelection(), true);
+        setSelection(e.getTransparentData(), true);
     }
     
-    public void selectionRemoved(SelectionEvent e) {
-        //XXX
+    public void selectionCleared(SelectionEvent e) {
+        if (e.getSource() == this) {
+            return;
+        }
+        
+        clearSelection();
     }
 
     public void setGreyMode(int mode) {
@@ -512,6 +552,29 @@ class HexPanel extends JPanel implements OpenFileListener, Scrollable {
         } else {
             return unitWidth;
         }
+    }
+    
+    public void dragEnter(java.awt.dnd.DropTargetDragEvent dropTargetDragEvent) {
+    }
+    
+    public void dragExit(java.awt.dnd.DropTargetEvent dropTargetEvent) {
+    }
+    
+    public void dragOver(java.awt.dnd.DropTargetDragEvent dropTargetDragEvent) {
+    }
+    
+    public void drop(java.awt.dnd.DropTargetDropEvent dtde) {
+        dtde.acceptDrop(dtde.getDropAction());
+        System.out.println("accepted: " + dtde);
+        
+        Transferable t = dtde.getTransferable();
+        System.out.println("transferable: " + t);
+        System.out.println("local: " + dtde.isLocalTransfer());
+        
+        dtde.dropComplete(false);
+    }
+    
+    public void dropActionChanged(java.awt.dnd.DropTargetDragEvent dropTargetDragEvent) {
     }
     
 }

@@ -3,7 +3,7 @@ import java.io.*;
 /** 
  * NewFile.. currently immutable.
  */
-class NewFileChunk extends RawData {
+class EmptyData extends Data {
     static final byte[] nada = new byte[0];
     
     public long getLength() {
@@ -11,9 +11,14 @@ class NewFileChunk extends RawData {
     }
     
     //XXX: throw out of bounds thing
-    public RawDataSelection getSelection(long start, long length) {
-        return new RawDataSelection(this, 0, 0);
+    public Data getSelection(long start, long length) {
+        return this;
     }
+    
+    public TransparentData getTransparentData(long start, long length) {
+        return new TransparentData(this,0,0);
+    }
+    
     
     //public Chunk getMultpleSelection(...);    
     
@@ -29,8 +34,11 @@ class NewFileChunk extends RawData {
         return new ByteArrayInputStream(nada);
     }
     
-    public InputStream getDataStream(long offset, long length) {
+    public InputStream getDataStream(long offset) {
         return new ByteArrayInputStream(nada);
     }
-    
+
+    public InputStream getDataStream(long start, long length) {
+        return new ByteArrayInputStream(nada);
+    }
 }

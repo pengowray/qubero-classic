@@ -1,15 +1,15 @@
 import java.io.*;
 
 /** 
- * rudimentary file editing. no extending file size.
- * entire file is cached.
+ * Data of a "large" file, up to Long.MAX_VALUE in length. (16 million terrabytes)
+ * Only viewed part of file is read.
  */
-class FileChunk extends RawData {
+class LargeFileData extends Data {
     protected File file;
     protected String name;
     protected long length;
 
-    public FileChunk(File file) {
+    public LargeFileData(File file) {
 	this.file = file;
 
         if (!file.isFile()) {
@@ -24,7 +24,7 @@ class FileChunk extends RawData {
         }
     }	
 
-    public FileChunk(String filename) {
+    public LargeFileData(String filename) {
         this(new File(filename));
     }
 

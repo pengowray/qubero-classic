@@ -41,7 +41,7 @@ public class IntInputBox extends JFrame {
         cp.add(cancel);
         pack();
         
-        ok.addActionListener(new AbstractAction() {
+        AbstractAction okaction = new AbstractAction() {
             public void actionPerformed(ActionEvent e) { 
                 String retStr = inputField.getText();
                 int retInt;
@@ -55,13 +55,15 @@ public class IntInputBox extends JFrame {
                     System.out.println("Invalid!");
                 }
             }
-        });
+        };
 
         cancel.addActionListener(new AbstractAction() {
             public void actionPerformed(ActionEvent e) { 
                 close();
             }
         });
+        ok.addActionListener(okaction);
+        inputField.addActionListener(okaction);
     
     }
     

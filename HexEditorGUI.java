@@ -18,10 +18,12 @@ class HexEditorGUI {
     protected Image icon;
 
     protected ExitAction exitAction;
+    
+    protected String titleSuffix =  " - Mooj";
 
     public HexEditorGUI() {
         setIcon();
-        openFile = new OpenFile(new DemoFileChunk(icon));
+        openFile = new OpenFile(new DemoData(icon));
         start();
     }
     public HexEditorGUI(OpenFile openFile){
@@ -46,7 +48,7 @@ class HexEditorGUI {
 	mmb = new MoojMenuBar(this);
 
 	// ARRANGE THEM IN A FRAME
-        jframe = new JFrame(openFile + " - Mooj" );
+        jframe = new JFrame(openFile + titleSuffix );
         jframe.setIconImage(icon);
 	jframe.setJMenuBar(mmb);
         JScrollPane sp_hexpanel = new JScrollPane(hexpanel, JScrollPane.VERTICAL_SCROLLBAR_ALWAYS, 
@@ -107,15 +109,20 @@ class HexEditorGUI {
     }
 
     public void open(File file) { 
-        
+	LargeFileData raw = new LargeFileData(file);
+        open(raw);
+    }
+
+    public void open(Data raw) { 
+        open(new OpenFile(raw));
+    }
+    public void open(OpenFile of) { 
         closeAll();
         
-	FileChunk raw = new FileChunk(file);
-	OpenFile of = new OpenFile(raw);
 	this.openFile = of;
         hexpanel.setOpenFile(of);
         moojtree.addOpenFile(of);
-        jframe.setTitle(of.toString());
+        jframe.setTitle(of.toString() + titleSuffix);
         //mmb.setOpenFile(of); // menu bar
     }
     
@@ -147,6 +154,18 @@ class HexEditorGUI {
     
     public void setGreyMode(int mode) {
         hexpanel.setGreyMode(mode);
+    }
+    
+    public void setEditable(boolean editable) {
+        if (editable) {
+            Data oldData = openFile.getData();
+            DiffData newData = new DiffData(openFile, oldData);
+            OpenFile newOpenFile = new OpenFile(newData);
+            newData.setOpenFile(newOpenFile);
+            open(newOpenFile);
+        } else {
+            //xxx: not reversible!
+        }
     }
     
     public Image getIcon() {

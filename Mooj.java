@@ -4,7 +4,6 @@ import javax.swing.JLabel;
 public class Mooj {
 
     public static void main(String[] arg) {
-        RawData rd;
         if (arg.length == 0) {
             ////arg = new String[] {"C:\\My Documents\\project-moojasm\\HexEditorGUI.class"}; // Mooj.class
             //rd = new DemoFileChunk();
@@ -13,16 +12,14 @@ public class Mooj {
             new HexEditorGUI();
             
         } else {
-            rd = new FileChunk(arg[0]);
-            OpenFile of = new OpenFile(rd);
+            Data d = new LargeFileData(arg[0]);
+            OpenFile of = new OpenFile(d);
             new HexEditorGUI(of);
         }
         
     }
 
 }
-
-
 
 /** 
  * A view contains information on how to display chunks, options and commands

@@ -14,7 +14,7 @@ import java.math.*;
  * @author  administrator
  */
 public class IntResource extends DefinitionResource {
-    // final protected RawDataSelection sel; // from Super
+    // final protected TransparentData sel; // from Super
     /** Creates a new instance of IntResource */
     
     final static int UNSIGNED  = 0;
@@ -26,14 +26,14 @@ public class IntResource extends DefinitionResource {
     
     int length;
     int signed;
-    RawDataSelection sel;
+    Data sel;
     
-    public IntResource(RawDataSelection sel, int length, int signed) {
-        super(sel.getOpenFile());
+    public IntResource(OpenFile openFile, Data sel, int length, int signed) {
+        super(openFile);
         if (sel.getLength() != length) {
             // wrong length. set length.
             // XXX: error checking!
-            sel = new RawDataSelection(openFile, sel.getStart(), length);
+            sel = sel.getSelection(sel.getStart(), (long)length);
         }
         this.sel = sel; // note: may be replaced as above
         this.length = length;
@@ -54,7 +54,7 @@ public class IntResource extends DefinitionResource {
         
         Action untypeAction = new AbstractAction("Convert to untyped definition") {
             public void actionPerformed(ActionEvent e) {
-                DefaultDefinitionResource res = new DefaultDefinitionResource(sel);
+                DefaultDefinitionResource res = new DefaultDefinitionResource(openFile, sel);
                 openFile.definitionChange(e.getSource(), This, res); // xxx
             }
         };
@@ -110,11 +110,11 @@ public class IntResource extends DefinitionResource {
     }
 
     public void clickAction() {
-        getOpenFile().setSelection(this, sel);
+        openFile.setSelection(this, sel);
     }
     
     public BigInteger getValue() {
-        byte[] data = sel.getData();
+        byte[] data = sel.getDataStreamAsArray();
         if (data.length == 0) {
             return BigInteger.ZERO;            
         } if (signed == UNSIGNED) {
@@ -161,6 +161,7 @@ public class IntResource extends DefinitionResource {
         this.signed = signage;
     }
 
+    /* no longer used */
     public static byte[] intToByte(int i) {
         //XXX this is retarded.
         //XXX use bigInteger ?
@@ -175,6 +176,7 @@ public class IntResource extends DefinitionResource {
         //new ObjectInputStream(new DataOutputStream(
     }
     
+    /* no longer used */
     public static int byteToInt(byte[] b) {
         //XXX this is also retarded.
         

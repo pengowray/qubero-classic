@@ -1,43 +1,22 @@
 import java.io.*;
 
 /** 
- * rudimentary file editing. no extending file size.
- * entire file is cached.
+ * rudimentary file editing. entire file is kept in an array.
  */
-class SimpleFileChunk extends RawData {
+class SmallFileData extends Data {
     protected File file;
     protected byte[] data = null;
     protected String name;
 
-    public SimpleFileChunk(File file) {
+    public SmallFileData(File file) {
 	this.file = file;
 	name = file.getName();
         readFileToMemory();
     }	
 
-    public SimpleFileChunk(String filename) {
+    public SmallFileData(String filename) {
         this(new File(filename));
     }
-
-    /*
-    public byte[] getData() {
-        return data; // make copy?
-    }
-
-    // an attempt to have my own getData method but i figure i'll go with streams instead.
-    public int getData(byte[] b, int off) {
-        if (b.length + off <= data.length) {
-            System.arraycopy(data, off, b, 0, b.length);
-            return b.length;
-        } else if {
-            int bytes = data.length - off;
-            if (bytes < 0)
-                return -1;
-            System.arraycopy(data, off, b, 0, bytes);
-            return bytes;
-        }
-    }
-    */
     
     public InputStream getDataStream(long offset, long length) {
         return new ByteArrayInputStream(data, (int)offset, (int)length); // no loss.

@@ -24,14 +24,19 @@ class MoojMenuBar extends JMenuBar {
                 gui.open();
             }
         }));
-	nowmenu.add( new JMenuItem("Save"));
-	nowmenu.add( new JMenuItem("Save as..."));
-	nowmenu.add( new JMenuItem("Print..."));
+	nowmenu.add( new JMenuItem("Save")).setEnabled(false);
+	nowmenu.add( new JMenuItem("Save as...")).setEnabled(false);
+	nowmenu.add( new JMenuItem("Print...")).setEnabled(false);
 	nowmenu.add( new JSeparator() );
 	nowmenu.add( new JMenuItem(new ExitAction(gui))); // "Exit"
 	this.add(nowmenu);
 
 	nowmenu = new JMenu("Edit");
+	nowmenu.add( new JMenuItem(new AbstractAction("Make Editable") { 
+            public void actionPerformed(ActionEvent e) { 
+                gui.setEditable(true);
+            }
+        }));
 	this.add(nowmenu);
 
 	nowmenu = new JMenu("View");
@@ -53,15 +58,19 @@ class MoojMenuBar extends JMenuBar {
         this.add(nowmenu);
 
         nowmenu = new JMenu("Go");
+        nowmenu.add("no go.").setEnabled(false);
 	this.add(nowmenu);
 
 	nowmenu = new JMenu("Tools");
+        nowmenu.add("no tool.").setEnabled(false);
 	this.add(nowmenu);
 
 	nowmenu = new JMenu("Options");
+        nowmenu.add("no option.").setEnabled(false);
 	this.add(nowmenu);
 
 	nowmenu = new JMenu("Help");
+        nowmenu.add("no help.").setEnabled(false);
 	this.add(nowmenu);
     }
 

@@ -7,16 +7,27 @@ import java.awt.*;
  * rudimentary file editing. no extending file size.
  * entire file is cached.
  */
-class DemoFileChunk extends RawData {
+class DemoData extends Data {
     protected byte[] data;
 
-    public DemoFileChunk() {
+    public DemoData() {
         this(null);
     }
     
-    public DemoFileChunk(Image logo) {
-        int length = 1024;
-        String welcomeMsg = "welcome to mooj!";
+    public DemoData(int length) {
+       // stripes
+        data = new byte[length];
+        Random random = new Random();
+        
+        random.nextBytes(data);
+        data[length-1] = (byte)0xff;
+        data[0] = 0x00;
+    }
+    
+    public DemoData(Image logo) {
+        byte[] msg = "welcome to mooj!".getBytes();
+        byte[] boiler = "Mooj (c) 2002 Peter Halasz".getBytes();
+        int length = 1024 + boiler.length;
 
 	data = new byte[length];
         
@@ -32,7 +43,6 @@ class DemoFileChunk extends RawData {
         System.arraycopy(rbytes, 0, data, 256*2, rbytes.length);
         
         // copy message into the middle
-        byte[] msg = welcomeMsg.getBytes();
         //System.arraycopy(msg, 0, data, (256-msg.length)/2, msg.length); // actual middle
         System.arraycopy(msg, 0, data, 128, msg.length);
         
@@ -84,11 +94,16 @@ class DemoFileChunk extends RawData {
             }
         }
         
+        System.arraycopy(boiler, 0, data, data.length - boiler.length, boiler.length);
     }
 
     
-    public InputStream getDataStream(long offset, long length) {
-        return new ByteArrayInputStream(data, (int)offset, (int)length); // no loss.
+    public InputStream getDataStream(long start, long length) {
+        return new ByteArrayInputStream(data, (int)start, (int)length); // no loss.
+    }
+
+    public InputStream getDataStream(long offset) {
+        return new ByteArrayInputStream(data, (int)offset, data.length-(int)offset); // no loss.
     }
 
     public InputStream getDataStream(){
@@ -99,8 +114,9 @@ class DemoFileChunk extends RawData {
         return data.length;
     }
 
+    
     public String toString() {
-        return "demofile";
+        return "Demo" + data.length;
     }
 
     public String getType() {

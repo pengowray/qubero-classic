@@ -26,12 +26,30 @@ Log started Aug 21 2002:
  2002-08-27  int edit box now displays
  2002-08-28  int edit box now handles (4byte 2s_comp) ints properly :)
  2002-08-29  int edit box now handles any sized int, any complement
-
+             new selection: auto open up tree
+             tree has sections again
+ 2002-08-31  rename: RawDataSelection -> TransparentData
+             removed class: Chunk
+             rename: SimpleFileChunk -> SmallFileData
+             rename: DemoFileChunk -> DemoData
+             rename: FileChunk -> LargeFileData
+             rename: NewFileData -> EmptyData
+ 2002-09-01  edit mode!
+             new ShiftedData
+             new DiffData, starting to work.
+ 2002-09-04  debugging edit mode
+             SelectionResource now more important. Selections can be any data.
+             new Cursor type
+             new DefaultSelectionResource
+ 2002-09-05  debugged!
+             ShiftedData now works on large files at good speed too
+             
 see also:
  - C:\My Documents\notes-ideas+todo\hexeditor.txt
 
 priority/imediate features:  
- - major refactoring (layers, editing policy, etc)
+ - calculate int min + max
+ - major refactoring (layers, editing policy, Chunks->DataSources etc)
  - definitions
  - save/open template definitions
  - EDIT hex / ascii
@@ -42,12 +60,13 @@ priority/imediate features:
  - throw exceptions
  - clean up xxx's
  - clean up demo file code
+ - "show System.out" in a window (menu option)
+ - Selections too reliant on TransparentData type. Should use any Data.
 
 UI to do:
  - allow right click on hex area
 1/2 arrow key movement
  - show selection on ascii side as a hollow box
- - new selection: auto open up tree
  - highlighting colour scheme
  D*when right clicking a (non-selected) item on tree, show a dotted outline selection 
  - DnD tree elements
@@ -56,7 +75,6 @@ UI to do:
 
 bugs:
  - non-file does not throw exception [FileChunk]
- D bug: end bit of first file opened is dodgy until resize or open of new file (this is due to incorrect guess of font size)
  - fix bug: rename of item destroys it
  - scrollbar and menu freezes up sometimes:
    appears to happen in Netbeans too!
@@ -68,7 +86,8 @@ read this:
  - http://tunes.org/files/papers/Arrow_Introduction_v8.htm
 
 for v0.2
- - sequential + recursive + random access + dependant + compression definitions of parts of file (xml defintion)
+ - sequential + recursive + random access + dependant + compression definitions of parts of file
+ - defintion -> xml -> definition
  - scoped type definition with inheritance
  - external main definition file
 D hex display 
@@ -79,10 +98,14 @@ D display: tree of parts
  - array/table numbering systems
  - search / jump
  - text only display
- - overview view: show whole file on one screen w/ areas of text/binary/etc
-  - subsection editing
+ - overview view: show whole file as one screen w/ areas of text/binary/etc
+ - subsection editing (e.g. only display one definition or range)
+ - backup files as .diff + save changes as diff
+ - ASS (altered state server).
 
 for v0.3
+ - "command line" commands / macros
+ - keyboard editing (no mouse)
  - expandable view (.jar, compressed bits)
  - more file formats
  - more views
@@ -114,7 +137,9 @@ initial chunk types to support:
  - stacks, and other standard structures
  - [file/data] sizes (kb / mb / other powers of 1024)
  - partial byte ints (e.g. 3 bit int)
-
+ - from Chunk.java: recordset, Flags, NarrativeSequence, OverviewDisplayChunk
+ - pi, the constant, as a "pseudo" large file, scroll to any point.
+ 
 future versions:
  - evidence based error checking (well it doesn't have xyz, but the abcs are in order...)
  - links and soft copies of referenced specs (+ evidence based "broken" links)
@@ -154,6 +179,15 @@ future versions:
  - "Previews" of transformations
  - file system analysis (e.g. "this looks like a windows install disk")
  - character map
+ - photoshop plugins
+ - qbit/quantum calculations. 
+ - i18n
+ - find by change -- e.g. save game cheats
+ - rewrite mooj with itself
+ - plugin architecture
+ - external editors (via command line)
+ - altered state server (ASS): aka. flattening file server. display .mooj files as flat files via ftp/nfs
+ - artificial neural network patterns
 
 future formats:
  - parse .java files too?
@@ -202,7 +236,10 @@ future formats:
  - VCF Virtual card file  
  - database types (oracle, postgres, etc)
  - PNM is a image file format, it can encode truecolor images (PPM), grayscale images (PGM) and black/white ones (PBM) (unix)
- - dna sequences
+ - dna sequences: GFF: http://www.sanger.ac.uk/Software/formats/GFF/GFF_Spec.shtml
+ - dna: GDB: http://gdb.wehi.edu.au/gdb/gdbDataModel.html ?
+ - dna sequences: CAF, Read Naming
+ - dna: Acedb, Genotator (richer formats?), HMMER, EXBLX, GeneWise, GCG (scan/tandem)
  - core dumps: <gremlin> -rw-------  1 grem  grem   503140352 Jun  5 18:17 tcsh.core
  - windows .url, .lnk, .pif
  - google search: format specification document
@@ -212,18 +249,23 @@ future formats:
  - key map (telemate, mame)
  - fax data
  - bar codes (even as graphics) + link to product information
+ - Various Mime Types (esepcially as in java.awt.datatransfer.DataFlavor)
+ - various game maps (whatever's popular near release date)
 
-programs to obsolete:
+priority programs to obsolete:
  - notepad + wordpad
  - kde's hex editor
- - vim, etc
+ - vi, emacs
+ - excel
+ - leo [literate programming]`
+
+other programs to obsolete:
  - oracle
  - new locus
  - outlook
- - excel
  - telemate
  - windows
- - everything!
+ - everything
 
 projects to synergise with:
  - wine
@@ -305,3 +347,6 @@ soel's idea:
 
 data modelling tools + terms:
  - http://datamodel.org/
+
+win:
+ - http://icfpcontest.cse.ogi.edu/ in 2003

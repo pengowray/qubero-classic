@@ -1,5 +1,7 @@
 /*
- * ChunkLayer.java
+ * SimpleLayer.java
+ *
+ * A layer has: a mask, data, and resources 
  *
  * Created on 25 August 2002, 08:31
  */
@@ -36,21 +38,21 @@ public class SimpleLayer {
     
     private Mask mask;
     
-    public ChunkLayer(OpenFile openFile, Mask mask) {
+    public SimpleLayer(OpenFile openFile, Mask mask) {
         
     }
 
     /** Creates a new instance of ChunkLayer */
-    public ChunkLayer(OpenFile openFile, int left, int right, boolean opaque) {
+    public SimpleLayer(OpenFile openFile, int left, int right, boolean opaque) {
         
     }
     
     public int getLeftBound();
     public int getRightBound();
     
-    public void insert(int loc, byte[] data);
-    public void delete(int loc, int count);
-    public void set(int loc, int count, byte[] pattern);
+    public void insert(int offset, byte[] data);
+    public void delete(int offset, int count);1
+    public void set(int offset, int count, byte[] pattern);
     
     
 }
