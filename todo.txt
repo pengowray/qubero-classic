@@ -53,11 +53,15 @@ Log started Aug 21 2002:
  ...
  2002-10-14  "Splash" screen (for FontMentricsCaching)
              LineRepeater complete (but faulty)
- 2002-10-30  HexTable now displays with units aligned nicely
+ 2002-10-30  HexTable now displays with units aligned nicely (kinda)
+ 2002-11-09  HexTable selection now selects in the right shape
+ 2002-11-10  created DefaultLongListSelectionModel / LongListSelectionModel / LongListSelectionEvent / LongListSelectionListener 
+             selection now triggers events (as before)
+
 see also:
  - C:\My Documents\notes-ideas+todo\hexeditor.txt
 
-priority/imediate features:
+priority/immediate features:
  - save
  - undo
  - layers
@@ -77,13 +81,12 @@ priority/imediate features:
  - clean up xxx's
  - clean up demo file code
  - "show System.out" in a window (menu option)
- - rename "get" methods that don't really "get"
+ - rename "get" methods that don't really "get"(?)
  - selection data is not verified.
 
 UI to do:
  - only double click should select in tree
  - allow right click on hex area
-1/2 arrow key movement
  - show selection on ascii side as a hollow box
  - highlighting colour scheme
  D*when right clicking a (non-selected) item on tree, show a dotted outline selection 
@@ -103,9 +106,6 @@ bugs:
  - overlap of lines on very big files: 
    Bug ID: 4707774 Graphics.drawString( String, int, int ) not precise for large ints 
    http://developer.java.sun.com/developer/bugParade/bugs/4707774.html
- 
-read this:
- - http://tunes.org/files/papers/Arrow_Introduction_v8.htm
 
 for v0.2
  - sequential + recursive + random access + dependant + compression definitions of parts of file
@@ -161,13 +161,13 @@ initial chunk types to support:
  - [file/data] sizes (kb / mb / other powers of 1024)
  - partial byte ints (e.g. 3 bit int)
  - from Chunk.java: recordset, Flags, NarrativeSequence, OverviewDisplayChunk
- - pi, the constant, as a "pseudo" large file, scroll to any point. Viewable as ascii numbers or as base-255.
  - end of line: PC (0D 0A), Mac, Unix, [IBM Mainframe's] NEL (0D 85), Unicode line separator character (#x2028), 
  - uninitialized data
  
 future versions:
  - evidence based error checking (well it doesn't have xyz, but the abcs are in order...)
  - links and soft copies of referenced specs (+ evidence based "broken" links)
+ - pdf, html, xml for above
  - multi-threaded loading: jump ahead of current part being parsed when possible
  - partial/background loading: only load what's displayed (large files especially)
  - XML editor
@@ -217,6 +217,10 @@ future versions:
  - typical cryptography operations and symbols (xor?)
  - masks / serial numbers (e.g xxx-xxxx-xxx). Stored with and without the -'s.
  - C strings (escaped).. \n \t \\ etc \nnn \xHH \cx
+ - knuth-compatible (everything in art of programming)
+ - database tables / ER diagrams
+ - comms tools: share templates, search. p2p.
+ - patent destroyer: patented algorithm search (from old software, pre-dating the patent)
 
 future formats:
  - plain text
@@ -242,6 +246,8 @@ future formats:
  - fat12/fat16 (ask rob_ert.. or ww). Fat32, NTFS, EXT2, etc.
  - CIF Easy CD Creator image 
  - ISO: the ISO 9660 CD-ROM file system standard 
+ - CD pit predictor. See where data would physically lay on a burnt CD. 
+ - CD Sculpter: Also burn coasters with a picture of Tux sculpted from short and long pits
  - resource fork (mac) .RS_
  - b-trees [eks's homepage: http://void-core.2y.net/ ]
  - comms app histories (icq data / irc logs / outlook / eudora / lotus / etc)
@@ -288,6 +294,10 @@ future formats:
  - EDI Electronic Data Interchange
    http://www.ietf.org/rfc/rfc3335.txt
  - vga memory map
+ - existing file indexes (view + use) e.g. unix locate + fast find
+ - all programming languages!
+ - boardgames / puzzles / chess / space invaders
+ - electronics
 
 priority programs to obsolete:
  - notepad + wordpad
@@ -297,6 +307,7 @@ priority programs to obsolete:
  - leo [literate programming]`
 
 other programs to obsolete:
+ - office
  - oracle
  - new locus
  - outlook
@@ -307,6 +318,7 @@ other programs to obsolete:
 projects to synergise with:
  - wine
  - linux / bsd
+ - reiserFS / namesys
  - compression utilities (share libraries if possible)
 
 silly/fun stuff:
@@ -325,6 +337,7 @@ silly/fun stuff:
  - geometry (n-dimensional)
  - chemistry! (atoms/compounds/ions...)
  - speak the hex (naturally. calc time between sounds, record each sound in 3-4 different positions, place emphasis on chosen parts)
+ - pi, the constant, as a "pseudo" large file, scroll to any point. Viewable as ascii numbers or as base-2.
 
 embrace and obsolete:
  AXE (Advanced Hex Editor 2.0 from Kahei Co)
@@ -406,6 +419,10 @@ wossname on #osdev #asm #assembler #nasm #kagezpro #cprogramming #fluffichan #du
 
 data modelling tools + terms:
  - http://datamodel.org/
+
+other projects / pages:
+ - Memory Pool System: http://www.ravenbrook.com/project/mps/
+ - http://tunes.org/files/papers/Arrow_Introduction_v8.htm
 
 win:
  - http://icfpcontest.cse.ogi.edu/ in 2003

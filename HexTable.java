@@ -12,6 +12,8 @@ import java.awt.Color;
  * @author  administrator
  */
 public class HexTable extends JTable {
+    protected OpenFile openFile;
+    
     private final static int hexColumns = 16; //xxx: shouldn't be static
     
     private int[] colStart;
@@ -20,8 +22,10 @@ public class HexTable extends JTable {
     protected UnifiedSelectionModel unifiedSelectionModel;
     
     /** Creates a new instance of HexTable */
-    public HexTable(Data data) {
+    public HexTable(OpenFile openFile) {
         super();
+        Data data = openFile.getData();
+        
         setFont(FontMetricsCache.singleton().getFont("hex"));
         TableModel tm = new HexTableModel(data,hexColumns);
         setModel(tm);
@@ -32,6 +36,10 @@ public class HexTable extends JTable {
         getTableHeader().getColumnModel().getSelectionModel().setSelectionMode(ListSelectionModel.MULTIPLE_INTERVAL_SELECTION);
         //getColumnModel().setColumnMargin(0);
         calcCols();
+        unifiedSelectionModel = new UnifiedSelectionModel(this);
+        
+        //unifiedSelectionModel.getSelectionModel().addLongListSelectionListener(openFile);
+        openFile.setSelectionModel(unifiedSelectionModel.getSelectionModel());
     }
     
     /*
@@ -85,7 +93,7 @@ public class HexTable extends JTable {
                 if ((n) % spaceEvery[m] == 0) {
                     gap += spaceSize[m];
                 }
-            }
+            } 
             
             colStart[n] = colStart[n-1] + unitWidth + gap;
             colBound[n] = colStart[n-1] + unitWidth + (int)(gap * align);
@@ -120,7 +128,8 @@ public class HexTable extends JTable {
         if (column == 0) {
            return false;
         } else {
-           return super.isCellSelected(row, column);
+           return unifiedSelectionModel.isCellSelected(row, column);
+           //return super.isCellSelected(row, column);
         }
            
     }
