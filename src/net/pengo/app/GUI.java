@@ -26,6 +26,7 @@ import net.pengo.data.DemoData;
 import net.pengo.data.DiffData;
 import net.pengo.data.EditableData;
 import net.pengo.data.LargeFileData;
+import net.pengo.hexdraw.layout.MonoSpacer;
 import net.pengo.hexdraw.original.CommandLine;
 import net.pengo.hexdraw.original.HexPanel;
 import net.pengo.hexdraw.original.renderer.Renderer;
@@ -113,7 +114,19 @@ public class GUI implements ActiveFileListener {
         jframe.setJMenuBar(mmb);
         
         //change it here!!!:
-        JScrollPane sp_hexpanel = new JScrollPane(hexpanel.getPanel(), JScrollPane.VERTICAL_SCROLLBAR_ALWAYS,
+       
+        //test..
+        JPanel hexpane = new JPanel(new BorderLayout());
+        hexpane.add(hexpanel.getPanel(), BorderLayout.EAST);
+        MonoSpacer mspacer = new MonoSpacer();
+        mspacer.setFontName("hex");
+        mspacer.setActiveFile(activeFile);
+        hexpane.add(mspacer, BorderLayout.WEST);
+        //disregard the above..
+        hexpane = mspacer;
+        //hexpane.add(new HexPanel(activeFile), BorderLayout.WEST);
+        
+        JScrollPane sp_hexpanel = new JScrollPane(hexpane, JScrollPane.VERTICAL_SCROLLBAR_ALWAYS,
                 JScrollPane.HORIZONTAL_SCROLLBAR_AS_NEEDED);
         //JScrollPane sp_hexpanel = new JScrollPane(hextable, JScrollPane.VERTICAL_SCROLLBAR_ALWAYS,
         //					  JScrollPane.HORIZONTAL_SCROLLBAR_AS_NEEDED);

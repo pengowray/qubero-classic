@@ -49,7 +49,9 @@
     <!-- Put everything in ${build} into the ${dist-bin-file} -->
     <jar jarfile="${dist-bin-file}"   basedir="${build}" manifest="${manifest}"/>
     <jar jarfile="${dist-latest-bin}" basedir="${build}" manifest="${manifest}"/>
-    
+
+    <!-- save date and size to text files... not _really_ needed.. but when qubero has a version number... -->
+    <!-- <copy todir="${dist-latest-bin}"  -->
   </target>
 
   <target name="backup" depends="compile"

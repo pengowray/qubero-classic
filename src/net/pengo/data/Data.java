@@ -10,6 +10,17 @@ public abstract class Data implements Comparable {
     // xxy: replace with ByteBuffer ? - no doesn't support long indexes
     abstract public long getLength();
     
+    /** @returns the length in unitSize, disscarding incomplete units */
+    public long getLength(int unitSize) {
+        //fixme: no checking
+        //fixme should support: long startUnit, int bitOffset
+        
+        //fixme: should also give indication of discarded incomplete units maybe?
+        
+        //fixme: loss of precision if the getLength() is more than 1/8th maximum size
+        return (long) (getLength() * 8) / unitSize;
+    }
+    
     /**
      * fill byte[] with data, starting at offset of the data itself (not the array).
      * @ returns the total number of bytes read into the buffer, or -1 if there
@@ -187,5 +198,64 @@ public abstract class Data implements Comparable {
     public boolean equals(Cursor obj) {
         return false;
     }
+
+    
+    /* unitSize = number of bits to return in each int
+       startUnit = first unit to return (assuming all binary is in unitSize units
+     * bitOffset, can be any number
+     *
+     *fixme: maybe startByteOffset would be more useful than startUnit
+     *
+     *fixme: optimise for special cases like unitSize = 4 or 8
+     */
+    public int[] readIntArray(int unitSize, long startUnit, int bitOffset, int unitCount) throws IOException {
+        //fixme: no checking
+        //long xByte = (long) (  (startUnit * unitSize + bitOffset) / 8 ); // set initial byte
+        //int xBit = (int) ( (startUnit * unitSize + bitOffset) % 8 ); // set initial bit
+        int BIT_COUNT = Integer.bitCount(-1); // 32
+        
+        //int maxBytesUnit = // too difficult to calculate and better ways.... 1 gives 1, 2-9 gives 2, 10+ gives 3.. 
+        System.out.println("unitSize=" + unitSize + " startUnit=" + startUnit + " unitCount=" + unitCount);
+        
+        int[] returnArray = new int[unitCount];
+        
+        for (int i=0; i < unitCount; i++) {
+            long xByte = (long) (  (i * unitSize + bitOffset) / 8 ); // set initial byte
+            int xBit = (int) ( (i * unitSize + bitOffset) % 8 ); // set initial bit
+            
+            //bits remaining in first byte = 8-xBit 
+            //loc of first bit is unitSize
+            //bits left to extract = unitSize
+            
+            int rightShift = BIT_COUNT - unitSize - xBit; // how much data will need to be right shifted before being returned
+            
+            int mask = (int)(-1) >>> xBit // leftGap.. -1 = 0xFFFFFFFF
+                     & (int)(-1) << rightShift; //rightGap;
+            
+            int bytesInUnit = (unitSize+xBit)/8; // how many bytes will we need to read
+            
+            byte[] bytes = readByteArray(xByte, bytesInUnit);
+            
+            int readBytes = 0;
+            for (int b=0; b<bytesInUnit; b++) {
+                readBytes |= (int)(bytes[b]) << (BIT_COUNT - 8 - (b*8));
+            }
+            
+            int maskedBytes = readBytes & mask;
+            
+            int rShiftedBytes = maskedBytes >>> rightShift;
+            
+            /*
+            System.out.println("xByte=" + xByte + " xBit=" + xBit + " bytesInUnit=" + bytesInUnit + " mask=" + Integer.toBinaryString(mask) + "b" + 
+                " rightShift=" + rightShift + " bytesInUnit=" + bytesInUnit + " readBytes=" + Integer.toHexString(readBytes) + 
+                "h, " + Integer.toBinaryString(readBytes) + "b maskedBytes=" + Integer.toBinaryString(maskedBytes) + "b rShiftedBytes=" + Integer.toBinaryString(rShiftedBytes) + "b");
+            */
+            
+            returnArray[i] = rShiftedBytes;
+        }
+        
+        return returnArray;
+    }
+    
     
 }
