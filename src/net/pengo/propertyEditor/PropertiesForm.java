@@ -23,10 +23,13 @@ import java.awt.BorderLayout;
 import java.awt.FlowLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.ArrayList;
+import java.util.List;
 
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
+import javax.swing.JScrollPane;
 import javax.swing.JSplitPane;
 import javax.swing.JTree;
 import javax.swing.event.TreeSelectionEvent;
@@ -37,16 +40,20 @@ import javax.swing.tree.DefaultMutableTreeNode;
  *
  * @author  Smiley
  */
-abstract public class AbstractResourcePropertiesForm extends JFrame {
+abstract public class PropertiesForm extends JFrame {
     //private OpenFile openFile;
     //private IntResource intRes;
     private JSplitPane sp;
     private JTree nav;
+	private JScrollPane scrollpane;
+	private JPanel scrollcontents;
     //private ActionListener modListener;
     private JButton apply;
-    private PropertyPage[] menu;
+    //private PropertyPage[] menu;
     private boolean modded = false; // have changes been made?
     private boolean setup = false; // has the window been set up yet?
+    private List modList = new ArrayList(); // pages that have been modded
+    
     //String name;
     //private Data value;
     //private int size; // make dereferencable f(x)
@@ -60,8 +67,8 @@ abstract public class AbstractResourcePropertiesForm extends JFrame {
     //    }15
     
     
-    public AbstractResourcePropertiesForm() {
-	super("Property editor");
+    public PropertiesForm() {
+        super("Property editor");
     }
     
     
@@ -88,8 +95,8 @@ abstract public class AbstractResourcePropertiesForm extends JFrame {
         JButton okay = new JButton("Okay");
         okay.addActionListener(new ActionListener() {
 		    public void actionPerformed(ActionEvent e) {
-			AbstractResourcePropertiesForm.this.save();
-			AbstractResourcePropertiesForm.this.close();
+			PropertiesForm.this.save();
+			PropertiesForm.this.close();
 		    }
 		});
         buttons.add(okay);
@@ -97,7 +104,7 @@ abstract public class AbstractResourcePropertiesForm extends JFrame {
         JButton cancel = new JButton("Cancel");
         cancel.addActionListener(new ActionListener() {
 		    public void actionPerformed(ActionEvent e) {
-			AbstractResourcePropertiesForm.this.close();
+			PropertiesForm.this.close();
 		    }
 		});
         buttons.add(cancel);
@@ -105,91 +112,109 @@ abstract public class AbstractResourcePropertiesForm extends JFrame {
         apply = new JButton("Apply");
         apply.addActionListener(new ActionListener() {
 		    public void actionPerformed(ActionEvent e) {
-			AbstractResourcePropertiesForm.this.save();
+			PropertiesForm.this.save();
 		    }
 		});
         justSaved(); // grey Apply button
         buttons.add(apply);
-	
-        /*
-	 modListener = new ActionListener() {
-	 public void actionPerformed(ActionEvent e) {
-	 //AbstractResourcePropertiesForm.this.apply.setEnabled(true);
-	 //fixme: do anyhting else when modded? keep track?
-	 AbstractResourcePropertiesForm.this.mod();
-	 }
-	 };
-	 */
-        
-        menu = getMenu();
-        
-	nav = new JTree(menu);
-        sp = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT, nav, menu[0]);
+
+        nav = getNav(); 
+		scrollcontents = new JPanel(new BorderLayout());
+		scrollpane = new JScrollPane(scrollcontents, JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED, JScrollPane.HORIZONTAL_SCROLLBAR_AS_NEEDED) ;
+        sp = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT, nav, scrollpane);
+       
         getContentPane().add(sp);
         // apply button enabler
-        
         getContentPane().add(buttons, BorderLayout.SOUTH);
         
-        nav.addTreeSelectionListener(new TreeSelectionListener() {
-		    public void valueChanged(TreeSelectionEvent treeEvent) {
-			DefaultMutableTreeNode node = (DefaultMutableTreeNode)nav.getLastSelectedPathComponent();
-			if (node == null)
-			    return;
-			
-			Object userObj = node.getUserObject();
-			if (userObj == null) {
-			    //System.out.println("nully wully: " + userObj);
-			    return;
-			} else if (userObj instanceof PropertyPage) {
-			    //System.out.println("yay prop: " + userObj);
-			    AbstractResourcePropertiesForm.this.setPage((PropertyPage)userObj);
-			} else {
-			    //System.out.println("sumtingelse: " + userObj + "\n  type:" + node.getClass());
-			}
-		    }
-		});
-	
+        //FIXME: (default page) seems a bit dodgy but it works
+        nav.setSelectionPath(nav.getPathForRow(-1));
+        nav.setSelectionPath(nav.getPathForRow(0));
+        //setPage((PropertyPage)nav.getPathForRow(0).getPath()[0]);
         
+        //FIXME: magic numbers
         setSize(500,400);
+        setLocation(20,20);
+    }
+    
+    protected JTree getNav(){
+        if (nav!=null)
+            return nav;
+        
+        nav = getMenu();
+        
+        nav.addTreeSelectionListener(new TreeSelectionListener() {
+            public void valueChanged(TreeSelectionEvent treeEvent) {
+                DefaultMutableTreeNode node = (DefaultMutableTreeNode)nav.getLastSelectedPathComponent();
+                if (node == null)
+                    return;
+                
+                Object userObj = node.getUserObject();
+                if (userObj == null) {
+                    //System.out.println("nully wully: " + userObj);
+                    return;
+                } else if (userObj instanceof PropertyPage) {
+                    //System.out.println("yay prop: " + userObj);
+                    PropertiesForm.this.setPage((PropertyPage)userObj);
+                } else {
+                    //System.out.println("sumtingelse: " + userObj + "\n  type:" + node.getClass());
+                }
+            }
+        });
+        
+        return nav;
     }
     
     public void close() {
         setVisible(false);
     }
     
-    public void mod() {
+    public void mod(PropertyPage p) {
         modded = true;
-        AbstractResourcePropertiesForm.this.apply.setEnabled(true);
+        //PropertiesForm.this.apply.setEnabled(true);
+        apply.setEnabled(true);
+        modList.add(p);
     }
     
     public void save() {
+        PropertyPage[] menu = (PropertyPage[]) modList.toArray(new PropertyPage[0]); 
         for (int i=0; i < menu.length; i++) {
-	    if (!menu[i].isValid()) {
-		sp.setRightComponent(menu[i]);
-		System.out.println("This page is not valid.");
-		return;
-	    }
+            if (!menu[i].isValid()) {
+                sp.setRightComponent(menu[i]);
+                System.out.println("This page is not valid.");
+                return;
+            }
         }
         
         for (int i=0; i < menu.length; i++) {
-	    menu[i].save();
+            menu[i].save();
         }
         
         for (int i=0; i < menu.length; i++) {
-	    menu[i].build();
+            menu[i].build();
         }
-	
+        
         justSaved();
     }
     
     public void justSaved() {
         modded = false;
         apply.setEnabled(false);
+        modList.clear();
     }
     
     // sets which PropertyPage to display show
     public void setPage(PropertyPage page) {
-        sp.setRightComponent(page);
+//FIXME
+		scrollcontents.removeAll();
+		scrollcontents.add(page, BorderLayout.CENTER);
+        //sp.setRightComponent(scrollpane);
+		//page.revalidate();
+		scrollcontents.validate();
+		scrollpane.validate();
+		repaint();
+		//scrollpane.revalidate();
+		//pagevalidate();
     }
     
     /*
@@ -199,7 +224,7 @@ abstract public class AbstractResourcePropertiesForm extends JFrame {
      */
     
     // override this please.
-    abstract protected PropertyPage[] getMenu();
+    abstract protected JTree getMenu();
     
 }
 
