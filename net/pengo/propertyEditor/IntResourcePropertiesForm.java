@@ -50,11 +50,12 @@ public class IntResourcePropertiesForm extends AbstractResourcePropertiesForm {
     // override this.
     protected PropertyPage[] getMenu() {
         return new PropertyPage[] {
-            new SummaryPage(intRes), 
-            new SetTypePage(intRes, this), 
+            new SummaryPage(intRes),
+            new SetTypePage(intRes, this),
             new SizePage(intRes, this),
             new ValuePage(intRes, this),
-            new AddressPage(intRes, this)
+            new AddressPage(intRes, this),
+			new AddressPage2(intRes, this)
         };
     }
     
